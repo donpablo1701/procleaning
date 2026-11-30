@@ -75,7 +75,7 @@
         </div>
       </li>
       <li><a class="nav-link" href="#table-open"><span>Цены</span></a></li>
-      <li><a class="nav-link" href="#raboty"><span>Наши работы</span></a></li>
+      <li><a class="nav-link" href="#raboty"><span>Работы</span></a></li>
       <li><a class="nav-link" href="#o-mastere"><span>О мастере</span></a></li>
       <li class="has-sub">
         <!-- Выпадающее меню блога. -->
@@ -160,7 +160,7 @@
         </ul>
       </li>
       <li><a class="m-item" href="#table-open">Цены</a></li>
-      <li><a class="m-item" href="#raboty">Наши работы</a></li>
+      <li><a class="m-item" href="#raboty">Работы</a></li>
       <li><a class="m-item" href="#o-mastere">О мастере</a></li>
       <li>
         <button class="m-item" type="button" aria-expanded="false" aria-controls="m-blog">Блог<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -890,33 +890,62 @@
         </div>
       </div>
 
-      <nav class="f-col" aria-label="Уборка">
-        <h3>Уборка</h3>
+      <!-- Категории услуг повторяют верхнее меню; ссылки временно ведут к существующим блокам. -->
+      <nav class="f-col" aria-label="По видам уборки">
+        <h3>По видам уборки</h3>
         <ul>
           <li><a href="#generalnaya-uborka">Генеральная уборка</a></li>
           <li><a href="#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
-          <li><a href="#uborka-posle-remonta">После ремонта</a></li>
-          <li><a href="#uborka-posle-pereezda">После переезда и квартирантов</a></li>
-          <li><a href="#uborka-domov">Частные дома и коттеджи</a></li>
-          <li><a href="#uborka-kuhni">Уборка кухни</a></li>
-          <li><a href="#uborka-sanuzla">Уборка санузла</a></li>
-          <li><a href="#uborka-ofisov">Офисы и магазины</a></li>
+          <li><a href="#uborka-posle-remonta">Уборка после ремонта</a></li>
+          <li><a href="#uborka-posle-pereezda">Уборка после переезда</a></li>
+          <li><a href="#uborka-posle-pereezda">Уборка после квартирантов</a></li>
         </ul>
       </nav>
 
-      <nav class="f-col" aria-label="Окна, шторы, мебель и разделы сайта">
-        <h3>Окна, шторы, мебель</h3>
+      <nav class="f-col" aria-label="По объектам уборки">
+        <h3>По объектам уборки</h3>
+        <ul>
+          <li><a href="#uslugi">Уборка квартир</a></li>
+          <li><a href="#uborka-domov">Уборка домов и коттеджей</a></li>
+          <li><a href="#uborka-kuhni">Уборка кухни</a></li>
+          <li><a href="#uborka-sanuzla">Уборка санузла</a></li>
+          <li><a href="#uborka-ofisov">Уборка офисов</a></li>
+          <li><a href="#uborka-ofisov">Уборка магазинов</a></li>
+        </ul>
+      </nav>
+
+      <nav class="f-col" aria-label="Мойка и стирка">
+        <h3>Мойка и стирка</h3>
         <ul>
           <li><a href="#mojka-okon">Мойка окон</a></li>
-          <li><a href="#shtory">Шторы: снять, постирать, повесить</a></li>
-          <li><a href="#himchistka">Химчистка мебели и ковров</a></li>
+          <li><a href="#mojka-okon">Мойка балконов и лоджий</a></li>
+          <li><a href="#mojka-okon">Мойка витрин</a></li>
+          <li><a href="#shtory">Стирка штор и тюля</a></li>
         </ul>
-        <h3 class="f-h-gap">Сайт</h3>
+      </nav>
+
+      <nav class="f-col" aria-label="Химчистка">
+        <h3>Химчистка</h3>
         <ul>
-          <li><a href="#uslugi">Цены</a></li>
+          <li><a href="#himchistka">Химчистка мягкой мебели</a></li>
+          <li><a href="#himchistka">Химчистка диванов</a></li>
+          <li><a href="#himchistka">Химчистка кресел и стульев</a></li>
+          <li><a href="#himchistka">Химчистка матрасов</a></li>
+          <li><a href="#himchistka">Химчистка ковров</a></li>
+          <li><a href="#himchistka">Химчистка ковролина</a></li>
+        </ul>
+      </nav>
+
+      <nav class="f-col" aria-label="Информация">
+        <h3>Информация</h3>
+        <ul>
+          <li><a href="#top">Главная</a></li>
+          <li><a href="#table-open">Цены</a></li>
+          <li><a href="#raboty">Работы</a></li>
           <li><a href="#o-mastere">О мастере</a></li>
           <li><a href="#voprosy">Вопросы и ответы</a></li>
-          <li><a href="#blog">Блог</a></li>
+          <li><a href="/blog" data-page>Блог</a></li>
+          <li><a href="#kontakty">Контакты</a></li>
         </ul>
       </nav>
     </div>
@@ -925,6 +954,8 @@
       <span>© 2026 ProCleaning · Слуцк и Слуцкий район</span>
       <span>Самозанятый [ФИО полностью] · УНП [номер]</span>
       <a href="#policy" id="policy">Политика обработки персональных данных</a>
+      <!-- Подпись разработчика: ссылку добавим после согласования адреса. -->
+      <span class="f-credit">Сайт разработан</span>
     </div>
   </div>
 </footer>

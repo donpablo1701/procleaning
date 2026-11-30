@@ -368,7 +368,12 @@ html{scroll-behavior:smooth}
 .f-bottom{padding-right:84px;margin-top:30px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:#B9D4C1}
 .f-bottom a{color:#FFFFFF}
 .footer :focus-visible{outline-color:#FFFFFF}
-@media (min-width:760px){.f-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}}
+/* Адаптивная сетка подвала: контакты и пять навигационных групп. */
+@media (min-width:480px){.f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f-brand{grid-column:1/-1}}
+@media (min-width:760px){.f-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.f-brand{grid-column:auto}}
+@media (min-width:1280px){.f-grid{grid-template-columns:minmax(0,1.2fr) repeat(5,minmax(0,1fr));gap:20px}.f-brand{grid-column:auto}}
+.f-col{min-width:0;overflow-wrap:anywhere}
+.f-credit{flex:0 0 100%;text-align:right}
 @media (min-width:1280px){.footer .wrap{padding-block:48px 14px}.f-bottom{justify-content:space-between}}
 
 /* КОНЕЦ: подвал. НАЧАЛО: этапы заказа. */

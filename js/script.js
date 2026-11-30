@@ -23,7 +23,7 @@
   });
   panel.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setPanel(false); }); });
   /* При переходе к ценам раскрываем существующий прайс до создания отдельной страницы. */
-  document.querySelectorAll('.nav a[href="#table-open"], .panel a[href="#table-open"]').forEach(function(a){ a.addEventListener('click',function(){ var b=document.getElementById('table-open'); if(b && b.getAttribute('aria-expanded')==='false') b.click(); }); });
+  document.querySelectorAll('.nav a[href="#table-open"], .panel a[href="#table-open"], .footer a[href="#table-open"]').forEach(function(a){ a.addEventListener('click',function(){ var b=document.getElementById('table-open'); if(b && b.getAttribute('aria-expanded')==='false') b.click(); }); });
   /* При смене ширины экрана закрываем мобильную панель. */
   matchMedia('(min-width:1280px)').addEventListener('change',function(e){ if(e.matches && !panel.hidden) setPanel(false); });
 
