@@ -354,7 +354,9 @@ html{scroll-behavior:smooth}
 .f-logo{color:#FFFFFF}
 .f-logo small{color:#B9D4C1}
 .f-brand p{margin:12px 0 0;font-size:15px;line-height:1.5;color:#CFE2D5;max-width:26em}
-.f-phone{display:inline-block;margin-top:16px;font-size:24px;font-weight:900;color:#FFFFFF;text-decoration:none}
+.f-phone{display:inline-block;margin-top:16px;font-size:24px;font-weight:900;color:#FFFFFF;text-decoration:none;white-space:nowrap}
+/* На очень узких экранах номер остаётся целиком в контактной колонке. */
+@media (max-width:359px){.f-phone{font-size:clamp(18px,6.5vw,24px)}}
 .f-phone:hover{color:#CFE8D6}
 .f-hours{display:block;font-size:13px;color:#B9D4C1;margin-top:2px}
 .f-soc{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -370,8 +372,8 @@ html{scroll-behavior:smooth}
 .footer :focus-visible{outline-color:#FFFFFF}
 /* Адаптивная сетка подвала: контакты и пять навигационных групп. */
 @media (min-width:480px){.f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f-brand{grid-column:1/-1}}
-@media (min-width:760px){.f-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.f-brand{grid-column:auto}}
-@media (min-width:1280px){.f-grid{grid-template-columns:minmax(0,1.2fr) repeat(5,minmax(0,1fr));gap:20px}.f-brand{grid-column:auto}}
+@media (min-width:760px){.f-grid{grid-template-columns:minmax(260px,1fr) repeat(2,minmax(0,1fr))}.f-brand{grid-column:auto}}
+@media (min-width:1280px){.f-grid{grid-template-columns:minmax(260px,1.45fr) repeat(5,minmax(0,1fr));gap:20px}.f-brand{grid-column:auto}}
 .f-col{min-width:0;overflow-wrap:anywhere}
 .f-credit{flex:0 0 100%;text-align:right}
 @media (min-width:1280px){.footer .wrap{padding-block:48px 14px}.f-bottom{justify-content:space-between}}
