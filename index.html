@@ -32,36 +32,61 @@
         <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-services"><span>Услуги</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="dropdown wide" id="dd-services">
           <div>
-            <div class="group">Уборка</div>
+            <div class="group">По видам уборки</div>
             <ul>
               <li><a href="#generalnaya-uborka"><span>Генеральная уборка</span></a></li>
               <li><a href="#podderzhivayushchaya-uborka"><span>Поддерживающая уборка</span></a></li>
-              <li><a href="#uborka-posle-remonta"><span>После ремонта</span></a></li>
-              <li><a href="#uborka-posle-pereezda"><span>После переезда и квартирантов</span></a></li>
-              <li><a href="#uborka-domov"><span>Частные дома и коттеджи</span></a></li>
-              <li><a href="#uborka-kuhni"><span>Кухня</span></a></li>
-              <li><a href="#uborka-sanuzla"><span>Санузел</span></a></li>
-              <li><a href="#uborka-ofisov"><span>Офисы и магазины</span></a></li>
+              <li><a href="#uborka-posle-remonta"><span>Уборка после ремонта</span></a></li>
+              <li><a href="#uborka-posle-pereezda"><span>Уборка после переезда</span></a></li>
+              <li><a href="#uborka-posle-pereezda"><span>Уборка после квартирантов</span></a></li>
             </ul>
           </div>
           <div>
-            <div class="group">Окна, шторы, мебель</div>
+            <div class="group">По объектам уборки</div>
+            <ul>
+              <li><a href="#uslugi"><span>Уборка квартир</span></a></li>
+              <li><a href="#uborka-domov"><span>Уборка домов и коттеджей</span></a></li>
+              <li><a href="#uborka-kuhni"><span>Уборка кухни</span></a></li>
+              <li><a href="#uborka-sanuzla"><span>Уборка санузла</span></a></li>
+              <li><a href="#uborka-ofisov"><span>Уборка офисов</span></a></li>
+              <li><a href="#uborka-ofisov"><span>Уборка магазинов</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="group">Мойка и стирка</div>
             <ul>
               <li><a href="#mojka-okon"><span>Мойка окон</span></a></li>
-              <li><a href="#shtory"><span>Шторы: снять, постирать, повесить</span></a></li>
-              <li><a href="#himchistka"><span>Химчистка мебели и ковров</span></a></li>
+              <li><a href="#mojka-okon"><span>Мойка балконов и лоджий</span></a></li>
+              <li><a href="#mojka-okon"><span>Мойка витрин</span></a></li>
+              <li><a href="#shtory"><span>Стирка штор и тюля</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="group">Химчистка</div>
+            <ul>
+              <li><a href="#himchistka"><span>Химчистка мягкой мебели</span></a></li>
+              <li><a href="#himchistka"><span>Химчистка диванов</span></a></li>
+              <li><a href="#himchistka"><span>Химчистка кресел и стульев</span></a></li>
+              <li><a href="#himchistka"><span>Химчистка матрасов</span></a></li>
+              <li><a href="#himchistka"><span>Химчистка ковров</span></a></li>
+              <li><a href="#himchistka"><span>Химчистка ковролина</span></a></li>
             </ul>
           </div>
         </div>
       </li>
-      <li><a class="nav-link" href="#ceny"><span>Цены</span></a></li>
+      <li><a class="nav-link" href="#table-open"><span>Цены</span></a></li>
+      <li><a class="nav-link" href="#raboty"><span>Наши работы</span></a></li>
       <li><a class="nav-link" href="#o-mastere"><span>О мастере</span></a></li>
       <li class="has-sub">
         <!-- Выпадающее меню блога. -->
         <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-blog"><span>Блог</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="dropdown" id="dd-blog">
           <ul>
-            <li><a href="#blog"><span>Статьи</span></a></li>
+            <li><a href="/blog" data-page><span>Все статьи</span></a></li>
+            <li><a href="/blog" data-page><span>Советы по уборке</span></a></li>
+            <li><a href="/blog" data-page><span>Уход за мебелью и коврами</span></a></li>
+            <li><a href="/blog" data-page><span>Уход за окнами и шторами</span></a></li>
+            <li><a href="/blog" data-page><span>Профессиональная химия и оборудование</span></a></li>
             <li><a href="#voprosy"><span>Вопросы и ответы</span></a></li>
           </ul>
         </div>
@@ -107,27 +132,44 @@
       <li>
         <button class="m-item" type="button" aria-expanded="false" aria-controls="m-services">Услуги<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="m-sub" id="m-services" hidden>
-          <li class="group">Уборка</li>
+          <li class="group">По видам уборки</li>
           <li><a href="#generalnaya-uborka">Генеральная уборка</a></li>
           <li><a href="#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
-          <li><a href="#uborka-posle-remonta">После ремонта</a></li>
-          <li><a href="#uborka-posle-pereezda">После переезда и квартирантов</a></li>
-          <li><a href="#uborka-domov">Частные дома и коттеджи</a></li>
-          <li><a href="#uborka-kuhni">Кухня</a></li>
-          <li><a href="#uborka-sanuzla">Санузел</a></li>
-          <li><a href="#uborka-ofisov">Офисы и магазины</a></li>
-          <li class="group">Окна, шторы, мебель</li>
+          <li><a href="#uborka-posle-remonta">Уборка после ремонта</a></li>
+          <li><a href="#uborka-posle-pereezda">Уборка после переезда</a></li>
+          <li><a href="#uborka-posle-pereezda">Уборка после квартирантов</a></li>
+          <li class="group">По объектам уборки</li>
+          <li><a href="#uslugi">Уборка квартир</a></li>
+          <li><a href="#uborka-domov">Уборка домов и коттеджей</a></li>
+          <li><a href="#uborka-kuhni">Уборка кухни</a></li>
+          <li><a href="#uborka-sanuzla">Уборка санузла</a></li>
+          <li><a href="#uborka-ofisov">Уборка офисов</a></li>
+          <li><a href="#uborka-ofisov">Уборка магазинов</a></li>
+          <li class="group">Мойка и стирка</li>
           <li><a href="#mojka-okon">Мойка окон</a></li>
-          <li><a href="#shtory">Шторы: снять, постирать, повесить</a></li>
-          <li><a href="#himchistka">Химчистка мебели и ковров</a></li>
+          <li><a href="#mojka-okon">Мойка балконов и лоджий</a></li>
+          <li><a href="#mojka-okon">Мойка витрин</a></li>
+          <li><a href="#shtory">Стирка штор и тюля</a></li>
+          <li class="group">Химчистка</li>
+          <li><a href="#himchistka">Химчистка мягкой мебели</a></li>
+          <li><a href="#himchistka">Химчистка диванов</a></li>
+          <li><a href="#himchistka">Химчистка кресел и стульев</a></li>
+          <li><a href="#himchistka">Химчистка матрасов</a></li>
+          <li><a href="#himchistka">Химчистка ковров</a></li>
+          <li><a href="#himchistka">Химчистка ковролина</a></li>
         </ul>
       </li>
-      <li><a class="m-item" href="#ceny">Цены</a></li>
+      <li><a class="m-item" href="#table-open">Цены</a></li>
+      <li><a class="m-item" href="#raboty">Наши работы</a></li>
       <li><a class="m-item" href="#o-mastere">О мастере</a></li>
       <li>
         <button class="m-item" type="button" aria-expanded="false" aria-controls="m-blog">Блог<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="m-sub" id="m-blog" hidden>
-          <li><a href="#blog">Статьи</a></li>
+          <li><a href="/blog" data-page>Все статьи</a></li>
+          <li><a href="/blog" data-page>Советы по уборке</a></li>
+          <li><a href="/blog" data-page>Уход за мебелью и коврами</a></li>
+          <li><a href="/blog" data-page>Уход за окнами и шторами</a></li>
+          <li><a href="/blog" data-page>Профессиональная химия и оборудование</a></li>
           <li><a href="#voprosy">Вопросы и ответы</a></li>
         </ul>
       </li>

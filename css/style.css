@@ -54,7 +54,10 @@ a{color:var(--green)}
   .dropdown{display:none;position:absolute;top:calc(100% - 6px);left:0;z-index:25;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(35,79,53,.14);padding:14px}
   .dropdown::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
   .has-sub:hover .dropdown,.has-sub.open .dropdown{display:block}
-  .dropdown.wide{width:560px;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+  /* Расширенное меню услуг: четыре колонки, перенос текста и прокрутка на низких экранах. */
+  .dropdown.wide{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--header-h) - 6px);left:50%;transform:translateX(-50%);width:min(1100px,calc(100vw - 32px));max-height:calc(100dvh - var(--header-h) - env(safe-area-inset-top,0px) - 12px);overflow-y:auto;display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 16px;align-items:start}
+  .dropdown.wide a,#dd-blog a{white-space:normal}
+  #dd-blog{width:290px;max-height:calc(100dvh - var(--header-h) - 12px);overflow-y:auto}
   .has-sub:hover .dropdown.wide,.has-sub.open .dropdown.wide{display:grid}
   .dropdown .group{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:4px 10px 6px}
   .dropdown ul{list-style:none;margin:0;padding:0}
@@ -68,6 +71,9 @@ a{color:var(--green)}
   .phone-block a{font-size:22px;font-weight:900;line-height:1.1;color:var(--ink);text-decoration:none;letter-spacing:-.3px;white-space:nowrap;padding-bottom:3px}
   .phone-block a:hover{color:var(--green)}
   .phone-block span{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:3px;white-space:nowrap}
+  /* Компактные интервалы для шапки с дополнительным пунктом навигации. */
+  .nav-link{padding-inline:9px}
+  .header .wrap,.contacts{gap:10px}
 }
 .btn-call{min-height:44px;padding:0 18px;border-radius:14px;border:none;background:var(--green);color:#FFFFFF;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;transition:background .2s}
 .btn-call:hover{background:var(--green-ink)}
@@ -84,7 +90,7 @@ a{color:var(--green)}
 .panel{position:fixed;top:0;right:0;bottom:0;z-index:36;width:min(380px,90vw);background:#FFFFFF;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.15);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);animation:slidein .25s ease-out}
 @keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
-.panel-body{flex:1;overflow-y:auto;padding:4px 16px 12px}
+.panel-body{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 12px}
 .m-list{list-style:none;margin:0;padding:0}
 .m-list > li{border-bottom:1px solid var(--line)}
 .m-item{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:0;background:none;border:none;font-family:inherit;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;cursor:pointer;text-align:left}

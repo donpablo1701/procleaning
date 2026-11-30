@@ -21,7 +21,11 @@
       var open=sub.hidden; sub.hidden=!open; btn.setAttribute('aria-expanded',String(open));
     });
   });
-  panel.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click',function(){ setPanel(false); }); });
+  panel.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setPanel(false); }); });
+  /* При переходе к ценам раскрываем существующий прайс до создания отдельной страницы. */
+  document.querySelectorAll('.nav a[href="#table-open"], .panel a[href="#table-open"]').forEach(function(a){ a.addEventListener('click',function(){ var b=document.getElementById('table-open'); if(b && b.getAttribute('aria-expanded')==='false') b.click(); }); });
+  /* При смене ширины экрана закрываем мобильную панель. */
+  matchMedia('(min-width:1280px)').addEventListener('change',function(e){ if(e.matches && !panel.hidden) setPanel(false); });
 
   /* КОНЕЦ: мобильное меню. НАЧАЛО: выпадающие списки настольного меню. */
   /* ---- Desktop dropdowns: hover via CSS, click/keyboard via class ---- */
@@ -35,6 +39,8 @@
       li.classList.toggle('open',open); btn.setAttribute('aria-expanded',String(open));
     });
     li.addEventListener('mouseleave',function(){ li.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+    /* Закрытие выпадающего меню после выбора ссылки. */
+    li.querySelectorAll('.dropdown a').forEach(function(a){ a.addEventListener('click',function(){ li.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }); });
   });
   document.addEventListener('click',function(e){
     subs.forEach(function(li){ if(!li.contains(e.target)){ li.classList.remove('open'); li.querySelector('.nav-link').setAttribute('aria-expanded','false'); } });
