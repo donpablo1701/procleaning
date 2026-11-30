@@ -60,7 +60,7 @@
       <li class="has-sub">
         <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-about"><span>О мастере</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="dropdown" id="dd-about"><ul>
-          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#o-mastere"><span>О мастере</span></a></li>
+          <li><a href="/o-mastere/"><span>О мастере</span></a></li>
           <li><a href="<?= !empty($isHome) ? '' : '/' ?>#raboty"><span>Примеры работ</span></a></li>
           <li><a href="/otzyvy" data-page><span>Отзывы клиентов</span></a></li>
         </ul></div>

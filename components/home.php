@@ -364,7 +364,7 @@
           <blockquote class="quote">«Если взялся — нужно делать как следует»</blockquote>
           <div class="about-cta">
             <button class="btn-order" type="button" data-open="call-modal" data-service="Блок «О мастере»">Заказать уборку</button>
-            <a class="btn-more" href="/o-mastere" data-page>Подробнее</a>
+            <a class="btn-more" href="/o-mastere/">Подробнее</a>
           </div>
         </div>
       </div>
