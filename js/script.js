@@ -1,0 +1,228 @@
+
+(function(){
+  var body=document.body;
+
+  /* ---- Mobile menu panel ---- */
+  var burger=document.getElementById('burger'), panel=document.getElementById('m-panel'), mOverlay=document.getElementById('m-overlay');
+  function setPanel(open){
+    panel.hidden=!open; mOverlay.hidden=!open;
+    burger.setAttribute('aria-expanded',String(open));
+    body.classList.toggle('locked',open);
+    if(open){ setFab(false); document.getElementById('m-close').focus(); } else { burger.focus(); }
+  }
+  burger.addEventListener('click',function(){ setPanel(true); });
+  document.getElementById('m-close').addEventListener('click',function(){ setPanel(false); });
+  mOverlay.addEventListener('click',function(){ setPanel(false); });
+  panel.querySelectorAll('button.m-item').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var sub=document.getElementById(btn.getAttribute('aria-controls'));
+      var open=sub.hidden; sub.hidden=!open; btn.setAttribute('aria-expanded',String(open));
+    });
+  });
+  panel.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click',function(){ setPanel(false); }); });
+
+  /* ---- Desktop dropdowns: hover via CSS, click/keyboard via class ---- */
+  var subs=document.querySelectorAll('.nav .has-sub');
+  subs.forEach(function(li){
+    var btn=li.querySelector('.nav-link');
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=!li.classList.contains('open');
+      subs.forEach(function(o){ o.classList.remove('open'); o.querySelector('.nav-link').setAttribute('aria-expanded','false'); });
+      li.classList.toggle('open',open); btn.setAttribute('aria-expanded',String(open));
+    });
+    li.addEventListener('mouseleave',function(){ li.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+  });
+  document.addEventListener('click',function(e){
+    subs.forEach(function(li){ if(!li.contains(e.target)){ li.classList.remove('open'); li.querySelector('.nav-link').setAttribute('aria-expanded','false'); } });
+  });
+
+  /* ---- Floating contact button ---- */
+  var fab=document.getElementById('fab'), fabMain=document.getElementById('fab-main'), fabList=document.getElementById('fab-list');
+  function setFab(open){ fabList.hidden=!open; fab.classList.toggle('open',open); fabMain.setAttribute('aria-expanded',String(open)); fabMain.setAttribute('aria-label',open?'Закрыть':'Связаться с мастером'); }
+  fabMain.addEventListener('click',function(){ setFab(fabList.hidden); });
+  document.addEventListener('click',function(e){ if(!fab.contains(e.target) && !fabList.hidden) setFab(false); });
+
+  /* ---- Modals ---- */
+  var lastFocus=null, current=null;
+  function openModal(id,service,title){
+    if(!panel.hidden){ panel.hidden=true; mOverlay.hidden=true; burger.setAttribute('aria-expanded','false'); }
+    lastFocus=document.activeElement; current=document.getElementById(id);
+    // hidden field tells which block the request came from
+    var src=current.querySelector('input[name=service_source]');
+    if(src){
+      src.value=service||'Заказать звонок (шапка / меню)';
+    }
+    var form=current.querySelector('form'), done=current.querySelector('.done');
+    var h=current.querySelector('#call-title'); if(h) h.textContent=title||'Заказать звонок';
+    form.hidden=false; done.hidden=true;
+    current.hidden=false; setFab(false); body.classList.add('locked');
+    setTimeout(function(){ var f=current.querySelector('[data-autofocus]'); if(f) f.focus(); },30);
+  }
+  function closeModal(){
+    if(!current) return;
+    current.hidden=true; current=null; body.classList.remove('locked');
+    if(lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ openModal(b.getAttribute('data-open'), b.getAttribute('data-service'), b.getAttribute('data-title')); }); });
+
+  /* ---- Services: slide-in on scroll ---- */
+  var cards=document.querySelectorAll('.svc, .reveal');
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    cards.forEach(function(c){ if(c.getBoundingClientRect().top < window.innerHeight*0.9) c.classList.add('in'); });
+    document.documentElement.classList.add('anim');
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:0.18, rootMargin:'0px 0px -40px 0px'});
+    cards.forEach(function(c){ if(!c.classList.contains('in')) io.observe(c); });
+  }
+  /* ---- Before/after carousel ---- */
+  (function(){
+    var root=document.getElementById('ba'); if(!root) return;
+    var track=root.querySelector('.ba-track'), cards=[].slice.call(root.querySelectorAll('.ba-card')), dots=[].slice.call(root.querySelectorAll('.ba-dot')), playBtn=root.querySelector('.ba-play');
+    var cur=0, playing=!reduce, inView=false, hover=false, timer=null, STEP=7000;
+    if(!playing){ root.classList.add('stopped'); playBtn.setAttribute('aria-pressed','true'); playBtn.querySelector('.pl-label').textContent='Листать'; }
+    function slides(c){ return c.querySelectorAll('.ba-slide'); }
+    function bar(c){ var b=c.querySelector('.ba-progress i'); b.style.animation='none'; void b.offsetWidth; b.style.animation=''; }
+    function setSlide(c,i){
+      var s=slides(c), n=s.length; i=(i+n)%n; c._i=i;
+      s.forEach(function(el,k){ el.classList.toggle('is-on',k===i); });
+      c.querySelectorAll('.ba-pips span').forEach(function(p,k){ p.classList.toggle('on',k===i); });
+      bar(c);
+    }
+    function goCard(i){
+      cur=(i+cards.length)%cards.length;
+      track.style.transform='translateX(calc(-'+cur+' * (100% + 24px)))';
+      cards.forEach(function(c,k){ var off=k!==cur; c.setAttribute('aria-hidden',String(off)); if('inert' in c) c.inert=off; });
+      dots.forEach(function(d,k){ d.classList.toggle('on',k===cur); if(k===cur) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
+      setSlide(cards[cur],0);
+    }
+    function paused(){ return !playing||!inView||hover||document.hidden; }
+    function sync(){ root.classList.toggle('paused',paused()); }
+    function tick(){
+      if(paused()) return;
+      var c=cards[cur];
+      if(c._i>=slides(c).length-1) goCard(cur+1); else setSlide(c,c._i+1);
+    }
+    function restart(){ clearInterval(timer); timer=setInterval(tick,STEP); bar(cards[cur]); }
+    cards.forEach(function(c){
+      c._i=0;
+      c.querySelector('.ba-nav.prev').addEventListener('click',function(){ setSlide(c,c._i-1); restart(); });
+      c.querySelector('.ba-nav.next').addEventListener('click',function(){ setSlide(c,c._i+1); restart(); });
+    });
+    dots.forEach(function(d,k){ d.addEventListener('click',function(){ goCard(k); restart(); }); });
+    root.querySelectorAll('.ba-arrow').forEach(function(a){ a.addEventListener('click',function(){ goCard(cur+Number(a.getAttribute('data-dir'))); restart(); }); });
+    playBtn.addEventListener('click',function(){
+      playing=!playing; playBtn.setAttribute('aria-pressed',String(!playing));
+      playBtn.querySelector('.pl-label').textContent=playing?'Пауза':'Листать';
+      root.classList.toggle('stopped',!playing); sync(); if(playing) restart();
+    });
+    root.addEventListener('mouseenter',function(){ hover=true; sync(); });
+    root.addEventListener('mouseleave',function(){ hover=false; sync(); });
+    document.addEventListener('visibilitychange',sync);
+    // swipe
+    var sx=null, sy=null;
+    track.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+    track.addEventListener('touchend',function(e){
+      if(sx===null) return;
+      var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ goCard(cur+(dx<0?1:-1)); restart(); }
+    });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ inView=es[0].isIntersecting; sync(); },{threshold:.3}).observe(root);
+    } else { inView=true; }
+    goCard(0); restart(); sync();
+  })();
+
+  // Price table open / close
+  var tOpen=document.getElementById('table-open'), tWrap=document.getElementById('ptable'), tClose=document.getElementById('table-close'), tLabel=tOpen.querySelector('.t-label');
+  function setTable(open){
+    tWrap.hidden=!open;
+    tOpen.setAttribute('aria-expanded',String(open));
+    tLabel.textContent=open?'Скрыть таблицу цен':'Таблица цен';
+    if(!open) tOpen.scrollIntoView({block:'center'});
+  }
+  tOpen.addEventListener('click',function(){ setTable(tWrap.hidden); });
+  tClose.addEventListener('click',function(){ setTable(false); tOpen.focus({preventScroll:true}); });
+
+  // "Подробнее": service pages don't exist in the prototype yet
+  var toast=document.getElementById('toast'), tTimer;
+  document.querySelectorAll('[data-page]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      toast.textContent='Здесь откроется страница услуги: '+a.getAttribute('href');
+      toast.hidden=false; clearTimeout(tTimer); tTimer=setTimeout(function(){ toast.hidden=true; },2600);
+    });
+  });
+  // menu links to a service card: make sure it is shown even if the jump skips it
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){ var t=document.getElementById(a.getAttribute('href').slice(1)); if(t && t.classList.contains('svc')) t.classList.add('in'); });
+  });
+  document.querySelectorAll('.overlay').forEach(function(ov){
+    ov.addEventListener('click',function(e){ if(e.target===ov) closeModal(); });
+    ov.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click',closeModal); });
+    var form=ov.querySelector('form'), err=ov.querySelector('.err'), done=ov.querySelector('.done');
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); // prototype: no real sending yet
+      var ph=form.querySelector('[data-phone]');
+      if(!isValidPhone(ph.value)){ err.textContent='Проверьте номер: нужен белорусский формат, например +375 (29) 123-45-67.'; err.hidden=false; ph.focus(); return; }
+      if(!form.querySelector('[data-consent]').checked){ err.textContent='Отметьте согласие на обработку данных.'; err.hidden=false; return; }
+      err.hidden=true; form.hidden=true; done.hidden=false;
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    if(current) closeModal();
+    else if(!panel.hidden) setPanel(false);
+    else if(!fabList.hidden) setFab(false);
+    subs.forEach(function(li){ li.classList.remove('open'); });
+  });
+
+  /* ---- Phone mask +375 (XX) XXX-XX-XX ---- */
+  var CODES=['25','29','33','44','17'];
+  function localDigits(v){
+    var d=v.replace(/\D/g,'');
+    if(d.indexOf('375')===0) d=d.slice(3);
+    else if(d.indexOf('80')===0) d=d.slice(2);
+    return d.slice(0,9);
+  }
+  function fmt(l){
+    var s='+375 (';
+    if(!l.length) return s;
+    s+=l.slice(0,2);
+    if(l.length>=2) s+=') ';
+    if(l.length>2) s+=l.slice(2,5);
+    if(l.length>5) s+='-'+l.slice(5,7);
+    if(l.length>7) s+='-'+l.slice(7,9);
+    return s;
+  }
+  window.isValidPhone=function(v){ var l=localDigits(v); return l.length===9 && CODES.indexOf(l.slice(0,2))>-1; };
+  document.querySelectorAll('[data-phone]').forEach(function(inp){
+    var prev='';
+    inp.addEventListener('focus',function(){ if(!inp.value) inp.value='+375 ('; });
+    inp.addEventListener('blur',function(){ if(localDigits(inp.value).length===0) inp.value=''; });
+    inp.addEventListener('input',function(e){
+      var l=localDigits(inp.value);
+      // backspace over a separator: remove the digit before it
+      if(e.inputType==='deleteContentBackward' && l===localDigits(prev)) l=l.slice(0,-1);
+      inp.value=fmt(l); prev=inp.value;
+      inp.setAttribute('aria-invalid', l.length===9 && !isValidPhone(inp.value) ? 'true':'false');
+    });
+  });
+
+  /* ---- Photo previews (both forms) ---- */
+  document.querySelectorAll('.upload input[type=file]').forEach(function(input){
+    var field=input.closest('.field'), thumbs=field.querySelector('.thumbs'), upText=field.querySelector('.upload-text');
+    input.addEventListener('change',function(){
+      thumbs.innerHTML='';
+      var files=Array.prototype.slice.call(input.files||[],0,5);
+      upText.textContent=files.length?('Выбрано фото: '+files.length):'Прикрепить фото';
+      files.forEach(function(f){
+        var r=new FileReader();
+        r.onload=function(){ var img=document.createElement('img'); img.src=r.result; img.alt='Прикреплённое фото'; thumbs.appendChild(img); };
+        r.readAsDataURL(f);
+      });
+    });
+  });
+})();
