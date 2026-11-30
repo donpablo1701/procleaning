@@ -571,3 +571,15 @@ html{scroll-behavior:smooth}
   .back-top:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 }
 @media (prefers-reduced-motion:reduce){.back-top{transition:none}}
+
+/* Раскрывающиеся категории общего прайса: сохраняем фирменные цвета и типографику. */
+.price-group{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.price-group>summary{cursor:pointer;padding:15px 16px;color:var(--green-ink);font-weight:800;background:var(--mint);overflow-wrap:anywhere}
+.price-group>summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.price-group>.ptable{table-layout:fixed}
+.price-group .ptable .p{width:34%;white-space:normal;overflow-wrap:anywhere}
+.price-group .ptable td:first-child{overflow-wrap:anywhere}
+@media(max-width:420px){.price-group>summary{padding:12px 10px;font-size:15px}}
+/* Дополнительное выпадающее меню о мастере. */
+#dd-about{width:230px;max-height:calc(100dvh - var(--header-h) - 12px);overflow:auto}
+#dd-about a{white-space:normal}
