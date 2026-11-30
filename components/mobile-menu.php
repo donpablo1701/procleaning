@@ -1,4 +1,5 @@
 <?php if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; } ?><!-- Mobile / tablet menu panel -->
+<!-- Ссылки на разделы главной учитывают текущую страницу. -->
 <!-- НАЧАЛО: мобильное меню и затемнение фона. -->
 <div class="panel-overlay" id="m-overlay" hidden></div>
 <nav class="panel" id="m-panel" aria-label="Меню" hidden>
@@ -18,9 +19,9 @@
             <details class="m-service-group">
               <summary>По видам уборки</summary>
               <ul class="m-service-links">
-                <li><a href="#generalnaya-uborka">Генеральная уборка</a></li>
-                <li><a href="#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
-                <li><a href="#uborka-posle-remonta">Уборка после ремонта</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#generalnaya-uborka">Генеральная уборка</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-posle-remonta">Уборка после ремонта</a></li>
                 <li><a href="/uborka-posle-pereezda" data-page>Уборка после переезда</a></li>
                 <li><a href="/uborka-posle-pereezda" data-page>Уборка после квартирантов</a></li>
               </ul>
@@ -30,8 +31,8 @@
             <details class="m-service-group">
               <summary>По объектам уборки</summary>
               <ul class="m-service-links">
-                <li><a href="#uslugi">Уборка квартир</a></li>
-                <li><a href="#uborka-domov">Уборка домов и коттеджей</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uslugi">Уборка квартир</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-domov">Уборка домов и коттеджей</a></li>
                 <li><a href="/uborka-kuhni" data-page>Уборка кухни</a></li>
                 <li><a href="/uborka-sanuzla" data-page>Уборка санузла</a></li>
                 <li><a href="/uborka-ofisov" data-page>Уборка офисов</a></li>
@@ -43,9 +44,9 @@
             <details class="m-service-group">
               <summary>Мойка и стирка</summary>
               <ul class="m-service-links">
-                <li><a href="#mojka-okon">Мойка окон</a></li>
-                <li><a href="#mojka-okon">Мойка балконов и лоджий</a></li>
-                <li><a href="#mojka-okon">Мойка витрин</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка окон</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка балконов и лоджий</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка витрин</a></li>
                 <li><a href="/shtory" data-page>Стирка штор и тюля</a></li>
               </ul>
             </details>
@@ -55,7 +56,7 @@
               <summary>Химчистка</summary>
               <ul class="m-service-links">
                 <li><a href="/himchistka" data-page>Химчистка мягкой мебели</a></li>
-                <li><a href="#himchistka">Химчистка диванов</a></li>
+                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#himchistka">Химчистка диванов</a></li>
                 <li><a href="/himchistka" data-page>Химчистка кресел и стульев</a></li>
                 <li><a href="/himchistka" data-page>Химчистка матрасов</a></li>
                 <li><a href="/himchistka" data-page>Химчистка ковров</a></li>
@@ -65,13 +66,13 @@
           </li>
         </ul>
       </li>
-      <li><a class="m-item" href="#table-open">Цены</a></li>
+      <li><a class="m-item" href="<?= !empty($isHome) ? '' : '/' ?>#table-open">Цены</a></li>
       <li><a class="m-item" href="/kalkulyator" data-page>Калькулятор</a></li>
       <li>
         <button class="m-item" type="button" aria-expanded="false" aria-controls="m-about">О мастере<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="m-sub" id="m-about" hidden>
-          <li><a href="#o-mastere">О мастере</a></li>
-          <li><a href="#raboty">Примеры работ</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#o-mastere">О мастере</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#raboty">Примеры работ</a></li>
           <li><a href="/otzyvy" data-page>Отзывы клиентов</a></li>
         </ul>
       </li>
@@ -79,10 +80,10 @@
         <button class="m-item" type="button" aria-expanded="false" aria-controls="m-blog">Полезное<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="m-sub" id="m-blog" hidden>
           <li><a href="/blog" data-page>Блог</a></li>
-          <li><a href="#voprosy">Вопросы и ответы</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#voprosy">Вопросы и ответы</a></li>
         </ul>
       </li>
-      <li><a class="m-item" href="#kontakty">Контакты</a></li>
+      <li><a class="m-item" href="<?= !empty($isHome) ? '' : '/' ?>#kontakty">Контакты</a></li>
     </ul>
   </div>
   <div class="panel-foot">

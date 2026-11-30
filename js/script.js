@@ -1,5 +1,5 @@
 
-/* Основной скрипт страницы. При создании отдельной страницы учитывайте обязательные элементы меню, форм и прайса: без них часть обработчиков может вызвать ошибку. */
+/* Общий скрипт сайта. Меню, виджеты и формы подключаются на всех страницах; прайс и портфолио необязательны. */
 (function(){
   var body=document.body;
 
@@ -169,7 +169,10 @@
 
   /* КОНЕЦ: карусель. НАЧАЛО: раскрытие и скрытие прайса. */
   // Price table open / close
-  var tOpen=document.getElementById('table-open'), tWrap=document.getElementById('ptable'), tClose=document.getElementById('table-close'), tLabel=tOpen.querySelector('.t-label');
+  var tOpen=document.getElementById('table-open'), tWrap=document.getElementById('ptable'), tClose=document.getElementById('table-close');
+  // Прайс присутствует не на каждой странице: остальные обработчики должны работать независимо.
+  if(tOpen && tWrap && tClose && tOpen.querySelector('.t-label')){
+  var tLabel=tOpen.querySelector('.t-label');
   function setTable(open){
     tWrap.hidden=!open;
     tOpen.setAttribute('aria-expanded',String(open));
@@ -178,6 +181,10 @@
   }
   tOpen.addEventListener('click',function(){ setTable(tWrap.hidden); });
   tClose.addEventListener('click',function(){ setTable(false); tOpen.focus({preventScroll:true}); });
+  // При переходе с другой страницы сразу раскрываем прайс.
+  if(location.hash==='#table-open') setTable(true);
+  window.addEventListener('hashchange',function(){if(location.hash==='#table-open') setTable(true);});
+  }
 
   /* КОНЕЦ: прайс. НАЧАЛО: заглушки страниц услуг. Для настоящих ссылок уберите data-page в HTML. */
   // "Подробнее": service pages don't exist in the prototype yet

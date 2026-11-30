@@ -1,10 +1,11 @@
-<?php if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; } ?><!-- НАЧАЛО: подвал — контакты, ссылки на услуги и разделы. -->
+<?php if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; } ?><!-- Ссылки на разделы главной учитывают текущую страницу. -->
+<!-- НАЧАЛО: подвал — контакты, ссылки на услуги и разделы. -->
 <footer class="footer" id="kontakty">
   <div class="wrap">
     <div class="f-grid">
       <!-- Контакты мастера: при замене телефона обновите текст, tel и ссылки мессенджеров во всех блоках. -->
       <div class="f-brand">
-        <a class="logo f-logo" href="#top">
+        <a class="logo f-logo" href="<?= !empty($isHome) ? '' : '/' ?>#top">
           <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11"/><path d="M5 10 V20 H19 V10"/><path d="M12 18 C 9 15, 10 12, 14 11 C 15 14, 14 17, 12 18 Z"/></svg>
           <span><b>ProCleaning</b><small>уборка в Слуцке</small></span>
         </a>
@@ -22,9 +23,9 @@
       <nav class="f-col" aria-label="По видам уборки">
         <h3>По видам уборки</h3>
         <ul>
-          <li><a href="#generalnaya-uborka">Генеральная уборка</a></li>
-          <li><a href="#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
-          <li><a href="#uborka-posle-remonta">Уборка после ремонта</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#generalnaya-uborka">Генеральная уборка</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-posle-remonta">Уборка после ремонта</a></li>
           <li><a href="/uborka-posle-pereezda" data-page>Уборка после переезда</a></li>
           <li><a href="/uborka-posle-pereezda" data-page>Уборка после квартирантов</a></li>
         </ul>
@@ -33,8 +34,8 @@
       <nav class="f-col" aria-label="По объектам уборки">
         <h3>По объектам уборки</h3>
         <ul>
-          <li><a href="#uslugi">Уборка квартир</a></li>
-          <li><a href="#uborka-domov">Уборка домов и коттеджей</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uslugi">Уборка квартир</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-domov">Уборка домов и коттеджей</a></li>
           <li><a href="/uborka-kuhni" data-page>Уборка кухни</a></li>
           <li><a href="/uborka-sanuzla" data-page>Уборка санузла</a></li>
           <li><a href="/uborka-ofisov" data-page>Уборка офисов</a></li>
@@ -45,9 +46,9 @@
       <nav class="f-col" aria-label="Мойка и стирка">
         <h3>Мойка и стирка</h3>
         <ul>
-          <li><a href="#mojka-okon">Мойка окон</a></li>
-          <li><a href="#mojka-okon">Мойка балконов и лоджий</a></li>
-          <li><a href="#mojka-okon">Мойка витрин</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка окон</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка балконов и лоджий</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка витрин</a></li>
           <li><a href="/shtory" data-page>Стирка штор и тюля</a></li>
         </ul>
       </nav>
@@ -56,7 +57,7 @@
         <h3>Химчистка</h3>
         <ul>
           <li><a href="/himchistka" data-page>Химчистка мягкой мебели</a></li>
-          <li><a href="#himchistka">Химчистка диванов</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#himchistka">Химчистка диванов</a></li>
           <li><a href="/himchistka" data-page>Химчистка кресел и стульев</a></li>
           <li><a href="/himchistka" data-page>Химчистка матрасов</a></li>
           <li><a href="/himchistka" data-page>Химчистка ковров</a></li>
@@ -67,15 +68,15 @@
       <nav class="f-col" aria-label="Информация">
         <h3>Информация</h3>
         <ul>
-          <li><a href="#top">Главная</a></li>
-          <li><a href="#table-open">Цены</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#top">Главная</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#table-open">Цены</a></li>
           <li><a href="/kalkulyator" data-page>Калькулятор</a></li>
-          <li><a href="#raboty">Примеры работ</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#raboty">Примеры работ</a></li>
           <li><a href="/otzyvy" data-page>Отзывы клиентов</a></li>
-          <li><a href="#o-mastere">О мастере</a></li>
-          <li><a href="#voprosy">Вопросы и ответы</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#o-mastere">О мастере</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#voprosy">Вопросы и ответы</a></li>
           <li><a href="/blog" data-page>Блог</a></li>
-          <li><a href="#kontakty">Контакты</a></li>
+          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#kontakty">Контакты</a></li>
         </ul>
       </nav>
     </div>
