@@ -1,0 +1,16 @@
+<?php
+// Главная страница: общие компоненты подключаются на сервере.
+define('PROCLEANING_PAGE', true);
+require __DIR__ . '/data/contacts.php';
+// Индивидуальные SEO-данные главной страницы.
+$pageTitle = 'Уборка квартир и домов в Слуцке — ProCleaning';
+$pageDescription = 'Уборка квартир и домов в Слуцке: генеральная, после ремонта, мойка окон, химчистка мебели. Частный мастер, цена до начала работы, оплата после приёмки.';
+// Порядок компонентов соответствует исходной HTML-странице.
+require __DIR__ . '/components/head.php';
+require __DIR__ . '/components/header.php';
+require __DIR__ . '/components/mobile-menu.php';
+require __DIR__ . '/components/home.php';
+require __DIR__ . '/components/footer.php';
+require __DIR__ . '/components/widgets.php';
+require __DIR__ . '/components/modals.php';
+require __DIR__ . '/components/scripts.php';
