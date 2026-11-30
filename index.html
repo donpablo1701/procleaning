@@ -132,31 +132,56 @@
       <li>
         <button class="m-item" type="button" aria-expanded="false" aria-controls="m-services">Услуги<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="m-sub" id="m-services" hidden>
-          <li class="group">По видам уборки</li>
-          <li><a href="#generalnaya-uborka">Генеральная уборка</a></li>
-          <li><a href="#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
-          <li><a href="#uborka-posle-remonta">Уборка после ремонта</a></li>
-          <li><a href="/uborka-posle-pereezda" data-page>Уборка после переезда</a></li>
-          <li><a href="/uborka-posle-pereezda" data-page>Уборка после квартирантов</a></li>
-          <li class="group">По объектам уборки</li>
-          <li><a href="#uslugi">Уборка квартир</a></li>
-          <li><a href="#uborka-domov">Уборка домов и коттеджей</a></li>
-          <li><a href="/uborka-kuhni" data-page>Уборка кухни</a></li>
-          <li><a href="/uborka-sanuzla" data-page>Уборка санузла</a></li>
-          <li><a href="/uborka-ofisov" data-page>Уборка офисов</a></li>
-          <li><a href="/uborka-ofisov" data-page>Уборка магазинов</a></li>
-          <li class="group">Мойка и стирка</li>
-          <li><a href="#mojka-okon">Мойка окон</a></li>
-          <li><a href="#mojka-okon">Мойка балконов и лоджий</a></li>
-          <li><a href="#mojka-okon">Мойка витрин</a></li>
-          <li><a href="/shtory" data-page>Стирка штор и тюля</a></li>
-          <li class="group">Химчистка</li>
-          <li><a href="/himchistka" data-page>Химчистка мягкой мебели</a></li>
-          <li><a href="#himchistka">Химчистка диванов</a></li>
-          <li><a href="/himchistka" data-page>Химчистка кресел и стульев</a></li>
-          <li><a href="/himchistka" data-page>Химчистка матрасов</a></li>
-          <li><a href="/himchistka" data-page>Химчистка ковров</a></li>
-          <li><a href="/himchistka" data-page>Химчистка ковролина</a></li>
+          <!-- Вложенные категории мобильного меню: раскрываются нажатием на всю строку. -->
+          <li class="m-service-category">
+            <details class="m-service-group">
+              <summary>По видам уборки</summary>
+              <ul class="m-service-links">
+                <li><a href="#generalnaya-uborka">Генеральная уборка</a></li>
+                <li><a href="#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
+                <li><a href="#uborka-posle-remonta">Уборка после ремонта</a></li>
+                <li><a href="/uborka-posle-pereezda" data-page>Уборка после переезда</a></li>
+                <li><a href="/uborka-posle-pereezda" data-page>Уборка после квартирантов</a></li>
+              </ul>
+            </details>
+          </li>
+          <li class="m-service-category">
+            <details class="m-service-group">
+              <summary>По объектам уборки</summary>
+              <ul class="m-service-links">
+                <li><a href="#uslugi">Уборка квартир</a></li>
+                <li><a href="#uborka-domov">Уборка домов и коттеджей</a></li>
+                <li><a href="/uborka-kuhni" data-page>Уборка кухни</a></li>
+                <li><a href="/uborka-sanuzla" data-page>Уборка санузла</a></li>
+                <li><a href="/uborka-ofisov" data-page>Уборка офисов</a></li>
+                <li><a href="/uborka-ofisov" data-page>Уборка магазинов</a></li>
+              </ul>
+            </details>
+          </li>
+          <li class="m-service-category">
+            <details class="m-service-group">
+              <summary>Мойка и стирка</summary>
+              <ul class="m-service-links">
+                <li><a href="#mojka-okon">Мойка окон</a></li>
+                <li><a href="#mojka-okon">Мойка балконов и лоджий</a></li>
+                <li><a href="#mojka-okon">Мойка витрин</a></li>
+                <li><a href="/shtory" data-page>Стирка штор и тюля</a></li>
+              </ul>
+            </details>
+          </li>
+          <li class="m-service-category">
+            <details class="m-service-group">
+              <summary>Химчистка</summary>
+              <ul class="m-service-links">
+                <li><a href="/himchistka" data-page>Химчистка мягкой мебели</a></li>
+                <li><a href="#himchistka">Химчистка диванов</a></li>
+                <li><a href="/himchistka" data-page>Химчистка кресел и стульев</a></li>
+                <li><a href="/himchistka" data-page>Химчистка матрасов</a></li>
+                <li><a href="/himchistka" data-page>Химчистка ковров</a></li>
+                <li><a href="/himchistka" data-page>Химчистка ковролина</a></li>
+              </ul>
+            </details>
+          </li>
         </ul>
       </li>
       <li><a class="m-item" href="#table-open">Цены</a></li>

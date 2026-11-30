@@ -591,3 +591,22 @@ html{scroll-behavior:smooth}
 /* Дополнительное выпадающее меню о мастере. */
 #dd-about{width:230px;max-height:calc(100dvh - var(--header-h) - 12px);overflow:auto}
 #dd-about a{white-space:normal}
+
+/* Мобильное меню услуг: вложенные категории с крупными плюсами и минусами. */
+#m-services{padding-left:0;border-left:0}
+#m-services .m-service-category{margin:8px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.m-service-group>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:10px 12px;font-size:17px;line-height:1.3;font-weight:800;color:var(--green-ink);background:var(--mint);cursor:pointer;overflow-wrap:anywhere}
+.m-service-group>summary::-webkit-details-marker{display:none}
+.m-service-group>summary::marker{content:""}
+.m-service-group>summary::after{content:"+";display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--green);font-size:28px;font-weight:700;line-height:1}
+.m-service-group[open]>summary{background:var(--mint-2)}
+.m-service-group[open]>summary::after{content:"−"}
+.m-service-group>summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+@media(hover:hover){.m-service-group>summary:hover{background:var(--mint-2)}.m-service-group>summary:hover::after{border-color:var(--green)}}
+.m-service-links{list-style:none;margin:0;padding:4px 12px 6px}
+#m-services .m-service-links a{min-height:44px;display:flex;align-items:center;padding:10px 0;line-height:1.35;overflow-wrap:anywhere}
+.m-service-links li+li{border-top:1px solid var(--line)}
+/* Главный переключатель «Услуги» также показывает плюс и минус. */
+.m-item[aria-controls="m-services"] .chev{display:none}
+.m-item[aria-controls="m-services"]::after{content:"+";display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--green);font-size:28px;line-height:1}
+.m-item[aria-controls="m-services"][aria-expanded="true"]::after{content:"−"}
