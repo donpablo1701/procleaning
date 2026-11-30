@@ -53,6 +53,17 @@
   fabMain.addEventListener('click',function(){ setFab(fabList.hidden); });
   document.addEventListener('click',function(e){ if(!fab.contains(e.target) && !fabList.hidden) setFab(false); });
 
+  /* Кнопка наверх: показываем после прокрутки и учитываем настройку уменьшения анимации. */
+  var backTop=document.getElementById("back-top");
+  if(backTop){
+    var desktopTop=matchMedia("(min-width:768px) and (hover:hover) and (pointer:fine)");
+    function syncBackTop(){var visible=desktopTop.matches && window.scrollY>300;backTop.classList.toggle("is-visible",visible);backTop.tabIndex=visible?0:-1;}
+    window.addEventListener("scroll",syncBackTop,{passive:true});
+    desktopTop.addEventListener("change",syncBackTop);
+    backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});});
+    syncBackTop();
+  }
+
   /* КОНЕЦ: кнопка связи. НАЧАЛО: управление модальными окнами. */
   /* ---- Modals ---- */
   var lastFocus=null, current=null;
