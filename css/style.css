@@ -524,6 +524,9 @@ html{scroll-behavior:smooth}
 .form{display:grid;gap:14px;margin-top:18px}
 .field label,.field .lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .field input[type=text],.field input[type=tel],.field select,.field textarea{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;color:var(--ink);background:#FFFFFF}
+/* Второй уровень выбора услуги в форме оценки стоимости. */
+.service-choice{margin-top:10px;min-width:0}
+.field select{max-width:100%;min-width:0;text-overflow:ellipsis}
 .field textarea{min-height:84px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green)}
 .field input[aria-invalid=true]{border-color:#B3261E}

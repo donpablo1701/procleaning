@@ -1051,22 +1051,52 @@
         <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+375 (__) ___-__-__" data-phone>
       </div>
       <div class="field">
-        <!-- Список услуг: обновляйте option при добавлении услуги. -->
-        <label for="f-service">Что нужно сделать</label>
-        <select id="f-service" name="service">
-          <option>Генеральная уборка</option>
-          <option>Поддерживающая уборка</option>
-          <option>Уборка после ремонта</option>
-          <option>Уборка после переезда / квартирантов</option>
-          <option>Уборка частного дома</option>
-          <option>Уборка кухни</option>
-          <option>Уборка санузла</option>
-          <option>Мойка окон</option>
-          <option>Шторы: снять, постирать, повесить</option>
-          <option>Химчистка мебели и ковров</option>
-          <option>Офис или магазин</option>
-          <option>Другое / не знаю</option>
+        <!-- Двухуровневый выбор услуги: категории совпадают с верхним меню. -->
+        <label for="f-service-category">Что нужно сделать</label>
+        <select id="f-service-category" data-service-category aria-controls="f-service">
+          <option value="">Выберите категорию</option>
+          <option value="0">По видам уборки</option>
+          <option value="1">По объектам уборки</option>
+          <option value="2">Мойка и стирка</option>
+          <option value="3">Химчистка</option>
+          <option value="other">Другое / Нужна консультация</option>
         </select>
+        <div class="service-choice" data-service-choice hidden>
+          <label for="f-service">Конкретная услуга</label>
+          <select id="f-service" name="service" data-service-select>
+            <option value="">Выберите услугу</option>
+            <optgroup label="По видам уборки" data-category="0">
+              <option>Генеральная уборка</option>
+              <option>Поддерживающая уборка</option>
+              <option>Уборка после ремонта</option>
+              <option>Уборка после переезда</option>
+              <option>Уборка после квартирантов</option>
+            </optgroup>
+            <optgroup label="По объектам уборки" data-category="1">
+              <option>Уборка квартир</option>
+              <option>Уборка домов и коттеджей</option>
+              <option>Уборка кухни</option>
+              <option>Уборка санузла</option>
+              <option>Уборка офисов</option>
+              <option>Уборка магазинов</option>
+            </optgroup>
+            <optgroup label="Мойка и стирка" data-category="2">
+              <option>Мойка окон</option>
+              <option>Мойка балконов и лоджий</option>
+              <option>Мойка витрин</option>
+              <option>Стирка штор и тюля</option>
+            </optgroup>
+            <optgroup label="Химчистка" data-category="3">
+              <option>Химчистка мягкой мебели</option>
+              <option>Химчистка диванов</option>
+              <option>Химчистка кресел и стульев</option>
+              <option>Химчистка матрасов</option>
+              <option>Химчистка ковров</option>
+              <option>Химчистка ковролина</option>
+            </optgroup>
+            <option value="Другое / Нужна консультация" data-category="other">Другое / Нужна консультация</option>
+          </select>
+        </div>
       </div>
       <!-- Загрузка фото и область предпросмотра. -->
       <div class="field">
