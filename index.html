@@ -1051,51 +1051,47 @@
         <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+375 (__) ___-__-__" data-phone>
       </div>
       <div class="field">
-        <!-- Двухуровневый выбор услуги: категории совпадают с верхним меню. -->
-        <label for="f-service-category">Что нужно сделать</label>
-        <select id="f-service-category" data-service-category aria-controls="f-service">
-          <option value="">Выберите категорию</option>
-          <option value="0">По видам уборки</option>
-          <option value="1">По объектам уборки</option>
-          <option value="2">Мойка и стирка</option>
-          <option value="3">Химчистка</option>
-          <option value="other">Другое / Нужна консультация</option>
-        </select>
-        <div class="service-choice" data-service-choice hidden>
-          <label for="f-service">Конкретная услуга</label>
-          <select id="f-service" name="service" data-service-select>
-            <option value="">Выберите услугу</option>
-            <optgroup label="По видам уборки" data-category="0">
-              <option>Генеральная уборка</option>
-              <option>Поддерживающая уборка</option>
-              <option>Уборка после ремонта</option>
-              <option>Уборка после переезда</option>
-              <option>Уборка после квартирантов</option>
-            </optgroup>
-            <optgroup label="По объектам уборки" data-category="1">
-              <option>Уборка квартир</option>
-              <option>Уборка домов и коттеджей</option>
-              <option>Уборка кухни</option>
-              <option>Уборка санузла</option>
-              <option>Уборка офисов</option>
-              <option>Уборка магазинов</option>
-            </optgroup>
-            <optgroup label="Мойка и стирка" data-category="2">
-              <option>Мойка окон</option>
-              <option>Мойка балконов и лоджий</option>
-              <option>Мойка витрин</option>
-              <option>Стирка штор и тюля</option>
-            </optgroup>
-            <optgroup label="Химчистка" data-category="3">
-              <option>Химчистка мягкой мебели</option>
-              <option>Химчистка диванов</option>
-              <option>Химчистка кресел и стульев</option>
-              <option>Химчистка матрасов</option>
-              <option>Химчистка ковров</option>
-              <option>Химчистка ковролина</option>
-            </optgroup>
-            <option value="Другое / Нужна консультация" data-category="other">Другое / Нужна консультация</option>
-          </select>
+        <!-- Единый раскрывающийся список услуг с вложенными категориями. -->
+        <label id="f-service-label" for="f-service-trigger">Что нужно сделать</label>
+        <div class="service-picker" data-service-picker>
+          <input type="hidden" id="f-service" name="service" value="">
+          <button type="button" class="service-trigger" id="f-service-trigger" aria-expanded="false" aria-controls="f-service-menu"><span>Выберите услугу</span><span aria-hidden="true">⌄</span></button>
+          <div class="service-menu" id="f-service-menu" hidden>
+            <details class="service-group">
+              <summary>По видам уборки</summary>
+              <button type="button" data-service-option>Генеральная уборка</button>
+              <button type="button" data-service-option>Поддерживающая уборка</button>
+              <button type="button" data-service-option>Уборка после ремонта</button>
+              <button type="button" data-service-option>Уборка после переезда</button>
+              <button type="button" data-service-option>Уборка после квартирантов</button>
+            </details>
+            <details class="service-group">
+              <summary>По объектам уборки</summary>
+              <button type="button" data-service-option>Уборка квартир</button>
+              <button type="button" data-service-option>Уборка домов и коттеджей</button>
+              <button type="button" data-service-option>Уборка кухни</button>
+              <button type="button" data-service-option>Уборка санузла</button>
+              <button type="button" data-service-option>Уборка офисов</button>
+              <button type="button" data-service-option>Уборка магазинов</button>
+            </details>
+            <details class="service-group">
+              <summary>Мойка и стирка</summary>
+              <button type="button" data-service-option>Мойка окон</button>
+              <button type="button" data-service-option>Мойка балконов и лоджий</button>
+              <button type="button" data-service-option>Мойка витрин</button>
+              <button type="button" data-service-option>Стирка штор и тюля</button>
+            </details>
+            <details class="service-group">
+              <summary>Химчистка</summary>
+              <button type="button" data-service-option>Химчистка мягкой мебели</button>
+              <button type="button" data-service-option>Химчистка диванов</button>
+              <button type="button" data-service-option>Химчистка кресел и стульев</button>
+              <button type="button" data-service-option>Химчистка матрасов</button>
+              <button type="button" data-service-option>Химчистка ковров</button>
+              <button type="button" data-service-option>Химчистка ковролина</button>
+            </details>
+            <button type="button" data-service-option>Другое / Нужна консультация</button>
+          </div>
         </div>
       </div>
       <!-- Загрузка фото и область предпросмотра. -->

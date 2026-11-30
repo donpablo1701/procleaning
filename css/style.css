@@ -524,9 +524,19 @@ html{scroll-behavior:smooth}
 .form{display:grid;gap:14px;margin-top:18px}
 .field label,.field .lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .field input[type=text],.field input[type=tel],.field select,.field textarea{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;color:var(--ink);background:#FFFFFF}
-/* Второй уровень выбора услуги в форме оценки стоимости. */
-.service-choice{margin-top:10px;min-width:0}
-.field select{max-width:100%;min-width:0;text-overflow:ellipsis}
+/* Единый список услуг: вложенные категории, ограниченная высота и прокрутка внутри формы. */
+.service-picker{position:relative;min-width:0}
+.service-trigger{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer}
+.service-trigger:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.service-trigger[aria-expanded=true]{border-color:var(--green)}
+.service-menu{margin-top:6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;max-height:min(300px,40dvh);overflow-y:auto;overscroll-behavior:contain;padding:4px}
+.service-group+ .service-group{border-top:1px solid var(--line)}
+.service-group summary{cursor:pointer;padding:12px 10px;font-weight:800;color:var(--green-ink);font-size:15px}
+.service-menu button{display:block;width:100%;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);text-align:left;padding:11px 12px;cursor:pointer;border-radius:8px;overflow-wrap:anywhere}
+.service-group button{padding-left:24px}
+.service-menu button:hover,.service-menu button:focus-visible,.service-group summary:hover{background:var(--mint)}
+.service-menu>button{border-top:1px solid var(--line)}
+@media(max-height:640px){.service-trigger{min-height:44px;padding:9px 12px}}
 .field textarea{min-height:84px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green)}
 .field input[aria-invalid=true]{border-color:#B3261E}

@@ -183,19 +183,15 @@
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(){ var t=document.getElementById(a.getAttribute('href').slice(1)); if(t && t.classList.contains('svc')) t.classList.add('in'); });
   });
-  /* Выбор услуги по категории: нативные списки удобны на телефонах и с клавиатуры. */
-  document.querySelectorAll('[data-service-category]').forEach(function(category){
-    var field=category.closest('.field'), choice=field.querySelector('[data-service-choice]'), select=field.querySelector('[data-service-select]');
-    var groups=Array.from(select.querySelectorAll('optgroup')).map(function(g){return {key:g.dataset.category,options:Array.from(g.querySelectorAll('option')).map(function(o){return o.textContent;})};});
-    function sync(){
-      select.replaceChildren(new Option('Выберите услугу',''));
-      var key=category.value, group=groups.find(function(g){return g.key===key;});
-      choice.hidden=!group;
-      if(group) group.options.forEach(function(name){select.add(new Option(name,name));});
-      if(key==='other'){select.add(new Option('Другое / Нужна консультация','Другое / Нужна консультация'));select.value='Другое / Нужна консультация';}
-    }
-    category.addEventListener('change',sync);
-    sync();
+  /* Единое меню услуг: раскрытие категорий, выбор и закрытие вне списка. */
+  document.querySelectorAll('[data-service-picker]').forEach(function(picker){
+    var trigger=picker.querySelector('.service-trigger'), menu=picker.querySelector('.service-menu'), value=picker.querySelector('input');
+    function close(){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}
+    trigger.addEventListener('click',function(){if(!menu.hidden){close();return;}menu.hidden=false;trigger.setAttribute('aria-expanded','true');});
+    picker.querySelectorAll('details').forEach(function(group){group.addEventListener('toggle',function(){if(group.open)picker.querySelectorAll('details').forEach(function(other){if(other!==group)other.open=false;});});});
+    picker.querySelectorAll('[data-service-option]').forEach(function(option){option.addEventListener('click',function(){value.value=option.textContent.trim();trigger.firstElementChild.textContent=value.value;close();trigger.focus({preventScroll:true});});});
+    document.addEventListener('click',function(e){if(!picker.contains(e.target))close();});
+    picker.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){e.stopPropagation();close();trigger.focus();}});
   });
 
   /* КОНЕЦ: навигация. НАЧАЛО: проверка форм и закрытие окон. Реальная отправка на сервер пока отсутствует. */
@@ -208,8 +204,8 @@
       var ph=form.querySelector('[data-phone]');
       if(!isValidPhone(ph.value)){ err.textContent='Проверьте номер: нужен белорусский формат, например +375 (29) 123-45-67.'; err.hidden=false; ph.focus(); return; }
       if(!form.querySelector('[data-consent]').checked){ err.textContent='Отметьте согласие на обработку данных.'; err.hidden=false; return; }
-      var category=form.querySelector('[data-service-category]'), service=form.querySelector('[data-service-select]');
-      if(category && (!category.value || !service.value)){ err.textContent='Выберите категорию и услугу или вариант «Другое / Нужна консультация».'; err.hidden=false; (category.value?service:category).focus(); return; }
+      var picker=form.querySelector('[data-service-picker]');
+      if(picker && !picker.querySelector('input').value){err.textContent='Выберите услугу или вариант «Другое / Нужна консультация».';err.hidden=false;picker.querySelector('.service-trigger').focus();return;}
       err.hidden=true; form.hidden=true; done.hidden=false;
     });
   });
