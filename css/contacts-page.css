@@ -1,0 +1,11 @@
+@import url('/css/works.css?v=2');
+/* Индивидуальные стили страницы контактов. */
+.contacts-page .contact-details,.contacts-page .contact-area,.contacts-page .contact-seo{padding:clamp(28px,4vw,54px) 0}
+.contacts-page .contact-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.contacts-page .contact-card{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);background:var(--card-bg);min-width:0}
+.contacts-page .contact-number{display:block;color:var(--green);font-size:clamp(22px,3vw,30px);font-weight:900;overflow-wrap:anywhere;margin-bottom:12px}
+.contacts-page .contact-card .btn-more,.contacts-page .contact-card .btn-order{display:inline-flex;max-width:100%}
+.contacts-page .contact-area{background:var(--mint)}
+.contacts-page .contact-seo a{color:var(--green);text-decoration:underline}
+@media(min-width:860px){.contacts-page .contact-heading{display:flex;align-items:center;gap:20px}.contacts-page .contact-heading::after{content:"";flex:1;height:3px;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--mint-2),transparent)}}
+@media(max-width:650px){.contacts-page .contact-cards{grid-template-columns:1fr}}
