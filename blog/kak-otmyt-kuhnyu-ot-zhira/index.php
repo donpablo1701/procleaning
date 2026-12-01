@@ -10,8 +10,8 @@ $pageTitle = 'Как отмыть кухню от застарелого жир�
 $pageDescription = 'Чем отмыть застарелый жир с кухонных шкафов, фасадов, плитки и вытяжки. Безопасные способы очистки, рекомендации мастера и чек-лист уборки.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-otmyt-kuhnyu-ot-zhira.webp';
+$articleAlt = 'Очистка кухонных поверхностей от жира';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
