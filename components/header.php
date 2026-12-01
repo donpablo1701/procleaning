@@ -70,8 +70,8 @@
         <div class="dropdown" id="dd-blog"><ul>
           <li><a href="/blog/"><span>Блог</span></a></li>
           <li><a href="/voprosy-i-otvety/"><span>Вопросы и ответы</span></a></li>
-          <li><a href="/uborka-territorii/" data-page><span>Уборка территории</span></a></li>
-          <li><a href="/pokos-travy/" data-page><span>Покос травы</span></a></li>
+          <li><a href="/uborka-territorii/"><span>Уборка территории</span></a></li>
+          <li><a href="/pokos-travy/"><span>Покос травы</span></a></li>
         </ul></div>
       </li>
       <li><a class="nav-link" href="<?= !empty($isHome) ? '' : '/' ?>#kontakty"><span>Контакты</span></a></li>
