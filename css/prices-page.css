@@ -46,3 +46,13 @@
 .prices-page .full-price-group tbody tr:nth-child(even){background:rgba(47,107,71,.035)}
 .prices-page .full-price-close{justify-self:center}
 @media(max-width:480px){.prices-page .full-price-group th,.prices-page .full-price-group td{padding:10px;font-size:14px}.prices-page .full-price-group th:last-child,.prices-page .full-price-group td:last-child{width:38%}.prices-page .full-price-close{width:100%;justify-content:center}}
+
+/* Тематические векторные иллюстрации: только на странице цен. */
+.prices-page .price-benefits span::before{content:none}
+.prices-page .price-benefits span,.prices-page .price-nav a{display:flex;align-items:center;gap:12px}
+.prices-page .price-icon{display:block;width:44px;height:44px;flex-shrink:0;color:var(--green)}
+.prices-page .price-factors .price-icon{margin-bottom:8px}
+.prices-page .price-tile-icon{display:block;width:100%;height:64px;color:var(--green)}
+.prices-page #windows .price-tile-icon{height:90px}
+.prices-page .price-icon-heading{display:flex;align-items:center;gap:12px}
+@media(max-width:480px){.prices-page .price-benefits span,.prices-page .price-nav a{flex-direction:column;align-items:flex-start;gap:6px;overflow-wrap:anywhere}.prices-page .price-icon{width:36px;height:36px}.prices-page .price-tile-icon{height:52px}}
