@@ -11,7 +11,7 @@ const selected=id=>$(id).value;
 const label=id=>$(id).selectedOptions[0].textContent;
 const fields=[...form.querySelectorAll('[data-key]')];
 const known=k=>prices&&Object.prototype.hasOwnProperty.call(prices,k)&&(prices[k]===null||Number.isFinite(prices[k])&&prices[k]>=0);
-const requiredKeys=[...fields.map(f=>f.dataset.key),'window_min','territory_once','territory_regular','kitchen_regular','kitchen_general','kitchen_full','bath_regular','bath_general','office_once','office_regular','office_general','office_repair',...['general','regular','repair','move'].flatMap(t=>['1','2','3','m2'].map(s=>t+'_'+s))];
+const requiredKeys=[...fields.map(f=>f.dataset.key),'window_min','kitchen_regular','kitchen_general','kitchen_full','bath_regular','bath_general','office_once','office_regular','office_general','office_repair',...['general','regular','repair','move'].flatMap(t=>['1','2','3','m2'].map(s=>t+'_'+s))];
 if(!requiredKeys.every(known)){ $('calc-lines').textContent='Тарифы временно недоступны. Уточните стоимость по телефону.';return; }
 for(const el of form.querySelectorAll('[data-rate]')){const k=el.dataset.rate;const field=fields.find(f=>f.dataset.key===k);el.textContent=prices[k]===null?'По договорённости':money(prices[k])+' / '+field.dataset.unit;}
 $('calc-window-min').textContent=money(prices.window_min);
@@ -23,7 +23,7 @@ if(prices[key]===null){pending.push({key,name,quantity,unit,rate:null,subtotal:n
 items.push({key,name,quantity,unit,rate:prices[key],subtotal:round(quantity*prices[key])});
 }
 function quantity(el,required=false){
-if(el.value===''&&!required)return 0;
+if(el.value===''&&!required&&!el.validity.badInput)return 0;
 const n=el.valueAsNumber;
 if(!Number.isFinite(n)||!el.validity.valid||n<0||(required&&n<=0)){errors.push('Укажите корректное значение: '+(el.dataset.label||el.name));return 0;}
 return n;
@@ -37,18 +37,13 @@ $('calc-home-price').textContent='';
 if(clean){
 const key=clean+'_'+room;
 const n=room==='m2'?quantity(areaField,true):1;
-const name=label('clean_type')+' уборка — '+form.querySelector('[name="room_type"]:checked').parentElement.textContent.trim().replace(/\s+/g,' ');
+const name=({general:'Генеральная уборка',regular:'Поддерживающая уборка',repair:'Уборка после ремонта',move:'Уборка после переезда и квартирантов'}[clean])+' — '+form.querySelector('[name="room_type"]:checked').parentElement.textContent.trim().replace(/\s+/g,' ');
 if(n>0){add(key,name,n,room==='m2'?'м²':'объект');$('calc-home-price').textContent=prices[key]===null?'По договорённости':money(round(n*prices[key]));}
 }
 for(const [id,prefix] of [['kitchen_type','Кухня'],['bath_type','Санузел']])if(selected(id)&&!$(id).disabled)add(selected(id),prefix+' — '+label(id),1,'объект');
 for(const f of fields){const n=quantity(f);if(n>0)add(f.dataset.key,f.dataset.label,n,f.dataset.unit);}
 const office=selected('office_type');$('office_area').disabled=!office;
 if(office){const n=quantity($('office_area'),true);if(n>0)add(office,'Офис / магазин — '+label('office_type'),n,'м²');}
-const territory=selected('territory_type'),mowing=form.elements.mowing.checked;
-$('territory_area').disabled=!(territory||mowing);
-const territoryArea=territory||mowing?quantity($('territory_area')):0;
-if(territory)add(territory,label('territory_type')+' территории',territoryArea||1,territoryArea?'м²':'объект');
-if(mowing)pending.push({key:'mowing',name:'Покос травы',quantity:territoryArea||1,unit:territoryArea?'м²':'объект',rate:null,subtotal:null});
 const windows=items.filter(x=>x.key.startsWith('window_'));
 const windowSum=round(windows.reduce((s,x)=>s+x.subtotal,0));
 if(windows.length&&items.length===windows.length&&!pending.length&&windowSum<prices.window_min){items.push({key:'window_min',name:'Доплата до минимального заказа мойки окон',quantity:1,unit:'заказ',rate:round(prices.window_min-windowSum),subtotal:round(prices.window_min-windowSum)});}
@@ -62,7 +57,7 @@ for(const e of errors)line(e,'Уточните');
 if(!hasItems&&!errors.length)lines.textContent='Выберите услуги для расчёта.';
 $('calc-total').textContent=errors.length?'Уточните параметры':items.length?'от '+money(total)+(pending.length?' + индивидуальная оценка':''):pending.length?'По договорённости':'—';
 $('estimated-total').value=!errors.length&&items.length?String(total):'';
-$('calculation-json').value=JSON.stringify({version:1,currency:'BYN',source:'calculator',items,pending,estimated_total:!errors.length&&items.length?total:null,valid:!errors.length&&hasItems,parameters:{clean_type:clean||null,room_type:clean?room:null,home_area:clean&&room==='m2'?areaField.valueAsNumber:null,office_type:office||null,office_area:office?$('office_area').valueAsNumber:null,territory_area:territoryArea||null}});
+$('calculation-json').value=JSON.stringify({version:1,currency:'BYN',source:'calculator',items,pending,estimated_total:!errors.length&&items.length?total:null,valid:!errors.length&&hasItems,parameters:{clean_type:clean||null,room_type:clean?room:null,home_area:clean&&room==='m2'?areaField.valueAsNumber:null,office_type:office||null,office_area:office?$('office_area').valueAsNumber:null}});
 }
 form.addEventListener('input',calculate);form.addEventListener('change',calculate);
 form.addEventListener('submit',e=>e.preventDefault());
