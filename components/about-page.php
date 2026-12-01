@@ -61,5 +61,5 @@
     <details class="faq-item"><summary><span class="q-num">15</span><span class="q-text">Нужно ли куда-то отвозить диван, ковёр или шторы?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Диваны и ковры чищу на дому у клиента, поэтому не нужно организовывать их перевозку. Со шторами возможен другой порядок: могу снять их, забрать для стирки и вернуть с навеской. Условия и сроки согласуем заранее.</p></div></details>
   </div></div></section>
   <!-- Финальный призыв к контакту. -->
-  <section class="mp-section"><div class="wrap mp-final"><h2>Давайте обсудим уборку вашего дома</h2><p>Расскажите, какая помощь вам нужна. Проконсультирую и помогу определиться с объёмом работ.</p><div class="about-cta"><button class="btn-order" type="button" data-open="call-modal" data-service="О мастере: финальный блок">Заказать звонок</button><a class="btn-more" href="<?= $contacts['tel'] ?>"><?= $contacts['display'] ?></a></div></div></section>
+  <?php require __DIR__.'/contact-cta.php'; ?>
 </main>
