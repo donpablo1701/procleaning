@@ -1,0 +1,14 @@
+/* Тематические аккордеоны и чередующиеся карточки ответов. */
+@import url("/css/works.css?v=2");
+.faq-topics{display:grid;gap:16px}
+.faq-page .faq-topic>summary{padding:clamp(16px,2.5vw,26px);gap:14px}
+.faq-page .faq-topic h2{font-size:clamp(19px,2.5vw,29px);margin:0;flex:1;line-height:1.3}
+.faq-topic .topic-count{color:var(--muted);font-size:14px}
+.faq-topic-body{display:grid;gap:18px;padding:clamp(14px,3vw,30px)}
+.faq-answer-card{width:88%;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--card-bg);overflow-wrap:anywhere}
+.faq-answer-card:nth-child(even){justify-self:end;background:var(--mint)}
+.faq-page .faq-answer-card h3{color:var(--green);font-size:clamp(19px,2.2vw,25px);padding-bottom:12px;border-bottom:1px solid var(--line);margin:0 0 14px}
+.faq-answer-card:nth-child(even) h3{text-align:right}
+.faq-page .faq-answer-card p{margin:0;line-height:1.75}
+.faq-answer-card a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:859px){.faq-answer-card{width:100%}.faq-answer-card:nth-child(even) h3{text-align:left}}
