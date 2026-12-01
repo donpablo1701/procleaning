@@ -1,0 +1,11 @@
+/* Каталог услуг: общая типографика внутренних страниц. */
+@import url("/css/works.css?v=2");
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.catalog-card{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card-bg)}
+.catalog-page .catalog-card h2{font-size:clamp(23px,2.4vw,30px);color:var(--green)}
+.catalog-card ul{list-style:none;padding:0;margin:0}
+.catalog-card li+li{border-top:1px solid var(--line)}
+.catalog-card li a,.catalog-card li button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 8px;text-align:left;font:inherit;font-weight:700;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;border-radius:8px}
+.catalog-card li span{color:var(--green)}
+.catalog-card li a:hover,.catalog-card li button:hover{background:var(--mint)}
+@media(max-width:680px){.catalog-grid{grid-template-columns:1fr;gap:14px}.catalog-card{padding:18px}}

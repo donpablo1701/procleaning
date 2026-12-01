@@ -73,6 +73,7 @@
           <li><a href="/kalkulyator" data-page>Калькулятор</a></li>
           <li><a href="/primery-rabot/">Примеры работ</a></li>
           <li><a href="/otzyvy/">Отзывы клиентов</a></li>
+          <li><a href="/uslugi/">Все услуги</a></li>
           <li><a href="/o-mastere/">О мастере</a></li>
           <li><a href="<?= !empty($isHome) ? '' : '/' ?>#voprosy">Вопросы и ответы</a></li>
           <li><a href="/blog" data-page>Блог</a></li>
