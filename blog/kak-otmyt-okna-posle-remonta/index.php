@@ -10,8 +10,8 @@ $pageTitle = 'Как отмыть пластиковые окна после р�
 $pageDescription = 'Как очистить пластиковые окна после ремонта от краски, грунтовки, скотча, защитной плёнки и монтажной пены. Безопасные способы и чек-лист.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-otmyt-okna-posle-remonta.webp';
+$articleAlt = 'Очистка окна после ремонта';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
