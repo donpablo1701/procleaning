@@ -14,6 +14,12 @@
 .contacts-page .contact-messengers{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .contacts-page .contact-unavailable{opacity:.6;cursor:default}
 .contacts-page .contact-area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);align-items:center}
-.contacts-page .contact-map{min-height:320px;border:1px dashed var(--line);border-radius:18px;overflow:hidden;background:var(--card-bg);display:grid;place-items:center;color:var(--muted);text-align:center}
-.contacts-page .contact-map iframe{display:block;width:100%;height:360px;border:0}
-@media(max-width:859px){.contacts-page .contact-area-grid{grid-template-columns:1fr}.contacts-page .contact-map{min-height:280px}}
+.contacts-page .contact-map{min-width:0;min-height:615px;border-radius:18px;overflow:hidden;background:var(--card-bg)}
+.contacts-page .contact-map iframe{display:block;width:100%;height:615px;border:0}
+@media(max-width:859px){.contacts-page .contact-area-grid{grid-template-columns:1fr}}
+
+/* Фирменные цвета мессенджеров только на странице контактов. */
+.contacts-page .contact-messengers .contact-viber{background:#7360F2;border-color:#7360F2;color:#fff}
+.contacts-page .contact-messengers .contact-telegram{background:#229ED9;border-color:#229ED9;color:#fff}
+.contacts-page .contact-messengers a.contact-viber:hover{background:#5b48d4;border-color:#5b48d4;color:#fff}
+.contacts-page .contact-messengers a.contact-telegram:hover{background:#187eaf;border-color:#187eaf;color:#fff}
