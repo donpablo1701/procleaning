@@ -15,6 +15,7 @@ const requiredKeys=[...fields.map(f=>f.dataset.key),'window_min','kitchen_regula
 if(!requiredKeys.every(known)){ $('calc-lines').textContent='Тарифы временно недоступны. Уточните стоимость по телефону.';return; }
 for(const el of form.querySelectorAll('[data-rate]')){const k=el.dataset.rate;const field=fields.find(f=>f.dataset.key===k);el.textContent=prices[k]===null?'По договорённости':money(prices[k])+' / '+field.dataset.unit;}
 $('calc-window-min').textContent=money(prices.window_min);
+let orderValid=false;
 function calculate(){
 const items=[], pending=[], errors=[];
 function add(key,name,quantity,unit){
@@ -49,6 +50,8 @@ const windowSum=round(windows.reduce((s,x)=>s+x.subtotal,0));
 if(windows.length&&items.length===windows.length&&!pending.length&&windowSum<prices.window_min){items.push({key:'window_min',name:'Доплата до минимального заказа мойки окон',quantity:1,unit:'заказ',rate:round(prices.window_min-windowSum),subtotal:round(prices.window_min-windowSum)});}
 const total=round(items.reduce((s,x)=>s+x.subtotal,0));
 const hasItems=items.length>0||pending.length>0;
+orderValid=!errors.length&&hasItems;
+$('calc-callback-open').disabled=!orderValid;
 const lines=$('calc-lines');lines.replaceChildren();
 function line(name,value){const row=document.createElement('div');row.className='calc-line';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=name;b.textContent=value;row.append(a,b);lines.append(row);}
 for(const x of items)line(x.name+' · '+x.quantity+' '+x.unit,money(x.subtotal));
@@ -60,7 +63,18 @@ $('estimated-total').value=!errors.length&&items.length?String(total):'';
 $('calculation-json').value=JSON.stringify({version:1,currency:'BYN',source:'calculator',items,pending,estimated_total:!errors.length&&items.length?total:null,valid:!errors.length&&hasItems,parameters:{clean_type:clean||null,room_type:clean?room:null,home_area:clean&&room==='m2'?areaField.valueAsNumber:null,office_type:office||null,office_area:office?$('office_area').valueAsNumber:null}});
 }
 form.addEventListener('input',calculate);form.addEventListener('change',calculate);
-form.addEventListener('submit',e=>e.preventDefault());
+// Контактный этап остаётся частью той же формы и того же расчёта.
+function callbackStage(open){
+  $('calc-callback').hidden=!open;
+  $('calc-order-actions').hidden=open;
+  $('calc-callback-open').setAttribute('aria-expanded',String(open));
+  for(const id of ['calc-name','calc-phone','calc-consent'])$(id).disabled=!open;
+  if(open)$('calc-name').focus();else $('calc-callback-open').focus();
+}
+$('calc-callback-open').addEventListener('click',()=>{calculate();if(orderValid)callbackStage(true);});
+$('calc-callback-back').addEventListener('click',()=>callbackStage(false));
+// До подключения серверного обработчика не отправляем данные и не имитируем успех.
+form.addEventListener('submit',e=>{e.preventDefault();calculate();});
 $('calc-reset').addEventListener('click',()=>{for(const el of form.querySelectorAll('.calc-options input,.calc-options select')){if(el.type==='radio')el.checked=el.defaultChecked;else if(el.type==='checkbox')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=el.defaultValue;}calculate();});
 calculate();
 })();
