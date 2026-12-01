@@ -10,8 +10,8 @@ $pageTitle = 'Как помыть окна без разводов — поша�
 $pageDescription = 'Как правильно мыть пластиковые и деревянные окна без разводов. Выбор средств, техника работы водосгоном, советы мастера и чек-лист.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-pomyt-okna-bez-razvodov.webp';
+$articleAlt = 'Мойка окон';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
