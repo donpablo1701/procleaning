@@ -58,6 +58,13 @@ if (!empty($pageContent)) {
         $page['hasPart'] = ['@id'=>$url.'#faq'];
     }
 }
+// Тематический FAQ: те же данные, что и в видимых карточках.
+if ($pagePath === '/voprosy-i-otvety/' && !empty($faqGroups)) {
+    $page['mainEntity'] = [];
+    foreach ($faqGroups as $group) foreach ($group['items'] as [$question,$answer]) {
+        $page['mainEntity'][] = ['@type'=>'Question','name'=>$question,'acceptedAnswer'=>['@type'=>'Answer','text'=>trim(html_entity_decode(strip_tags($answer), ENT_QUOTES | ENT_HTML5, 'UTF-8'))]];
+    }
+}
 // Статьи блога: отдельная сущность BlogPosting и фактическая дата публикации.
 if (!empty($articleTitle)) {
     $schema[] = ['@type'=>'BlogPosting','@id'=>$url.'#article','headline'=>$articleTitle,'description'=>$pageDescription,'image'=>$base.$articleImage,'datePublished'=>$articleDate,'author'=>['@type'=>'Person','@id'=>$personId,'name'=>$business['master'],'url'=>$base.'/o-mastere/'],'publisher'=>['@id'=>$businessId],'mainEntityOfPage'=>['@id'=>$page['@id']],'inLanguage'=>$business['language']];
