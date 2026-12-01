@@ -55,7 +55,7 @@
           </div>
         </div>
       </li>
-      <li><a class="nav-link" href="<?= !empty($isHome) ? '' : '/' ?>#table-open"><span>Цены</span></a></li>
+      <li><a class="nav-link" href="/ceny/"><span>Цены</span></a></li>
       <li><a class="nav-link" href="/kalkulyator" data-page><span>Калькулятор</span></a></li>
       <li class="has-sub">
         <div class="nav-parent"><a class="nav-link" href="/o-mastere/"><span>О мастере</span></a><button class="nav-toggle" type="button" aria-label="Раскрыть: О мастере" aria-expanded="false" aria-controls="dd-about"><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
