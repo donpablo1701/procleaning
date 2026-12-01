@@ -19,6 +19,40 @@ $price = static function ($key, $unit = 'руб.', $prefix = 'от ') use ($tari
 <section class="price-section" id="carpets"><div class="wrap"><h2 class="price-heading">Химчистка ковров и ковролина</h2><article class="tariff-block"><h3>Чистка на дому</h3><div class="tariff-grid"><div class="tariff-tile"><span class="tariff-name">Ковёр с коротким ворсом</span><strong class="tariff-value"><?= $price('carpet_short', 'руб./м²') ?></strong></div><div class="tariff-tile"><span class="tariff-name">Ковёр с длинным ворсом</span><strong class="tariff-value"><?= $price('carpet_long', 'руб./м²') ?></strong></div><div class="tariff-tile"><span class="tariff-name">Ковролин</span><strong class="tariff-value"><?= $price('carpet_floor', 'руб./м²') ?></strong></div></div><div class="tariff-actions"><button class="btn-order" type="button" data-open="call-modal" data-service="Чистка на дому">Заказать</button></div></article></div></section>
 <section class="price-section" id="offices"><div class="wrap"><h2 class="works-heading-right">Уборка офисов и магазинов</h2><article class="tariff-block"><h3>Коммерческие помещения</h3><div class="tariff-grid"><div class="tariff-tile"><span class="tariff-name">Разовая поддерживающая</span><strong class="tariff-value"><?= $price('office_once', 'руб./м²') ?></strong></div><div class="tariff-tile"><span class="tariff-name">Регулярная</span><strong class="tariff-value"><?= $price('office_regular', 'руб./м²') ?></strong></div><div class="tariff-tile"><span class="tariff-name">Генеральная</span><strong class="tariff-value"><?= $price('office_general', 'руб./м²') ?></strong></div><div class="tariff-tile"><span class="tariff-name">После ремонта</span><strong class="tariff-value"><?= $price('office_repair', 'руб./м²') ?></strong></div></div><div class="tariff-actions"><button class="btn-order" type="button" data-open="call-modal" data-service="Коммерческие помещения">Заказать</button></div></article></div></section>
 <section class="price-section" id="territory"><div class="wrap"><h2 class="price-heading">Уборка территории и покос травы</h2><article class="tariff-block"><h3>Уход за участками</h3><p>Стоимость зависит от объёма и состояния территории.</p><div class="tariff-grid"><div class="tariff-tile"><span class="tariff-name">Разовая уборка</span><strong class="tariff-value"><?= $price('territory_once', 'руб.') ?></strong></div><div class="tariff-tile"><span class="tariff-name">Регулярная уборка</span><strong class="tariff-value"><?= $price('territory_regular', 'руб.') ?></strong></div><div class="tariff-tile"><span>Покос травы</span><strong class="tariff-value">По договорённости</strong></div></div><p><a href="/uborka-territorii/">Уборка территории</a> · <a href="/pokos-travy/">Покос травы</a></p><div class="tariff-actions"><button class="btn-order" type="button" data-open="call-modal" data-service="Уход за участками">Заказать</button></div></article></div></section>
+<!-- Полная таблица: категории, подписи и базовые значения из единого справочника. -->
+<section class="price-section" id="full-price-table"><div class="wrap">
+<h2 class="price-heading">Большая таблица цен</h2>
+<p>Полный перечень базовых тарифов на услуги. Стоимость конкретного заказа согласовываем индивидуально.</p>
+<details class="full-price-disclosure" id="full-price-disclosure">
+<summary><span class="full-price-show">Развернуть таблицу цен</span><span class="full-price-hide">Свернуть таблицу цен</span><span class="q-ic" aria-hidden="true"></span></summary>
+<div class="full-price-content">
+<?php
+$fullGroups = [];
+$groupName = 'Другие услуги';
+foreach (explode("\n", $source) as $line) {
+    if (preg_match('~^\s*//\s*(.+)$~u', $line, $groupMatch)) {
+        $groupName = rtrim(trim($groupMatch[1]), '.');
+    } elseif (preg_match('~^\s*(\w+):\s*(null|\d+(?:\.\d+)?),?\s*//\s*(.+)$~u', $line, $rowMatch)) {
+        $parts = explode(';', $rowMatch[3], 2);
+        $label = trim($parts[0]);
+        $unit = isset($parts[1]) ? trim($parts[1]) : 'руб.';
+        $fullGroups[$groupName][] = [$rowMatch[1], $label, $unit];
+    }
+}
+$tableEscape = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); };
+foreach ($fullGroups as $groupName => $items):
+?>
+<div class="full-price-group">
+<h3><?= $tableEscape($groupName) ?></h3>
+<table aria-label="<?= $tableEscape($groupName) ?>"><thead><tr><th scope="col">Услуга</th><th scope="col">Базовый тариф</th></tr></thead><tbody>
+<?php foreach ($items as [$key, $label, $unit]): ?>
+<tr><td><?= $tableEscape($label) ?></td><td><?= $tableEscape($price($key, $unit, '')) ?></td></tr>
+<?php endforeach; ?>
+</tbody></table>
+</div>
+<?php endforeach; ?>
+<button class="btn-more full-price-close" type="button" id="full-price-close">Свернуть таблицу</button>
+</div></details></div></section>
 <section class="price-section" id="price-factors"><div class="wrap"><h2 class="works-heading-right">Как формируется стоимость уборки</h2><div class="price-factors"><article><h3>Площадь помещения</h3><p>Размер квартиры или дома.</p></article><article><h3>Степень загрязнения</h3><p>Характер и сложность загрязнений.</p></article><article><h3>Объём работ</h3><p>Перечень необходимых услуг.</p></article><article><h3>Материалы</h3><p>Особенности обивки и покрытий.</p></article><article><h3>Дополнительные работы</h3><p>Химчистка, окна, техника.</p></article><article><h3>Расположение</h3><p>Условия выезда за город.</p></article></div></div></section>
 <section class="price-section" id="price-faq"><div class="wrap"><h2 class="price-heading">Вопросы о ценах и оплате</h2><div class="price-faq"><details class="faq-item" open><summary><span class="q-num">01</span><span class="q-text">Может ли измениться согласованная стоимость?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Стоимость согласовываем до начала работ. Дополнительные услуги обсуждаем отдельно.</p></div></details><details class="faq-item"><summary><span class="q-num">02</span><span class="q-text">Нужно ли вносить предоплату?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Нет. Оплата производится после приёмки результата.</p></div></details><details class="faq-item"><summary><span class="q-num">03</span><span class="q-text">Входят ли чистящие средства в стоимость?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Работаю со своим оборудованием и чистящими средствами. Состав работ и стоимость согласовываем заранее.</p></div></details><details class="faq-item"><summary><span class="q-num">04</span><span class="q-text">Сколько стоит выезд для оценки?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>В Слуцке предварительная оценка бесплатна. За пределами города условия выезда обсуждаем индивидуально.</p></div></details><details class="faq-item"><summary><span class="q-num">05</span><span class="q-text">Можно ли рассчитать стоимость по фотографиям?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Фотографии помогут предварительно оценить объём и сложность работ.</p></div></details><details class="faq-item"><summary><span class="q-num">06</span><span class="q-text">Можно ли заказать уборку отдельной комнаты?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Возможность и стоимость такой уборки обсуждаем индивидуально.</p></div></details></div></div></section>
 <section class="works-seo"><div class="wrap"><h2 class="works-heading-right">Стоимость клининговых услуг в Слуцке</h2>
