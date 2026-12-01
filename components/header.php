@@ -66,9 +66,9 @@
         </ul></div>
       </li>
       <li class="has-sub">
-        <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-blog"><span>Полезное</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-parent"><a class="nav-link" href="/blog/"><span>Полезное</span></a><button class="nav-toggle" type="button" aria-label="Раскрыть: Полезное" aria-expanded="false" aria-controls="dd-blog"><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <div class="dropdown" id="dd-blog"><ul>
-          <li><a href="/blog" data-page><span>Блог</span></a></li>
+          <li><a href="/blog/"><span>Блог</span></a></li>
           <li><a href="<?= !empty($isHome) ? '' : '/' ?>#voprosy"><span>Вопросы и ответы</span></a></li>
         </ul></div>
       </li>

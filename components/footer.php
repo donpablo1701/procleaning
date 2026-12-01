@@ -76,7 +76,7 @@
           <li><a href="/uslugi/">Все услуги</a></li>
           <li><a href="/o-mastere/">О мастере</a></li>
           <li><a href="<?= !empty($isHome) ? '' : '/' ?>#voprosy">Вопросы и ответы</a></li>
-          <li><a href="/blog" data-page>Блог</a></li>
+          <li><a href="/blog/">Блог</a></li>
           <li><a href="<?= !empty($isHome) ? '' : '/' ?>#kontakty">Контакты</a></li>
         </ul>
       </nav>

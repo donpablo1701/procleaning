@@ -1,0 +1,15 @@
+/* Блог: общие стили внутренних страниц и зеркальные карточки. */
+@import url("/css/works.css?v=2");
+.blog-list{display:grid;gap:24px}
+.blog-card{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(16px,2.5vw,28px);border:1px solid var(--line);border-radius:20px;background:var(--card-bg)}
+.blog-card:nth-child(even){background:var(--mint)}
+.blog-picture{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:var(--mint-2)}
+.blog-picture img{width:100%;height:100%;object-fit:cover;display:block}
+.blog-placeholder{display:grid;place-items:center;color:var(--muted);text-align:center;padding:12px}
+.blog-copy{min-width:0;overflow-wrap:anywhere}
+.blog-page .blog-copy h2{font-size:clamp(24px,3vw,36px);margin-bottom:14px}
+.blog-copy h2 a{color:inherit;text-decoration:none}
+.blog-copy .btn-order{text-decoration:none;justify-content:center}
+.blog-copy button:disabled{opacity:.55;cursor:default}
+@media(min-width:860px){.blog-card:nth-child(even) .blog-picture{grid-column:2;grid-row:1}.blog-card:nth-child(even) .blog-copy{grid-column:1;grid-row:1}}
+@media(max-width:859px){.blog-card{grid-template-columns:1fr;gap:16px}.blog-list{gap:16px}}

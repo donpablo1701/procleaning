@@ -77,9 +77,9 @@
         </ul>
       </li>
       <li>
-        <button class="m-item" type="button" aria-expanded="false" aria-controls="m-blog">Полезное<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="m-parent"><a class="m-item" href="/blog/">Полезное</a><button class="m-item m-toggle" type="button" aria-label="Раскрыть: Полезное" aria-expanded="false" aria-controls="m-blog"><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <ul class="m-sub" id="m-blog" hidden>
-          <li><a href="/blog" data-page>Блог</a></li>
+          <li><a href="/blog/">Блог</a></li>
           <li><a href="<?= !empty($isHome) ? '' : '/' ?>#voprosy">Вопросы и ответы</a></li>
         </ul>
       </li>
