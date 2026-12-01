@@ -10,8 +10,8 @@ $pageTitle = 'Как почистить ковёр в домашних усло�
 $pageDescription = 'Как почистить ковёр прямо на полу, удалить пятна, шерсть и неприятный запах. Выбор средств для разных материалов и рекомендации по безопасной чистке.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-pochistit-kover.webp';
+$articleAlt = 'Чистка ковра пылесосом';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
