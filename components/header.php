@@ -74,7 +74,7 @@
           <li><a href="/pokos-travy/"><span>Покос травы</span></a></li>
         </ul></div>
       </li>
-      <li><a class="nav-link" href="<?= !empty($isHome) ? '' : '/' ?>#kontakty"><span>Контакты</span></a></li>
+      <li><a class="nav-link" href="/kontakty/"><span>Контакты</span></a></li>
     </ul>
 
     <div class="contacts">
