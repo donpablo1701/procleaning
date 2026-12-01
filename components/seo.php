@@ -20,10 +20,15 @@ $page = ['@type'=>$pageType ?? 'WebPage','@id'=>$url.'#webpage','url'=>$url,'nam
 if (!empty($pageBreadcrumb)) {
     $crumbId = $url.'#breadcrumb';
     $page['breadcrumb'] = ['@id'=>$crumbId];
-    $schema[] = ['@type'=>'BreadcrumbList','@id'=>$crumbId,'itemListElement'=>[
+    $crumbItems = [
         ['@type'=>'ListItem','position'=>1,'name'=>'Главная','item'=>$base.'/'],
         ['@type'=>'ListItem','position'=>2,'name'=>$pageBreadcrumb,'item'=>$url],
-    ]];
+    ];
+    if (!empty($articleTitle)) {
+        $crumbItems[1] = ['@type'=>'ListItem','position'=>2,'name'=>'Блог','item'=>$base.'/blog/'];
+        $crumbItems[] = ['@type'=>'ListItem','position'=>3,'name'=>$articleTitle,'item'=>$url];
+    }
+    $schema[] = ['@type'=>'BreadcrumbList','@id'=>$crumbId,'itemListElement'=>$crumbItems];
 }
 if ($pagePath === '/o-mastere/') {
     $schema[] = ['@type'=>'Person','@id'=>$personId,'name'=>$business['master'],'jobTitle'=>'Частный мастер по уборке','url'=>$url,'image'=>$base.$business['image'],'worksFor'=>['@id'=>$businessId]];
@@ -53,21 +58,26 @@ if (!empty($pageContent)) {
         $page['hasPart'] = ['@id'=>$url.'#faq'];
     }
 }
+// Статьи блога: отдельная сущность BlogPosting и фактическая дата публикации.
+if (!empty($articleTitle)) {
+    $schema[] = ['@type'=>'BlogPosting','@id'=>$url.'#article','headline'=>$articleTitle,'description'=>$pageDescription,'image'=>$base.$articleImage,'datePublished'=>$articleDate,'author'=>['@type'=>'Person','@id'=>$personId,'name'=>$business['master'],'url'=>$base.'/o-mastere/'],'publisher'=>['@id'=>$businessId],'mainEntityOfPage'=>['@id'=>$page['@id']],'inLanguage'=>$business['language']];
+    $page['mainEntity'] = ['@id'=>$url.'#article'];
+}
 $schema[] = $page;
 ?>
 <!-- Общие SEO-метаданные: одинаковые канонические URL для поисковиков и соцсетей. -->
 <link rel="canonical" href="<?= $seoEscape($url) ?>">
 <meta name="robots" content="<?= $indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow' ?>">
-<meta property="og:type" content="website">
+<meta property="og:type" content="<?= !empty($articleTitle) ? 'article' : 'website' ?>">
 <meta property="og:locale" content="ru_BY">
 <meta property="og:site_name" content="<?= $seoEscape($business['name']) ?>">
 <meta property="og:title" content="<?= $seoEscape($pageTitle) ?>">
 <meta property="og:description" content="<?= $seoEscape($pageDescription) ?>">
 <meta property="og:url" content="<?= $seoEscape($url) ?>">
-<meta property="og:image" content="<?= $seoEscape($base.$business['image']) ?>">
+<meta property="og:image" content="<?= $seoEscape($base.($articleImage ?? $business['image'])) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= $seoEscape($pageTitle) ?>">
 <meta name="twitter:description" content="<?= $seoEscape($pageDescription) ?>">
-<meta name="twitter:image" content="<?= $seoEscape($base.$business['image']) ?>">
+<meta name="twitter:image" content="<?= $seoEscape($base.($articleImage ?? $business['image'])) ?>">
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@graph'=>$schema], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>

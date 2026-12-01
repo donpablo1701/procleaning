@@ -1,0 +1,26 @@
+/* Единый шаблон статей: обложка, читаемая типографика, таблицы и чек-листы. */
+@import url("/css/works.css?v=2");
+.article-page{padding:var(--breadcrumb-top-space) 0 48px}
+.article-cover{display:block;width:100%;height:auto;aspect-ratio:1500/650;object-fit:cover;border-radius:18px}
+.article-page h1{margin-top:24px;font-size:clamp(30px,4vw,48px)}
+.article-byline{color:var(--muted);font-size:15px}
+.article-body{font-size:clamp(17px,1.5vw,19px);line-height:1.75;overflow-wrap:anywhere}
+.article-page .article-body h2{font-size:clamp(25px,3vw,34px);margin:38px 0 16px;color:var(--green-ink);border-bottom:2px solid var(--mint-2);padding-bottom:10px}
+.article-page .article-body h3{font-size:clamp(21px,2.4vw,26px);margin:28px 0 12px}
+.article-page .article-body p{line-height:1.75}
+.article-body a,.article-byline a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article-body strong{color:var(--green-ink)}
+.article-body ul,.article-body ol{padding-left:26px;margin:12px 0 22px}
+.article-body li{margin:6px 0}
+.article-table{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:12px}
+.article-table table{border-collapse:collapse;width:100%;min-width:460px}
+.article-table th,.article-table td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.article-table th{background:var(--green);color:white}
+.article-table tr:nth-child(even){background:var(--mint)}
+.article-page .article-tip{padding:18px 22px;background:var(--mint);border-left:4px solid var(--green);border-radius:8px}
+.article-body .article-checklist{list-style:none;padding:14px 18px;background:var(--mint);border-radius:12px}
+.article-checklist label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.article-checklist input{width:20px;height:20px;flex-shrink:0;accent-color:var(--green);margin-top:5px}
+.article-checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
+.article-bottom{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.article-bottom a{text-decoration:none}
