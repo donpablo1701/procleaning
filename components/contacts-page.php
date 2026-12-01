@@ -10,14 +10,31 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
 <section class="contact-details"><div class="wrap">
 <h2 class="contact-heading">Как со мной связаться</h2>
 <div class="contact-cards">
-<article class="contact-card"><h3>Позвонить мастеру</h3><a class="contact-number" href="<?= $esc($contacts['tel']) ?>"><?= $esc($contacts['display']) ?></a><p>Вячеслав, частный мастер</p><button class="btn-order" type="button" data-open="call-modal" data-service="Контакты: заказать звонок">Заказать звонок</button></article>
-<article class="contact-card"><h3>Время работы</h3><p>Ежедневно, время выполнения работ по договорённости.</p><p>Для консультации можно позвонить или написать в мессенджер.</p></article>
-<article class="contact-card"><h3>Viber</h3><p>Напишите мне и приложите фотографии, если хотите уточнить объём работ.</p><a class="btn-more" href="<?= $esc($contacts['viber']) ?>">Написать в Viber</a></article>
+<article class="contact-card">
+<h3>Телефон и время работы</h3>
+<a class="contact-number" href="<?= $esc($contacts['tel']) ?>"><?= $esc($contacts['display']) ?></a>
+<p>Вячеслав, частный мастер</p>
+<p>Ежедневно, время выполнения работ по договорённости.</p>
+<button class="btn-order" type="button" data-open="call-modal" data-service="Контакты: заказать звонок">Заказать звонок</button>
+</article>
+<article class="contact-card">
+<h3>Мессенджеры</h3>
+<p>Напишите мне и приложите фотографии, если хотите уточнить объём работ.</p>
+<div class="contact-messengers">
+<a class="btn-more" href="<?= $esc($contacts['viber']) ?>">Написать в Viber</a>
 <?php if (!empty($contacts['telegram']) && rtrim($contacts['telegram'], '/') !== 'https://t.me'): ?>
-<article class="contact-card"><h3>Telegram</h3><p>Обсудим услугу и удобное время.</p><a class="btn-more" href="<?= $esc($contacts['telegram']) ?>">Написать в Telegram</a></article>
+<a class="btn-more" href="<?= $esc($contacts['telegram']) ?>">Написать в Telegram</a>
+<?php else: ?>
+<span class="btn-more contact-unavailable">Telegram — скоро</span>
 <?php endif; ?>
+</div>
+</article>
 </div></div></section>
-<section class="contact-area"><div class="wrap"><h2 class="works-heading-right">География работы</h2><p><strong>Слуцк, Минская область, Беларусь.</strong> Работаю по всему городу, включая частный сектор. Выезды в Слуцкий район, Солигорск и другие населённые пункты согласовываю индивидуально.</p></div></section>
+<section class="contact-area"><div class="wrap"><h2 class="works-heading-right">География работы</h2><div class="contact-area-grid">
+<!-- Место для кода Конструктора Яндекс Карт. -->
+<div class="contact-map" id="contact-map"><span>Карта зоны обслуживания</span></div>
+<div class="contact-area-copy"><p><strong>Слуцк, Минская область, Беларусь.</strong> Работаю по всему городу, включая частный сектор.</p><p>Выезды в Слуцкий район, Солигорск и другие населённые пункты согласовываю индивидуально.</p></div>
+</div></div></section>
 <section class="contact-seo"><div class="wrap">
 <h2 class="contact-heading">Как заказать уборку и химчистку в Слуцке</h2>
 <p>Меня зовут Вячеслав. Я частный мастер по клинингу, занимаюсь уборкой с 2024 года. Лично выполняю уборку квартир и домов, мойку окон и химчистку мягкой мебели. Ознакомиться с направлениями работы можно в <a href="/uslugi/">каталоге услуг</a>.</p>
