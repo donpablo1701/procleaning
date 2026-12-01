@@ -9,5 +9,6 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
 <p class="article-byline">Автор: <a href="/o-mastere/">Вячеслав</a> · <time datetime="<?= $esc($articleDate) ?>"><?= date('d.m.Y',strtotime($articleDate)) ?></time></p>
 <div class="article-body"><?php require $articleBody; ?></div>
 </article>
+<p>О стоимости, подготовке и условиях сотрудничества читайте в разделе <a href="/voprosy-i-otvety/">«Вопросы и ответы»</a>.</p>
 <div class="article-bottom"><a class="btn-more" href="/blog/">Все статьи</a><a class="btn-order" href="/uslugi/">Посмотреть услуги</a></div>
 </div></main>
