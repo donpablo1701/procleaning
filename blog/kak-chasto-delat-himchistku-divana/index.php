@@ -10,8 +10,8 @@ $pageTitle = 'Как часто нужно делать химчистку ди�
 $pageDescription = 'Как часто проводить химчистку дивана, какие загрязнения не удаляет пылесос и по каким признакам определить необходимость глубокой чистки мебели.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-chasto-delat-himchistku-divana.webp';
+$articleAlt = 'Экстракторная химчистка дивана';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
