@@ -4,7 +4,7 @@ define('PROCLEANING_PAGE', true);
 // На главной якоря локальные; на внутренних страницах ведут на главную.
 $isHome = true;
 // Уникальные стили главной страницы.
-$pageStyle = '/css/home.css?v=1';
+$pageStyle = '/css/home.css?v=2';
 require __DIR__ . '/data/contacts.php';
 // Индивидуальные SEO-данные главной страницы.
 $pageTitle = 'Уборка квартир и домов в Слуцке — ProCleaning';

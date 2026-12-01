@@ -48,3 +48,7 @@
 /* Развёрнутые ответы: сохраняем общие стили FAQ, увеличиваем читаемость. */
 .master-page .mp-faq .faq-a{padding-top:14px}
 .master-page .mp-faq .faq-a p{max-width:90ch;line-height:1.7}
+
+/* Заголовки используют общую типографику; локально сохраняем размер и расположение. */
+.master-page h2{font-weight:900;text-wrap:balance;letter-spacing:-.4px}
+.master-page h1 .script,.master-page h2 .script{display:inline-block}

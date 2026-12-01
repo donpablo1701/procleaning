@@ -133,7 +133,8 @@ html{scroll-behavior:smooth}
 .btn-more{min-height:50px;padding:0 22px;border-radius:16px;border:2px solid var(--green);background:transparent;color:var(--green-ink);font-weight:800;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;transition:background .2s}
 .btn-more:hover{background:var(--mint)}
 .sec-title{text-align:center;text-wrap:balance;margin:0 0 22px;font-weight:900;font-size:clamp(30px,9vw,56px);line-height:1.08;letter-spacing:-.4px}
-.sec-title .script,.about h2 .script{font-family:var(--f-brush);font-weight:400;font-size:1.25em;color:var(--green);-webkit-text-stroke:1px var(--green);letter-spacing:.3px}
+/* Единый смысловой акцент заголовков на всех страницах. */
+:is(h1,h2) .script{font-family:var(--f-brush);font-weight:400;font-size:1.25em;color:var(--green);-webkit-text-stroke:1px var(--green);letter-spacing:.3px}
 .eyebrow{margin:0;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .quote{margin:18px 0 0;padding:4px 0 4px 16px;border-left:3px solid var(--green);font-family:var(--f-brush);font-size:clamp(26px,6vw,34px);line-height:1.2;color:var(--green)}
 .about-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
