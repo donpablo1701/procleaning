@@ -470,3 +470,7 @@ html{scroll-behavior:smooth}
  .section-heading-right::before{grid-column:1;background:linear-gradient(90deg,transparent,var(--mint-2) 25%,var(--green))}
  .section-heading-right>h2{max-width:23em;margin-left:auto}
 }
+
+/* Родительские ссылки меню и отдельные кнопки раскрытия. */
+@media(min-width:1280px){.nav-parent{display:flex;align-items:center;height:100%}.nav-parent .nav-link{padding-right:0}.nav-toggle{display:grid;place-items:center;align-self:stretch;padding:0 10px 0 4px;background:none;border:0;cursor:pointer}.nav-toggle:focus-visible{outline:2px solid var(--green)}}
+.m-parent{display:flex;align-items:center;gap:12px}.m-parent>a{flex:1;min-width:0}.m-parent .m-toggle{width:44px;flex:0 0 44px;justify-content:center}

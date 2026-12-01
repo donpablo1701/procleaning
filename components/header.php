@@ -10,7 +10,7 @@
     <ul class="nav" aria-label="Основное меню">
       <li class="has-sub">
         <!-- Выпадающий список услуг: ссылки на якоря карточек. -->
-        <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-services"><span>Услуги</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-parent"><a class="nav-link" href="/uslugi/"><span>Услуги</span></a><button class="nav-toggle" type="button" aria-label="Раскрыть: Услуги" aria-expanded="false" aria-controls="dd-services"><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <div class="dropdown wide" id="dd-services">
           <div>
             <div class="group">По видам уборки</div>
@@ -58,7 +58,7 @@
       <li><a class="nav-link" href="<?= !empty($isHome) ? '' : '/' ?>#table-open"><span>Цены</span></a></li>
       <li><a class="nav-link" href="/kalkulyator" data-page><span>Калькулятор</span></a></li>
       <li class="has-sub">
-        <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-about"><span>О мастере</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-parent"><a class="nav-link" href="/o-mastere/"><span>О мастере</span></a><button class="nav-toggle" type="button" aria-label="Раскрыть: О мастере" aria-expanded="false" aria-controls="dd-about"><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <div class="dropdown" id="dd-about"><ul>
           <li><a href="/o-mastere/"><span>О мастере</span></a></li>
           <li><a href="/primery-rabot/"><span>Примеры работ</span></a></li>

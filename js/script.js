@@ -31,11 +31,11 @@
   /* ---- Desktop dropdowns: hover via CSS, click/keyboard via class ---- */
   var subs=document.querySelectorAll('.nav .has-sub');
   subs.forEach(function(li){
-    var btn=li.querySelector('.nav-link');
+    var btn=li.querySelector('button[aria-controls]');
     btn.addEventListener('click',function(e){
       e.stopPropagation();
       var open=!li.classList.contains('open');
-      subs.forEach(function(o){ o.classList.remove('open'); o.querySelector('.nav-link').setAttribute('aria-expanded','false'); });
+      subs.forEach(function(o){ o.classList.remove('open'); o.querySelector('button[aria-controls]').setAttribute('aria-expanded','false'); });
       li.classList.toggle('open',open); btn.setAttribute('aria-expanded',String(open));
     });
     li.addEventListener('mouseleave',function(){ li.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
@@ -43,7 +43,7 @@
     li.querySelectorAll('.dropdown a').forEach(function(a){ a.addEventListener('click',function(){ li.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }); });
   });
   document.addEventListener('click',function(e){
-    subs.forEach(function(li){ if(!li.contains(e.target)){ li.classList.remove('open'); li.querySelector('.nav-link').setAttribute('aria-expanded','false'); } });
+    subs.forEach(function(li){ if(!li.contains(e.target)){ li.classList.remove('open'); li.querySelector('button[aria-controls]').setAttribute('aria-expanded','false'); } });
   });
 
   /* КОНЕЦ: настольное меню. НАЧАЛО: плавающая кнопка связи. */

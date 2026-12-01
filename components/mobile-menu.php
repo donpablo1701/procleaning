@@ -12,7 +12,7 @@
   <div class="panel-body">
     <ul class="m-list">
       <li>
-        <button class="m-item" type="button" aria-expanded="false" aria-controls="m-services">Услуги<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="m-parent"><a class="m-item" href="/uslugi/">Услуги</a><button class="m-item m-toggle" type="button" aria-label="Раскрыть: Услуги" aria-expanded="false" aria-controls="m-services"><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <ul class="m-sub" id="m-services" hidden>
           <!-- Вложенные категории мобильного меню: раскрываются нажатием на всю строку. -->
           <li class="m-service-category">
@@ -69,7 +69,7 @@
       <li><a class="m-item" href="<?= !empty($isHome) ? '' : '/' ?>#table-open">Цены</a></li>
       <li><a class="m-item" href="/kalkulyator" data-page>Калькулятор</a></li>
       <li>
-        <button class="m-item" type="button" aria-expanded="false" aria-controls="m-about">О мастере<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="m-parent"><a class="m-item" href="/o-mastere/">О мастере</a><button class="m-item m-toggle" type="button" aria-label="Раскрыть: О мастере" aria-expanded="false" aria-controls="m-about"><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <ul class="m-sub" id="m-about" hidden>
           <li><a href="/o-mastere/">О мастере</a></li>
           <li><a href="/primery-rabot/">Примеры работ</a></li>
