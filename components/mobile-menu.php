@@ -66,7 +66,7 @@
           </li>
         </ul>
       </li>
-      <li><a class="m-item" href="<?= !empty($isHome) ? '' : '/' ?>#table-open">Цены</a></li>
+      <li><a class="m-item" href="/ceny/">Цены</a></li>
       <li><a class="m-item" href="/kalkulyator" data-page>Калькулятор</a></li>
       <li>
         <div class="m-parent"><a class="m-item" href="/o-mastere/">О мастере</a><button class="m-item m-toggle" type="button" aria-label="Раскрыть: О мастере" aria-expanded="false" aria-controls="m-about"><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
