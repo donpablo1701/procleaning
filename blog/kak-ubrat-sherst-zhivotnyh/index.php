@@ -10,8 +10,8 @@ $pageTitle = 'Как убрать шерсть животных с дивана,
 $pageDescription = 'Как удалить кошачью и собачью шерсть с мебели, ковров, одежды и пола. Эффективные способы уборки, выбор инвентаря и рекомендации мастера.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-ubrat-sherst-zhivotnyh.webp';
+$articleAlt = 'Удаление шерсти животных с дивана';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
