@@ -10,7 +10,9 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
     <h1>Примеры уборки и химчистки <span class="script"><span class="brush">в Слуцке</span></span></h1>
     <p>Посмотрите, как меняются помещения и мебель после профессиональной уборки. Нажмите на фотографию, чтобы рассмотреть её крупнее.</p>
   </div></section>
-  <!-- Фотографии выводятся в порядке массива, без видимых подписей. -->
+  <!-- Фотографии выводятся в порядке массива data/works.php, без видимых подписей.
+       Для добавления ряда скопируйте блок из четырёх записей в data/works.php.
+       Сетка и кольцевая галерея автоматически учитывают все новые фотографии. -->
   <section class="works-gallery-section" aria-label="Фотографии работ"><div class="wrap">
     <?php if ($works): ?>
     <div class="works-grid" id="works-grid">
@@ -19,7 +21,7 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
       <?php endforeach; ?>
     </div>
     <?php else: ?>
-    <div class="works-empty"><div class="works-placeholder" aria-hidden="true"><?php for ($i=0;$i<6;$i++): ?><div><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-5 4 4 4-5 4 5"/></svg></div><?php endfor; ?></div><p>Фотографии работ скоро появятся здесь.</p></div>
+    <div class="works-empty"><div class="works-placeholder" aria-hidden="true"><?php for ($i=0;$i<24;$i++): ?><div><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-5 4 4 4-5 4 5"/></svg></div><?php endfor; ?></div><p>Фотографии работ скоро появятся здесь.</p></div>
     <?php endif; ?>
   </div></section>
   <!-- SEO-текст без неподтверждённых утверждений о конкретных фотографиях. -->
