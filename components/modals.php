@@ -32,7 +32,7 @@
       </div>
       <label class="consent" for="c-consent">
         <input type="checkbox" id="c-consent" name="consent" data-consent checked>
-        <span>Согласен на обработку персональных данных согласно <a href="#policy">политике конфиденциальности</a></span>
+        <span>Согласен на обработку персональных данных</span>
       </label>
       <div class="err" hidden></div>
       <button class="btn btn-main" type="submit">Жду звонка</button>
@@ -129,7 +129,7 @@
       </div>
       <label class="consent" for="f-consent">
         <input type="checkbox" id="f-consent" name="consent" data-consent checked>
-        <span>Согласен на обработку персональных данных согласно <a href="#policy">политике конфиденциальности</a></span>
+        <span>Согласен на обработку персональных данных</span>
       </label>
       <div class="err" hidden></div>
       <button class="btn btn-main" type="submit">Отправить</button>
