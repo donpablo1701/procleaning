@@ -8,7 +8,7 @@
         <div>
           <p class="eyebrow">Давайте познакомимся</p>
           <h1>Частный мастер по уборке <span class="script"><span class="brush">в Слуцке</span></span></h1>
-          <p class="mp-lead">Меня зовут Вячеслав. Я лично убираю квартиры и частные дома уже более двух лет. Работаю один, без посредников и сменных бригад.</p>
+          <p class="mp-lead">Меня зовут Вячеслав. Занимаюсь клинингом с 2024 года, лично убираю квартиры и частные дома. Работаю один, без посредников и сменных бригад.</p>
           <p>Мне важно, чтобы вы могли спокойно доверить мне свой дом и остались довольны результатом.</p>
           <div class="about-cta"><button class="btn-order" type="button" data-open="call-modal" data-service="О мастере: знакомство">Познакомиться и обсудить уборку</button><a class="btn-more" href="<?= $contacts['tel'] ?>">Позвонить</a></div>
         </div>
@@ -16,7 +16,7 @@
 <?php require __DIR__ . '/ratings.php'; ?>
         </div>
       </div>
-      <div class="mp-facts"><div><strong>2+ года</strong>опыта в клининге</div><div><strong>50%</strong>клиентов по рекомендациям</div><div><strong>0 руб.</strong>консультация и выезд для оценки</div><div><strong>Без предоплаты</strong>оплата после проверки</div></div>
+      <div class="mp-facts"><div><strong>С 2024 года</strong>работаю в клининге</div><div><strong>50%</strong>клиентов по рекомендациям</div><div><strong>0 руб.</strong>консультация и выезд для оценки</div><div><strong>Без предоплаты</strong>оплата после проверки</div></div>
     </div>
   </section>
   <!-- Преимущества: ответы на основные возражения клиентов. -->
