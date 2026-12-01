@@ -15,7 +15,7 @@
 <?php require __DIR__ . '/seo.php'; ?>
 <!-- Локальные шрифты: без запросов к Google Fonts. -->
 <link rel="stylesheet" href="/css/fonts.css">
-<link rel="stylesheet" href="/css/style.css?v=8">
+<link rel="stylesheet" href="/css/style.css?v=9">
 <?php if (!empty($pageStyle)): ?>
 <link rel="stylesheet" href="<?= htmlspecialchars($pageStyle, ENT_QUOTES, 'UTF-8') ?>">
 <?php endif; ?>

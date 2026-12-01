@@ -14,7 +14,7 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
        Для добавления ряда скопируйте блок из четырёх записей в data/works.php.
        Сетка и кольцевая галерея автоматически учитывают все новые фотографии. -->
   <section class="works-gallery-section" aria-label="Фотографии работ"><div class="wrap">
-    <h2 class="works-heading-right">Фотографии <span class="script">до и после</span></h2>
+    <div class="section-heading-right"><h2>Фотографии <span class="script">до и после</span></h2></div>
     <div class="works-grid" id="works-grid">
       <?php if ($works): ?>
       <?php foreach ($works as $work): ?>
@@ -33,10 +33,10 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
   </div></section>
 
   <!-- Призыв прислать фотографии для предварительной оценки. -->
-  <section class="works-contact"><div class="wrap works-contact-row"><div><h2>Хотите обсудить <span class="script">вашу уборку?</span></h2><p>Пришлите фотографии помещения или мебели. Обсудим объём работ и стоимость без обязательств.</p></div><div class="about-cta"><button class="btn-order" type="button" data-open="photo-modal">Узнать стоимость по фото</button></div></div></section>
+  <section class="works-contact"><div class="wrap works-contact-row"><div><div class="section-heading-left"><h2>Хотите обсудить <span class="script">вашу уборку?</span></h2></div><p>Пришлите фотографии помещения или мебели. Обсудим объём работ и стоимость без обязательств.</p></div><div class="about-cta"><button class="btn-order" type="button" data-open="photo-modal">Узнать стоимость по фото</button></div></div></section>
   <!-- SEO-текст без неподтверждённых утверждений о конкретных фотографиях. -->
   <section class="works-seo"><div class="wrap">
-    <h2 class="works-heading-right">Чистота, которую <span class="script">видно</span></h2>
+    <div class="section-heading-right"><h2>Чистота, которую <span class="script">видно</span></h2></div>
     <div class="works-copy">
       <p>Примеры работ до и после уборки помогают заранее понять, на какой результат можно рассчитывать при обращении к частному мастеру. Я выполняю клининг в Слуцке: убираю квартиры и частные дома, очищаю кухни и санузлы, мою окна, занимаюсь химчисткой мягкой мебели и ковров. По фотографиям удобно сравнивать состояние поверхностей до начала работ и после их завершения. При этом результат всегда зависит от исходного состояния помещения, материала и характера загрязнений.</p>
       <p>При генеральной уборке квартиры или дома особое внимание уделяю тем местам, до которых сложно добраться во время обычной домашней уборки. Это участки вокруг сантехники, кухонные поверхности, плинтусы и труднодоступные углы. Жировые отложения, известковый налёт и въевшиеся загрязнения требуют разных способов очистки. Подбираю средства с учётом особенностей поверхности, чтобы не повредить отделку и имущество клиента.</p>
