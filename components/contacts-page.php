@@ -21,18 +21,18 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
 <h3>Мессенджеры</h3>
 <p>Напишите мне и приложите фотографии, если хотите уточнить объём работ.</p>
 <div class="contact-messengers">
-<a class="btn-more" href="<?= $esc($contacts['viber']) ?>">Написать в Viber</a>
+<a class="btn-more contact-viber" href="<?= $esc($contacts['viber']) ?>">Написать в Viber</a>
 <?php if (!empty($contacts['telegram']) && rtrim($contacts['telegram'], '/') !== 'https://t.me'): ?>
-<a class="btn-more" href="<?= $esc($contacts['telegram']) ?>">Написать в Telegram</a>
+<a class="btn-more contact-telegram" href="<?= $esc($contacts['telegram']) ?>">Написать в Telegram</a>
 <?php else: ?>
-<span class="btn-more contact-unavailable">Telegram — скоро</span>
+<span class="btn-more contact-telegram contact-unavailable">Telegram — скоро</span>
 <?php endif; ?>
 </div>
 </article>
 </div></div></section>
 <section class="contact-area"><div class="wrap"><h2 class="works-heading-right">География работы</h2><div class="contact-area-grid">
-<!-- Место для кода Конструктора Яндекс Карт. -->
-<div class="contact-map" id="contact-map"><span>Карта зоны обслуживания</span></div>
+<!-- Интерактивная карта зоны обслуживания из Конструктора Яндекс Карт. -->
+<div class="contact-map" id="contact-map"><script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3Ad4c5b92c72890aa571a58731aa2db558c8b4872271f61a3f0e68681cbcf9e708&amp;width=100%25&amp;height=615&amp;lang=ru_RU&amp;scroll=true"></script></div>
 <div class="contact-area-copy"><p><strong>Слуцк, Минская область, Беларусь.</strong> Работаю по всему городу, включая частный сектор.</p><p>Выезды в Слуцкий район, Солигорск и другие населённые пункты согласовываю индивидуально.</p></div>
 </div></div></section>
 <section class="contact-seo"><div class="wrap">
