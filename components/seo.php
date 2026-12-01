@@ -1,6 +1,8 @@
 <?php
 if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; }
 require __DIR__ . '/../data/business.php';
+// Безопасное значение для служебной страницы; новые публичные страницы задают путь явно.
+$pagePath = $pagePath ?? '/';
 // Канонический путь задаётся явно каждой страницей, без параметров запроса.
 $seoEscape = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); };
 $base = $business['url'];
