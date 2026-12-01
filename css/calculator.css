@@ -68,3 +68,10 @@
 .calculator-page .calc-picker-options button[aria-pressed=true]{font-weight:800}
 .calculator-page .calc-picker.is-disabled{opacity:.55}
 .calculator-page .calc-picker.is-disabled>summary{cursor:not-allowed}
+
+/* Удаление позиции заказа: компактная кнопка с удобной зоной нажатия. */
+.calculator-page .calc-line{align-items:center;gap:8px}
+.calculator-page .calc-line>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.calculator-page .calc-remove{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #B6D7C1;border-radius:9px;background:#fff;color:var(--green);font:inherit;font-size:25px;line-height:1;cursor:pointer;padding:0}
+.calculator-page .calc-remove:hover{background:#D6E8DB;border-color:var(--green)}
+@media(pointer:coarse){.calculator-page .calc-remove{flex-basis:44px;width:44px;height:44px}}
