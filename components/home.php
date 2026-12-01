@@ -630,7 +630,7 @@
         </div>
       </div>
       <div class="faq-more">
-        <a class="btn-more" href="/voprosy-i-otvety" data-page>Все вопросы и ответы</a>
+        <a class="btn-more" href="/voprosy-i-otvety/">Все вопросы и ответы</a>
         <button class="btn-order" type="button" data-open="call-modal" data-service="Блок «Частые вопросы»">Задать свой вопрос</button>
       </div>
     </div>
