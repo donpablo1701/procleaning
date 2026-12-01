@@ -32,7 +32,7 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
 </div></div></section>
 <section class="contact-area"><div class="wrap"><h2 class="works-heading-right">География работы</h2><div class="contact-area-grid">
 <!-- Интерактивная карта зоны обслуживания из Конструктора Яндекс Карт. -->
-<div class="contact-map" id="contact-map"><script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3Ad4c5b92c72890aa571a58731aa2db558c8b4872271f61a3f0e68681cbcf9e708&amp;width=100%25&amp;height=615&amp;lang=ru_RU&amp;scroll=true"></script></div>
+<div class="contact-map" id="contact-map"><script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3Ad4c5b92c72890aa571a58731aa2db558c8b4872271f61a3f0e68681cbcf9e708&amp;width=100%25&amp;height=363&amp;lang=ru_RU&amp;scroll=true"></script></div>
 <div class="contact-area-copy"><p><strong>Слуцк, Минская область, Беларусь.</strong> Работаю по всему городу, включая частный сектор.</p><p>Выезды в Слуцкий район, Солигорск и другие населённые пункты согласовываю индивидуально.</p></div>
 </div></div></section>
 <section class="contact-seo"><div class="wrap">
