@@ -1,0 +1,44 @@
+<?php if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; }
+require __DIR__ . '/../data/works.php';
+$esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); };
+?>
+<main id="top" class="works-page">
+  <!-- Компактный первый экран: фотографии остаются главным содержанием. -->
+  <section class="works-intro"><div class="wrap">
+    <nav class="works-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a> / Примеры работ</nav>
+    <p class="eyebrow">Результаты уборки</p>
+    <h1>Примеры уборки и химчистки <span class="script"><span class="brush">в Слуцке</span></span></h1>
+    <p>Посмотрите, как меняются помещения и мебель после профессиональной уборки. Нажмите на фотографию, чтобы рассмотреть её крупнее.</p>
+  </div></section>
+  <!-- Фотографии выводятся в порядке массива, без видимых подписей. -->
+  <section class="works-gallery-section" aria-label="Фотографии работ"><div class="wrap">
+    <?php if ($works): ?>
+    <div class="works-grid" id="works-grid">
+      <?php foreach ($works as $work): ?>
+      <a class="works-tile" href="<?= $esc($work['src']) ?>"><img src="<?= $esc($work['thumb'] ?? $work['src']) ?>" alt="<?= $esc($work['alt'] ?? '') ?>" loading="lazy" decoding="async" width="640" height="480"><span class="works-zoom" aria-hidden="true">+</span></a>
+      <?php endforeach; ?>
+    </div>
+    <?php else: ?>
+    <div class="works-empty"><div class="works-placeholder" aria-hidden="true"><?php for ($i=0;$i<6;$i++): ?><div><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-5 4 4 4-5 4 5"/></svg></div><?php endfor; ?></div><p>Фотографии работ скоро появятся здесь.</p></div>
+    <?php endif; ?>
+  </div></section>
+  <!-- SEO-текст без неподтверждённых утверждений о конкретных фотографиях. -->
+  <section class="works-seo"><div class="wrap">
+    <h2>Чистота, которую <span class="script">видно</span></h2>
+    <div class="works-copy">
+      <div><h3>Уборка квартир и домов в Слуцке</h3><p>Выполняю генеральную и поддерживающую уборку, уборку после ремонта и переезда. Особое внимание уделяю кухне, санузлу, труднодоступным местам и поверхностям, на которых скапливаются пыль, жир и известковый налёт. Состав работ согласуем заранее, исходя из состояния помещения и ваших пожеланий.</p></div>
+      <div><h3>Химчистка мебели и ковров на дому</h3><p>Чищу диваны и ковры непосредственно у клиента, подбирая средства с учётом материала и характера загрязнений. Также выполняю мойку окон. Возможность удаления сложных пятен зависит от их давности и состояния поверхности, поэтому результат оцениваю индивидуально.</p></div>
+      <div><h3>Отношение к качеству и имуществу</h3><p>Работаю лично, привожу профессиональную технику и необходимые средства. Согласованная стоимость не меняется из-за сложности оговорённой работы. Вы проверяете результат до оплаты. Консультация и выезд для оценки в Слуцке бесплатны.</p><a class="btn-more" href="/o-mastere/">Подробнее о мастере</a></div>
+    </div>
+  </div></section>
+  <!-- Призыв прислать фотографии для предварительной оценки. -->
+  <section class="works-contact"><div class="wrap works-contact-row"><div><h2>Хотите обсудить <span class="script">вашу уборку?</span></h2><p>Пришлите фотографии помещения или мебели. Обсудим объём работ и стоимость без обязательств.</p></div><div class="about-cta"><button class="btn-order" type="button" data-open="photo-modal">Узнать стоимость по фото</button></div></div></section>
+  <!-- Нативное модальное окно: без внешних библиотек, с клавиатурой и свайпами. -->
+  <dialog class="works-lightbox" id="works-lightbox" aria-label="Просмотр фотографий">
+    <button class="works-close" type="button" aria-label="Закрыть">×</button>
+    <button class="works-prev" type="button" aria-label="Предыдущая фотография">‹</button>
+    <img class="works-full" alt="">
+    <button class="works-next" type="button" aria-label="Следующая фотография">›</button>
+    <div class="works-count" aria-live="polite"></div>
+  </dialog>
+</main>
