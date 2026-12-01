@@ -10,8 +10,8 @@ $pageTitle = 'Как стирать и чистить шторы и тюль —
 $pageDescription = 'Как правильно стирать шторы и тюль, выбирать температуру и режим стирки. Уход за льняными, рулонными шторами и блэкаутом. Советы по чистке и сушке.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-uhazhivat-za-shtorami.webp';
+$articleAlt = 'Удаление пыли со штор';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
