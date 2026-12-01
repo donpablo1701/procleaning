@@ -10,8 +10,8 @@ $pageTitle = 'Как отмыть швы между плиткой — сове�
 $pageDescription = 'Как очистить межплиточные швы от жира, грязи, плесени и известкового налёта. Безопасные способы очистки затирки и пошаговый чек-лист.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-otmyt-shvy-mezhdu-plitkoy.webp';
+$articleAlt = 'Очистка межплиточных швов';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
