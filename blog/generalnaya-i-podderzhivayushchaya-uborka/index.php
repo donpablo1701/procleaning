@@ -10,8 +10,8 @@ $pageTitle = 'Генеральная и поддерживающая уборк�
 $pageDescription = 'Чем отличается генеральная уборка от поддерживающей: перечень работ, стоимость, продолжительность и рекомендации мастера по выбору услуги.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/generalnaya-i-podderzhivayushchaya-uborka.webp';
+$articleAlt = 'Поддерживающая уборка квартиры';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
