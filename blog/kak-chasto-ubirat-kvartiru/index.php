@@ -10,8 +10,8 @@ $pageTitle = 'Как часто нужно убирать квартиру — �
 $pageDescription = 'Как часто нужно мыть полы, протирать пыль и делать генеральную уборку квартиры. Готовые графики уборки на неделю и месяц, советы мастера.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-chasto-ubirat-kvartiru.webp';
+$articleAlt = 'Уборка жилой комнаты';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
