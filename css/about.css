@@ -36,3 +36,9 @@
 .master-page .mp-work-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .master-page .mp-work-row .about-cta{flex:none;margin:0}
 @media(max-width:759px){.master-page .mp-work-row{display:block}.master-page .mp-work-row .about-cta{display:flex;margin-top:16px}}
+
+/* Чередование заголовков на широких экранах; на телефонах сохраняем выравнивание слева. */
+@media(min-width:860px){.master-page .mp-heading-right{text-align:right}.master-page .mp-heading-right h2{margin-left:auto}}
+/* Развёрнутые ответы: сохраняем общие стили FAQ, увеличиваем читаемость. */
+.master-page .mp-faq .faq-a{padding-top:14px}
+.master-page .mp-faq .faq-a p{max-width:90ch;line-height:1.7}
