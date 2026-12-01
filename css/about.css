@@ -13,17 +13,25 @@
 .master-page .mp-photo img{width:100%;height:100%;max-height:510px;object-fit:cover;display:block}
 .master-page .mp-facts,.master-page .mp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .master-page .mp-facts,.master-page .mp-four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.master-page .mp-facts>div,.master-page .mp-grid article,.master-page .mp-note,.master-page .mp-platforms>div{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}
-.master-page .mp-facts strong{display:block;color:var(--green);font-size:clamp(20px,2.4vw,30px);margin-bottom:6px}
+.master-page .mp-facts>div,.master-page .mp-grid article,.master-page .mp-note,.master-page .mp-facts strong{display:block;color:var(--green);font-size:clamp(20px,2.4vw,30px);margin-bottom:6px}
 .master-page .mp-grid article>span{display:inline-grid;place-items:center;background:var(--mint);color:var(--green);border-radius:12px;width:42px;height:42px;font-weight:800}
 .master-page .mp-grid p{margin-bottom:0;color:var(--muted)}
 .master-page .mp-tint{background:var(--mint)}
-.master-page .mp-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-.master-page .mp-platforms small{display:block;color:var(--muted);margin-top:8px}
-.master-page .mp-faq details{background:white;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:16px 20px}
-.master-page .mp-faq summary{cursor:pointer;font-weight:800}
-.master-page .mp-faq p{margin:14px 0 0}
 .master-page .mp-final{background:var(--mint);border-radius:24px;padding:clamp(24px,5vw,56px);text-align:center}
 .master-page .mp-final .about-cta{justify-content:center}
 @media(max-width:859px){.master-page .mp-split{grid-template-columns:1fr}.master-page .mp-grid,.master-page .mp-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.master-page .mp-grid,.master-page .mp-platforms{grid-template-columns:1fr}.master-page .mp-facts>div{padding:15px}.master-page .mp-grid article{padding:20px}}
+@media(max-width:520px){.master-page .mp-grid,
+/* Плашки рейтингов поверх фотографии: адаптивная сетка, без внешних запросов. */
+.master-page .mp-photo{position:relative}
+.master-page .mp-ratings{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.master-page .mp-rating{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:12px 10px;box-shadow:0 4px 18px #0002;min-width:0}
+.master-page .mp-rating svg{width:32px;height:32px;flex:none}
+.master-page .mp-rating strong{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.2}
+.master-page .mp-score{white-space:nowrap;font-size:18px}
+.master-page .mp-score span{color:#E9A414}
+.master-page .mp-rating small{display:block;font-size:12px;line-height:1.3;color:var(--muted);margin-top:5px}
+.master-page .mp-rating-demo{grid-column:1/-1;justify-self:center;background:#fff;border-radius:6px;padding:3px 8px;font-size:11px;color:var(--muted)}
+/* FAQ использует общие классы главной страницы. */
+.master-page .mp-faq{display:grid;gap:10px}
+.master-page .mp-faq .faq-a p{margin:0}
+@media(max-width:420px){.master-page .mp-rating{padding:9px 7px;gap:5px}.master-page .mp-rating svg{width:25px;height:25px}.master-page .mp-rating strong{font-size:14px}.master-page .mp-score{font-size:16px}.master-page .mp-rating small{font-size:11px}}

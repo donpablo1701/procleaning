@@ -610,3 +610,10 @@ html{scroll-behavior:smooth}
 .m-item[aria-controls="m-services"] .chev{display:none}
 .m-item[aria-controls="m-services"]::after{content:"+";display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--green);font-size:28px;line-height:1}
 .m-item[aria-controls="m-services"][aria-expanded="true"]::after{content:"−"}
+
+/* Общий стандарт FAQ: подсветка раскрытого вопроса и при наведении. */
+.faq-item{overflow:hidden}
+.faq-item>summary{transition:background-color .18s ease}
+.faq-item[open]>summary{background:var(--mint)}
+@media(hover:hover){.faq-item>summary:hover{background:var(--mint)}}
+.faq-item>summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
