@@ -13,3 +13,6 @@
 .review-card small{margin-top:8px}
 @media(max-width:859px){.reviews-page .review-screens{grid-template-columns:repeat(2,minmax(0,1fr))}.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.review-grid{grid-template-columns:1fr}.review-card{padding:18px}}
+
+/* Название услуги остаётся зелёным, подпись — чёрная. */
+.review-service-label{color:#000}

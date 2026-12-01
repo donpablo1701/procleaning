@@ -12,7 +12,7 @@ require __DIR__ . '/../data/reviews.php';
 $pageIndexable = false;
 $pageTitle = 'Отзывы клиентов об уборке и химчистке в Слуцке | ProCleaning';
 $pageDescription = 'Отзывы об уборке квартир, домов, мойке окон и химчистке в Слуцке. Переписки и мнения клиентов частного мастера ProCleaning.';
-$pageStyle = '/css/reviews.css?v=1';
+$pageStyle = '/css/reviews.css?v=2';
 $pageScript = '/js/works.js?v=2';
 foreach (['head','header','mobile-menu','reviews-page','footer','widgets','modals','scripts'] as $component) {
     require __DIR__ . '/../components/' . $component . '.php';

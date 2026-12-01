@@ -21,7 +21,6 @@ $src = $screen['src'] ?? 'data:image/svg+xml,'.rawurlencode('<svg xmlns="http://
 <a class="works-tile" href="<?= $esc($src) ?>"><img src="<?= $esc($src) ?>" alt="<?= $esc($screen['alt'] ?? 'Заглушка скриншота '.($i+1)) ?>" width="600" height="900" loading="lazy" decoding="async"><span class="works-zoom" aria-hidden="true">+</span></a>
 <?php endfor; ?>
 </div>
-<?php if(count($reviewScreens)<10): ?><p class="works-demo-note">Места для скриншотов настоящих переписок.</p><?php endif; ?>
 </div></section>
 <!-- Карточки отзывов: реальные даты фиксируются в data/reviews.php. -->
 <section class="works-seo"><div class="wrap">
@@ -33,10 +32,9 @@ $demo = $review['demo'] ?? true;
 $date = $demo ? $today->modify('-'.(int)$review['days'].' days') : new DateTimeImmutable($review['date'],new DateTimeZone('Europe/Minsk'));
 ?>
 <article class="review-card">
-<h3>Услуга: <?= $esc($review['service']) ?></h3>
+<h3><span class="review-service-label">Услуга:</span> <?= $esc($review['service']) ?></h3>
 <p><?= $esc($review['text']) ?></p>
 <div class="review-meta"><strong><?= $esc($review['name']) ?></strong><time datetime="<?= $date->format('Y-m-d') ?>"><?= $date->format('d.m.Y') ?></time></div>
-<?php if($demo): ?><small>Пример отзыва</small><?php endif; ?>
 </article>
 <?php endforeach; ?>
 </div></div></section>
