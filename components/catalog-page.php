@@ -43,4 +43,5 @@
 <p>Я работаю лично, без посредников и предоплаты. Для меня важно, чтобы клиент остался доволен результатом и мог обратиться ко мне повторно. Оплата производится после проверки выполненной работы. Подробнее о моём подходе можно узнать на странице <a href="/o-mastere/">о мастере</a>, а практические рекомендации по самостоятельной уборке найти в <a href="/blog/">блоге о клининге</a>.</p>
 </div></section>
 <section class="works-seo"><div class="wrap works-contact-row"><div><div class="section-heading-left"><h2>Не знаете, какую <span class="script">уборку выбрать?</span></h2></div><p>Расскажите о вашей задаче. Помогу подобрать подходящий вариант и бесплатно оценю стоимость. Посмотрите также <a href="/#table-open">цены</a> и <a href="/primery-rabot/">примеры работ</a>.</p></div><div class="about-cta"><button class="btn-order" type="button" data-open="photo-modal">Узнать стоимость по фото</button></div></div></section>
+<?php require __DIR__.'/contact-cta.php'; ?>
 </main>
