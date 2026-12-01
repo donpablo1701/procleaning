@@ -1,0 +1,40 @@
+@import url('/css/works.css?v=2');
+/* Локальные стили калькулятора, общие компоненты не меняются. */
+.calculator-page .calc-section{padding:clamp(24px,4vw,48px) 0}
+.calculator-page .calc-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.calculator-page .calc-options,.calculator-page .calc-summary,.calculator-page .calc-body,.calculator-page .calc-contact{display:grid;gap:14px;min-width:0}
+.calculator-page .calc-group,.calculator-page .calc-summary,.calculator-page .calc-contact{background:var(--mint);border:1px solid #D6E8DB;border-radius:20px;box-shadow:0 6px 20px rgba(35,79,53,.09)}
+.calculator-page .calc-group>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;cursor:pointer;font-size:clamp(17px,2vw,22px);font-weight:900;color:var(--green)}
+.calculator-page .calc-group>summary::-webkit-details-marker{display:none}
+.calculator-page .calc-group>summary span::before{content:'+';font-size:28px}
+.calculator-page .calc-group[open]>summary span::before{content:'−'}
+.calculator-page .calc-body{padding:0 16px 20px}
+.calculator-page .calc-summary,.calculator-page .calc-contact{padding:clamp(16px,3vw,26px)}
+.calculator-page .calc-summary{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto}
+.calculator-page .calc-contact{margin-top:24px;scroll-margin-top:110px}
+.calculator-page .calc-item{display:grid;grid-template-columns:auto minmax(0,1fr) 76px auto;align-items:center;gap:10px;background:white;border-radius:12px;padding:12px}
+.calculator-page .calc-item>svg{width:58px;height:58px;color:var(--green)}
+.calculator-page .calc-item>div{grid-column:2}
+.calculator-page .calc-item:not(:has(>svg))>div{grid-column:1/3}
+.calculator-page .calc-item label,.calculator-page .calc-rooms label{font-weight:800}
+.calculator-page small{display:block;color:#52675A;font-size:13px}
+.calculator-page input:not([type=checkbox]):not([type=radio]),.calculator-page select,.calculator-page textarea{width:100%;min-width:0;border:1px solid #B6D7C1;border-radius:10px;background:white;padding:10px;font:inherit;color:inherit}
+.calculator-page fieldset{border:0;padding:0;margin:0;min-width:0}
+.calculator-page .calc-rooms,.calculator-page .calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calculator-page .calc-rooms label{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px;background:white;border:2px solid transparent;border-radius:12px;cursor:pointer}
+.calculator-page .calc-rooms label:has(input:checked){border-color:var(--green)}
+.calculator-page .calc-rooms svg{width:100%;height:64px;color:var(--green)}
+.calculator-page input[type=radio],.calculator-page input[type=checkbox]{accent-color:var(--green);width:20px;height:20px;flex-shrink:0}
+.calculator-page .calc-check{display:flex;align-items:center;gap:8px}
+.calculator-page .calc-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #C5DFCD;font-size:14px}
+.calculator-page .calc-line strong{text-align:right;flex-shrink:0;max-width:45%;overflow-wrap:anywhere}
+.calculator-page .calc-total{display:grid;gap:6px;border-top:2px solid #B6D7C1;padding-top:14px}
+.calculator-page .calc-total output{font-size:clamp(24px,3vw,34px);font-weight:900;color:var(--green);overflow-wrap:anywhere}
+.calculator-page .calc-summary p{font-size:15px;line-height:1.55}
+.calculator-page .calc-summary .btn-more,.calculator-page .calc-summary .btn-order{justify-content:center}
+.calculator-page button:disabled{opacity:.55;cursor:not-allowed}
+.calculator-page [hidden]{display:none!important}
+.calculator-page :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.calculator-page .faq-item{margin-bottom:12px}
+@media(max-width:859px){.calculator-page .calc-layout{grid-template-columns:1fr}.calculator-page .calc-summary{position:static;max-height:none;overflow:visible}}
+@media(max-width:480px){.calculator-page .calc-fields{grid-template-columns:1fr}.calculator-page .calc-item{grid-template-columns:44px minmax(0,1fr) 62px auto;gap:6px;padding:8px}.calculator-page .calc-item>svg{width:44px;height:44px}.calculator-page .calc-item label{font-size:14px}.calculator-page .calc-rooms label{font-size:14px}}
