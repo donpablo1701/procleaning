@@ -10,7 +10,7 @@
         <ul class="points">
           <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17 L19 7"/></svg><span><b>Без предоплаты</b> — оплата после того, как вы приняли работу</span></li>
           <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17 L19 7"/></svg><span>Наличными или переводом</span></li>
-          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17 L19 7"/></svg><span>Слуцк и район, ежедневно</span></li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17 L19 7"/></svg><span>Слуцк, выезд за город по договорённости</span></li>
         </ul>
         <div class="cta-row">
           <button class="btn btn-main" type="button" data-open="photo-modal">Пришлите фото — назову цену<small>займёт минуту</small></button>
@@ -625,7 +625,7 @@
           </details>
           <details class="faq-item">
             <summary><span class="q-num">8</span><span class="q-text">Выезжаете за пределы Слуцка?</span><span class="q-ic" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>Работаю в Слуцке и Слуцком районе. В Солигорск и другие города выезжаю на крупные заказы — условия обсудим заранее.</p></div>
+            <div class="faq-a"><p>Работаю по всему Слуцку, включая частный сектор. Выезжаю на автомобиле в деревни, Слуцкий район и Солигорск. Любой выезд за город согласовываем отдельно: обсуждаем адрес, объём работ, время и стоимость. Это касается и клининга помещений, и уборки территории, снега и покоса травы.</p></div>
           </details>
         </div>
       </div>
