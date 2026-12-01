@@ -7,7 +7,7 @@ $pageType = 'WebPage';
 $pageBreadcrumb = 'Цены';
 $pageTitle = 'Цены на клининг в Слуцке — стоимость уборки и химчистки';
 $pageDescription = 'Стоимость уборки квартир и домов, химчистки диванов, ковров, мойки окон в Слуцке. Прайс-лист частного мастера ProCleaning.';
-$pageStyle = '/css/prices-page.css?v=2';
+$pageStyle = '/css/prices-page.css?v=3';
 $pageScript = '/js/prices-page.js?v=1';
 ob_start();
 require __DIR__.'/../components/prices-page.php';
