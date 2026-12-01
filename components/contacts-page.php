@@ -1,0 +1,27 @@
+<?php if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; }
+$esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); };
+?>
+<main id="top" class="works-page contacts-page">
+<section class="works-intro"><div class="wrap">
+<nav class="works-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a> / Контакты</nav>
+<h1>Контакты <span class="script">ProCleaning</span></h1>
+<p>Свяжитесь со мной удобным способом. Проконсультирую, помогу подобрать услугу и оценить стоимость работ.</p>
+</div></section>
+<section class="contact-details"><div class="wrap">
+<h2 class="contact-heading">Как со мной связаться</h2>
+<div class="contact-cards">
+<article class="contact-card"><h3>Позвонить мастеру</h3><a class="contact-number" href="<?= $esc($contacts['tel']) ?>"><?= $esc($contacts['display']) ?></a><p>Вячеслав, частный мастер</p><button class="btn-order" type="button" data-open="call-modal" data-service="Контакты: заказать звонок">Заказать звонок</button></article>
+<article class="contact-card"><h3>Время работы</h3><p>Ежедневно, время выполнения работ по договорённости.</p><p>Для консультации можно позвонить или написать в мессенджер.</p></article>
+<article class="contact-card"><h3>Viber</h3><p>Напишите мне и приложите фотографии, если хотите уточнить объём работ.</p><a class="btn-more" href="<?= $esc($contacts['viber']) ?>">Написать в Viber</a></article>
+<?php if (!empty($contacts['telegram']) && rtrim($contacts['telegram'], '/') !== 'https://t.me'): ?>
+<article class="contact-card"><h3>Telegram</h3><p>Обсудим услугу и удобное время.</p><a class="btn-more" href="<?= $esc($contacts['telegram']) ?>">Написать в Telegram</a></article>
+<?php endif; ?>
+</div></div></section>
+<section class="contact-area"><div class="wrap"><h2 class="works-heading-right">География работы</h2><p><strong>Слуцк, Минская область, Беларусь.</strong> Работаю по всему городу, включая частный сектор. Выезды в Слуцкий район, Солигорск и другие населённые пункты согласовываю индивидуально.</p></div></section>
+<section class="contact-seo"><div class="wrap">
+<h2 class="contact-heading">Как заказать уборку и химчистку в Слуцке</h2>
+<p>Меня зовут Вячеслав. Я частный мастер по клинингу, занимаюсь уборкой с 2024 года. Лично выполняю уборку квартир и домов, мойку окон и химчистку мягкой мебели. Ознакомиться с направлениями работы можно в <a href="/uslugi/">каталоге услуг</a>.</p>
+<p>Чтобы узнать стоимость клининга, расскажите, какое помещение нужно убрать, его примерную площадь и состояние. Для химчистки укажите вид мебели и характер загрязнений. При возможности пришлите фотографии. Консультация и выезд для оценки в пределах Слуцка бесплатны и ни к чему не обязывают. Стоимость согласовываем до начала работ, оплата — после приёмки результата.</p>
+<p>Если вы хотите подробнее узнать об условиях сотрудничества, ознакомьтесь с информацией <a href="/o-mastere/">о мастере</a> и разделом <a href="/voprosy-i-otvety/">«Вопросы и ответы»</a>.</p>
+</div></section>
+</main>
