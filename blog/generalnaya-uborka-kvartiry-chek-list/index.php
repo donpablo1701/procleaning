@@ -10,8 +10,8 @@ $pageTitle = 'Генеральная уборка квартиры: пошаго
 $pageDescription = 'Как правильно сделать генеральную уборку квартиры своими руками. Порядок уборки комнат, кухни и санузла, полезные советы и подробный чек-лист от мастера.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/generalnaya-uborka-kvartiry-chek-list.webp';
+$articleAlt = 'Инвентарь для генеральной уборки квартиры';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
