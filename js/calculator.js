@@ -88,9 +88,39 @@ orderValid=!errors.length&&hasItems;
 $('calc-callback-open').disabled=!orderValid;
 syncPickers();
 const lines=$('calc-lines');lines.replaceChildren();
-function line(name,value){const row=document.createElement('div');row.className='calc-line';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=name;b.textContent=value;row.append(a,b);lines.append(row);}
-for(const x of items)line(x.name+' · '+x.quantity+' '+x.unit,money(x.subtotal));
-for(const x of pending)line(x.name+' · '+x.quantity+' '+x.unit,'Индивидуально');
+// Удаляем исходный выбор, а не только строку итоговой карточки.
+function removeItem(key){
+  const field=fields.find(f=>f.dataset.key===key);
+  if(field)field.value='0';
+  else if(/^(general|regular|repair|move)_/.test(key)){$('clean_type').value='';$('home_area').value='';}
+  else if(key.startsWith('office_')){$('office_type').value='';$('office_area').value='';}
+  else if(key.startsWith('kitchen_'))$('kitchen_type').value='';
+  else if(key.startsWith('bath_'))$('bath_type').value='';
+  else return;
+  calculate();
+}
+function line(name,value,key){
+  const row=document.createElement('div');row.className='calc-line';
+  const a=document.createElement('span'),b=document.createElement('strong');a.textContent=name;b.textContent=value;
+  row.append(a,b);
+  // Минимальная стоимость окон — производная расчёта, а не отдельная услуга.
+  if(key&&key!=='window_min'){
+    const button=document.createElement('button');button.type='button';button.className='calc-remove';button.textContent='×';
+    button.setAttribute('aria-label','Удалить: '+name);button.title='Удалить услугу';
+    button.addEventListener('click',()=>{
+      const index=Array.from(lines.querySelectorAll('.calc-remove')).indexOf(button);
+      removeItem(key);
+      const remaining=lines.querySelectorAll('.calc-remove');
+      if(remaining.length)remaining[Math.min(index,remaining.length-1)].focus();
+      else if(!$('calc-callback').hidden)$('calc-callback-back').focus();
+      else $('calc-reset').focus();
+    });
+    row.append(button);
+  }
+  lines.append(row);
+}
+for(const x of items)line(x.name+' · '+x.quantity+' '+x.unit,money(x.subtotal),x.key);
+for(const x of pending)line(x.name+' · '+x.quantity+' '+x.unit,'Индивидуально',x.key);
 for(const e of errors)line(e,'Уточните');
 if(!hasItems&&!errors.length)lines.textContent='Выберите услуги для расчёта.';
 $('calc-total').textContent=errors.length?'Уточните параметры':items.length?'от '+money(total)+(pending.length?' + индивидуальная оценка':''):pending.length?'По договорённости':'—';
