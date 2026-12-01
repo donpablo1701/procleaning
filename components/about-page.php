@@ -61,5 +61,6 @@
     <details class="faq-item"><summary><span class="q-num">15</span><span class="q-text">Нужно ли куда-то отвозить диван, ковёр или шторы?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Диваны и ковры чищу на дому у клиента, поэтому не нужно организовывать их перевозку. Со шторами возможен другой порядок: могу снять их, забрать для стирки и вернуть с навеской. Условия и сроки согласуем заранее.</p></div></details>
   </div></div></section>
   <!-- Финальный призыв к контакту. -->
-  <?php require __DIR__.'/contact-cta.php'; ?>
+  <div class="wrap"><p>Подробнее об условиях заказа, оплате и безопасности — в разделе <a href="/voprosy-i-otvety/">«Вопросы и ответы»</a>.</p></div>
+<?php require __DIR__.'/contact-cta.php'; ?>
 </main>
