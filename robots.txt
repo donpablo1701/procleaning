@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /components/
+Disallow: /data/*.php
+Disallow: /.git
+Sitemap: https://procleaning.by/sitemap.xml

@@ -12,6 +12,7 @@
 
 <?php endif; ?>
 <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
+<?php require __DIR__ . '/seo.php'; ?>
 <!-- Локальные шрифты: без запросов к Google Fonts. -->
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css?v=8">

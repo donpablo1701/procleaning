@@ -1,0 +1,58 @@
+<?php
+if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; }
+require __DIR__ . '/../data/business.php';
+// Канонический путь задаётся явно каждой страницей, без параметров запроса.
+$seoEscape = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); };
+$base = $business['url'];
+$url = $base . $pagePath;
+$websiteId = $base . '/#website';
+$businessId = $base . '/#business';
+$personId = $base . '/o-mastere/#person';
+$indexable = $pageIndexable ?? true;
+$schema = [
+    ['@type'=>'WebSite','@id'=>$websiteId,'url'=>$base.'/','name'=>$business['name'],'inLanguage'=>$business['language'],'publisher'=>['@id'=>$businessId]],
+    ['@type'=>'LocalBusiness','@id'=>$businessId,'name'=>$business['name'],'url'=>$base.'/','telephone'=>$phone,
+     'areaServed'=>['@type'=>'City','name'=>$business['city'],'containedInPlace'=>['@type'=>'Country','name'=>$business['country']]]],
+];
+$page = ['@type'=>$pageType ?? 'WebPage','@id'=>$url.'#webpage','url'=>$url,'name'=>$pageTitle,'description'=>$pageDescription,'inLanguage'=>$business['language'],'isPartOf'=>['@id'=>$websiteId],'about'=>['@id'=>$businessId]];
+if (!empty($pageBreadcrumb)) {
+    $crumbId = $url.'#breadcrumb';
+    $page['breadcrumb'] = ['@id'=>$crumbId];
+    $schema[] = ['@type'=>'BreadcrumbList','@id'=>$crumbId,'itemListElement'=>[
+        ['@type'=>'ListItem','position'=>1,'name'=>'Главная','item'=>$base.'/'],
+        ['@type'=>'ListItem','position'=>2,'name'=>$pageBreadcrumb,'item'=>$url],
+    ]];
+}
+if ($pagePath === '/o-mastere/') {
+    $schema[] = ['@type'=>'Person','@id'=>$personId,'name'=>$business['master'],'jobTitle'=>'Частный мастер по уборке','url'=>$url,'image'=>$base.$business['image'],'worksFor'=>['@id'=>$businessId]];
+    $page['mainEntity'] = ['@id'=>$personId];
+}
+// Только настоящие фотографии, доступные на сайте, без тестовых SVG.
+if ($pagePath === '/primery-rabot/' && !empty($works)) {
+    $images = [];
+    foreach ($works as $work) {
+        if (empty($work['src']) || strpos($work['src'], '/img/works/') !== 0 || !is_file(__DIR__.'/..'.$work['src'])) continue;
+        $image = ['@type'=>'ImageObject','contentUrl'=>$base.$work['src']];
+        if (!empty($work['alt'])) $image['description'] = $work['alt'];
+        $images[] = $image;
+    }
+    if ($images) $page['image'] = $images;
+}
+$schema[] = $page;
+?>
+<!-- Общие SEO-метаданные: одинаковые канонические URL для поисковиков и соцсетей. -->
+<link rel="canonical" href="<?= $seoEscape($url) ?>">
+<meta name="robots" content="<?= $indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow' ?>">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_BY">
+<meta property="og:site_name" content="<?= $seoEscape($business['name']) ?>">
+<meta property="og:title" content="<?= $seoEscape($pageTitle) ?>">
+<meta property="og:description" content="<?= $seoEscape($pageDescription) ?>">
+<meta property="og:url" content="<?= $seoEscape($url) ?>">
+<meta property="og:image" content="<?= $seoEscape($base.$business['image']) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= $seoEscape($pageTitle) ?>">
+<meta name="twitter:description" content="<?= $seoEscape($pageDescription) ?>">
+<meta name="twitter:image" content="<?= $seoEscape($base.$business['image']) ?>">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@graph'=>$schema], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>

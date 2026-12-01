@@ -1,5 +1,5 @@
 <?php if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; }
-require __DIR__ . '/../data/works.php';
+require_once __DIR__ . '/../data/works.php';
 $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); };
 ?>
 <main id="top" class="works-page">
