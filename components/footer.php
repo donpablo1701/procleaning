@@ -69,7 +69,7 @@
         <h3>Информация</h3>
         <ul>
           <li><a href="<?= !empty($isHome) ? '' : '/' ?>#top">Главная</a></li>
-          <li><a href="<?= !empty($isHome) ? '' : '/' ?>#table-open">Цены</a></li>
+          <li><a href="/ceny/">Цены</a></li>
           <li><a href="/kalkulyator" data-page>Калькулятор</a></li>
           <li><a href="/primery-rabot/">Примеры работ</a></li>
           <li><a href="/otzyvy/">Отзывы клиентов</a></li>
