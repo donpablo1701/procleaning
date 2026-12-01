@@ -10,8 +10,8 @@ $pageTitle = 'Как подготовить квартиру к сдаче в а
 $pageDescription = 'Как подготовить квартиру к сдаче в аренду после квартирантов: порядок уборки, проверка мебели и техники, устранение запахов и чек-лист перед заселением.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-podgotovit-kvartiru-k-sdache-v-arendu.webp';
+$articleAlt = 'Уборка квартиры перед сдачей в аренду';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
