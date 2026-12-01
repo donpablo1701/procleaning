@@ -27,3 +27,22 @@
 @media(max-width:480px){.prices-page .tariff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prices-page .tariff-name{font-size:14px}.prices-page .price-benefits span,.prices-page .price-nav a,.prices-page .price-factors article{padding:12px}.prices-page .tariff-actions .btn-order{width:100%;justify-content:center}}
 @media(max-width:340px){.prices-page .tariff-grid,.prices-page .price-factors{grid-template-columns:1fr}}
 .prices-page .tariff-art{display:block;width:100%;height:90px;color:var(--green)}
+
+/* Полная таблица цен: отдельные раскрываемые категории в фирменной гамме. */
+.prices-page .full-price-disclosure{background:var(--mint);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(35,79,53,.09);overflow:hidden}
+.prices-page .full-price-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;cursor:pointer;list-style:none;color:var(--green);font-weight:900;font-size:clamp(17px,2vw,22px)}
+.prices-page .full-price-disclosure>summary::-webkit-details-marker{display:none}
+.prices-page .full-price-disclosure>summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.prices-page .full-price-disclosure>summary:hover{background:rgba(47,107,71,.06)}
+.prices-page .full-price-hide,.prices-page .full-price-disclosure[open] .full-price-show{display:none}
+.prices-page .full-price-disclosure[open] .full-price-hide{display:inline}
+.prices-page .full-price-disclosure[open] .q-ic::after{transform:rotate(0)}
+.prices-page .full-price-content{padding:0 clamp(12px,3vw,24px) 24px;display:grid;gap:16px}
+.prices-page .full-price-group{background:var(--card-bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(35,79,53,.06)}
+.prices-page .full-price-group h3{margin:0;padding:16px;background:var(--mint);color:var(--green);font-size:clamp(17px,2vw,22px)}
+.prices-page .full-price-group table{width:100%;border-collapse:collapse;table-layout:fixed}
+.prices-page .full-price-group th,.prices-page .full-price-group td{padding:12px 16px;text-align:left;border-top:1px solid var(--line);overflow-wrap:anywhere;vertical-align:middle}
+.prices-page .full-price-group th:last-child,.prices-page .full-price-group td:last-child{width:32%;text-align:right;color:var(--green);font-weight:800}
+.prices-page .full-price-group tbody tr:nth-child(even){background:rgba(47,107,71,.035)}
+.prices-page .full-price-close{justify-self:center}
+@media(max-width:480px){.prices-page .full-price-group th,.prices-page .full-price-group td{padding:10px;font-size:14px}.prices-page .full-price-group th:last-child,.prices-page .full-price-group td:last-child{width:38%}.prices-page .full-price-close{width:100%;justify-content:center}}
