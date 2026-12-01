@@ -13,7 +13,7 @@
 .master-page .mp-photo img{width:100%;height:100%;max-height:510px;object-fit:cover;display:block}
 .master-page .mp-facts,.master-page .mp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .master-page .mp-facts,.master-page .mp-four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.master-page .mp-facts>div,.master-page .mp-grid article,.master-page .mp-note{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}
+.master-page .mp-facts>div,.master-page .mp-grid article,.master-page .mp-note{background:var(--card-bg);border:1px solid var(--line);border-radius:18px;padding:24px}
 .master-page .mp-facts strong{display:block;color:var(--green);font-size:clamp(20px,2.4vw,30px);margin-bottom:6px}
 .master-page .mp-grid article>span{display:inline-grid;place-items:center;background:var(--mint);color:var(--green);border-radius:12px;width:42px;height:42px;font-weight:800}
 .master-page .mp-grid p{margin-bottom:0;color:var(--muted)}
