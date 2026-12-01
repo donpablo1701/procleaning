@@ -10,8 +10,8 @@ $pageTitle = 'Как очистить духовку от жира и нагар
 $pageDescription = 'Как отмыть духовку от застарелого жира и нагара, очистить стекло, противни и решётки. Безопасные способы очистки и пошаговый чек-лист.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-ochistit-duhovku.webp';
+$articleAlt = 'Очистка духовки от нагара';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
