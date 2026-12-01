@@ -14,27 +14,35 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
        Для добавления ряда скопируйте блок из четырёх записей в data/works.php.
        Сетка и кольцевая галерея автоматически учитывают все новые фотографии. -->
   <section class="works-gallery-section" aria-label="Фотографии работ"><div class="wrap">
-    <?php if ($works): ?>
+    <h2 class="works-heading-right">Фотографии <span class="script">до и после</span></h2>
     <div class="works-grid" id="works-grid">
+      <?php if ($works): ?>
       <?php foreach ($works as $work): ?>
       <a class="works-tile" href="<?= $esc($work['src']) ?>"><img src="<?= $esc($work['thumb'] ?? $work['src']) ?>" alt="<?= $esc($work['alt'] ?? '') ?>" loading="lazy" decoding="async" width="640" height="480"><span class="works-zoom" aria-hidden="true">+</span></a>
       <?php endforeach; ?>
+      <?php else: ?>
+      <!-- Кликабельные тестовые изображения, автоматически исчезают после добавления реальных фото. -->
+      <?php for ($n=1;$n<=24;$n++): 
+        $demo = 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720"><rect width="960" height="720" fill="#EEF6F0"/><g fill="#2F6B47" font-family="sans-serif" text-anchor="middle"><text x="480" y="350" font-size="54">Фото '.$n.'</text><text x="480" y="410" font-size="24">Тестовая заглушка</text></g></svg>');
+      ?>
+      <a class="works-tile" href="<?= $esc($demo) ?>"><img src="<?= $esc($demo) ?>" alt="Тестовая заглушка <?= $n ?>" width="640" height="480" loading="lazy"><span class="works-zoom" aria-hidden="true">+</span></a>
+      <?php endfor; ?>
+      <?php endif; ?>
     </div>
-    <?php else: ?>
-    <div class="works-empty"><div class="works-placeholder" aria-hidden="true"><?php for ($i=0;$i<24;$i++): ?><div><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-5 4 4 4-5 4 5"/></svg></div><?php endfor; ?></div><p>Фотографии работ скоро появятся здесь.</p></div>
-    <?php endif; ?>
+    <?php if (!$works): ?><p class="works-demo-note">Фотографии работ скоро появятся здесь.</p><?php endif; ?>
   </div></section>
-  <!-- SEO-текст без неподтверждённых утверждений о конкретных фотографиях. -->
-  <section class="works-seo"><div class="wrap">
-    <h2>Чистота, которую <span class="script">видно</span></h2>
-    <div class="works-copy">
-      <div><h3>Уборка квартир и домов в Слуцке</h3><p>Выполняю генеральную и поддерживающую уборку, уборку после ремонта и переезда. Особое внимание уделяю кухне, санузлу, труднодоступным местам и поверхностям, на которых скапливаются пыль, жир и известковый налёт. Состав работ согласуем заранее, исходя из состояния помещения и ваших пожеланий.</p></div>
-      <div><h3>Химчистка мебели и ковров на дому</h3><p>Чищу диваны и ковры непосредственно у клиента, подбирая средства с учётом материала и характера загрязнений. Также выполняю мойку окон. Возможность удаления сложных пятен зависит от их давности и состояния поверхности, поэтому результат оцениваю индивидуально.</p></div>
-      <div><h3>Отношение к качеству и имуществу</h3><p>Работаю лично, привожу профессиональную технику и необходимые средства. Согласованная стоимость не меняется из-за сложности оговорённой работы. Вы проверяете результат до оплаты. Консультация и выезд для оценки в Слуцке бесплатны.</p><a class="btn-more" href="/o-mastere/">Подробнее о мастере</a></div>
-    </div>
-  </div></section>
+
   <!-- Призыв прислать фотографии для предварительной оценки. -->
   <section class="works-contact"><div class="wrap works-contact-row"><div><h2>Хотите обсудить <span class="script">вашу уборку?</span></h2><p>Пришлите фотографии помещения или мебели. Обсудим объём работ и стоимость без обязательств.</p></div><div class="about-cta"><button class="btn-order" type="button" data-open="photo-modal">Узнать стоимость по фото</button></div></div></section>
+  <!-- SEO-текст без неподтверждённых утверждений о конкретных фотографиях. -->
+  <section class="works-seo"><div class="wrap">
+    <h2 class="works-heading-right">Чистота, которую <span class="script">видно</span></h2>
+    <div class="works-copy">
+      <p>Выполняю генеральную и поддерживающую уборку, уборку после ремонта и переезда. Особое внимание уделяю кухне, санузлу, труднодоступным местам и поверхностям, на которых скапливаются пыль, жир и известковый налёт. Состав работ согласуем заранее, исходя из состояния помещения и ваших пожеланий.</p>
+      <p>Чищу диваны и ковры непосредственно у клиента, подбирая средства с учётом материала и характера загрязнений. Также выполняю мойку окон. Возможность удаления сложных пятен зависит от их давности и состояния поверхности, поэтому результат оцениваю индивидуально.</p>
+      <p>Работаю лично, привожу профессиональную технику и необходимые средства. Согласованная стоимость не меняется из-за сложности оговорённой работы. Вы проверяете результат до оплаты. Консультация и выезд для оценки в Слуцке бесплатны.</p><a class="btn-more" href="/o-mastere/">Подробнее о мастере</a>
+    </div>
+  </div></section>
   <!-- Нативное модальное окно: без внешних библиотек, с клавиатурой и свайпами. -->
   <dialog class="works-lightbox" id="works-lightbox" aria-label="Просмотр фотографий">
     <button class="works-close" type="button" aria-label="Закрыть">×</button>

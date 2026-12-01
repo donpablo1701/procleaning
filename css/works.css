@@ -16,7 +16,7 @@
 .works-placeholder>div{display:grid;place-items:center;color:var(--green)}
 .works-empty p{text-align:center;margin:16px 0 0;color:var(--muted)}
 .works-seo{background:var(--mint)}
-.works-copy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.works-copy{display:block}
 .works-contact-row{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:24px}
 .works-contact-row .about-cta{justify-content:center;margin:0}
 /* Полноэкранный просмотр с сохранением пропорций оригинала. */
@@ -28,8 +28,13 @@
 .works-lightbox button:hover{background:#ffffff45}
 .works-close{right:16px;top:16px}.works-prev{left:12px;top:calc(50% - 22px)}.works-next{right:12px;top:calc(50% - 22px)}
 .works-count{position:absolute;bottom:20px;left:0;right:0;text-align:center;pointer-events:none}
-@media(max-width:859px){.works-grid,.works-placeholder{grid-template-columns:repeat(2,minmax(0,1fr))}.works-copy,.works-contact-row{grid-template-columns:1fr}.works-contact-row .about-cta{justify-content:flex-start}}
+@media(max-width:859px){.works-grid,.works-placeholder{grid-template-columns:repeat(2,minmax(0,1fr))}.works-contact-row{grid-template-columns:1fr}.works-contact-row .about-cta{justify-content:flex-start}}
 @media(max-width:520px){.works-grid,.works-placeholder{gap:8px}.works-full{max-width:100%;max-height:calc(100% - 150px)}.works-prev,.works-next{top:auto;bottom:16px}.works-count{bottom:28px}}
 @media(prefers-reduced-motion:reduce){.works-tile img{transition:none}}
 
 .works-lightbox button[hidden]{display:none}
+
+/* Чередование заголовков: линия слева, акцент справа. */
+@media(min-width:860px){.works-heading-right{display:flex;align-items:center;justify-content:flex-end;gap:12px;text-align:right;flex-wrap:wrap}.works-heading-right::before{content:"";flex:1 1 80px;height:3px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--mint-2) 25%,var(--green));margin-right:16px}}
+.works-demo-note{text-align:center;color:var(--muted);margin-top:16px!important}
+.works-full{cursor:pointer;width:auto;height:auto;min-width:0;min-height:0;touch-action:pan-y}
