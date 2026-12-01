@@ -10,6 +10,11 @@ $pageBreadcrumb = 'О мастере';
 $pageTitle = 'Частный мастер по уборке в Слуцке — Вячеслав | ProCleaning';
 $pageDescription = 'Вячеслав — частный мастер по уборке квартир и домов в Слуцке. Более двух лет опыта, бесплатная оценка, согласованная цена и оплата после проверки.';
 $pageStyle = '/css/about.css?v=9';
+// Рендерим содержимое один раз для HTML и FAQ-разметки.
+ob_start();
+require __DIR__ . '/../components/about-page.php';
+$pageContent = ob_get_clean();
 foreach (['head','header','mobile-menu','about-page','footer','widgets','modals','scripts'] as $component) {
+    if ($component === 'about-page') { echo $pageContent; continue; }
     require __DIR__ . '/../components/' . $component . '.php';
 }

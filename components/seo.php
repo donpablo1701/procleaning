@@ -40,6 +40,19 @@ if ($pagePath === '/primery-rabot/' && !empty($works)) {
     }
     if ($images) $page['image'] = $images;
 }
+// FAQ: извлекаем только опубликованные вопросы и ответы из серверного HTML.
+if (!empty($pageContent)) {
+    $questions = [];
+    preg_match_all('~<details\\s+class="faq-item"[^>]*>.*?<span class="q-text">(.*?)</span>.*?<div class="faq-a">(.*?)</div>\\s*</details>~s', $pageContent, $matches, PREG_SET_ORDER);
+    foreach ($matches as $match) {
+        $plain = static function ($html) { return trim(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8')); };
+        $questions[] = ['@type'=>'Question','name'=>$plain($match[1]),'acceptedAnswer'=>['@type'=>'Answer','text'=>$plain($match[2])]];
+    }
+    if ($questions) {
+        $schema[] = ['@type'=>'FAQPage','@id'=>$url.'#faq','isPartOf'=>['@id'=>$page['@id']],'mainEntity'=>$questions];
+        $page['hasPart'] = ['@id'=>$url.'#faq'];
+    }
+}
 $schema[] = $page;
 ?>
 <!-- Общие SEO-метаданные: одинаковые канонические URL для поисковиков и соцсетей. -->

@@ -12,11 +12,15 @@ $pagePath = '/';
 $pageType = 'WebPage';
 $pageTitle = 'Уборка квартир и домов в Слуцке — ProCleaning';
 $pageDescription = 'Уборка квартир и домов в Слуцке: генеральная, после ремонта, мойка окон, химчистка мебели. Частный мастер, цена до начала работы, оплата после приёмки.';
+// Рендерим содержимое один раз для HTML и FAQ-разметки.
+ob_start();
+require __DIR__ . '/components/home.php';
+$pageContent = ob_get_clean();
 // Порядок компонентов соответствует исходной HTML-странице.
 require __DIR__ . '/components/head.php';
 require __DIR__ . '/components/header.php';
 require __DIR__ . '/components/mobile-menu.php';
-require __DIR__ . '/components/home.php';
+echo $pageContent;
 require __DIR__ . '/components/footer.php';
 require __DIR__ . '/components/widgets.php';
 require __DIR__ . '/components/modals.php';
