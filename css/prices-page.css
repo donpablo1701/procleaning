@@ -1,0 +1,29 @@
+@import url('/css/works.css?v=2');
+/* Прайс: только белый, мятный и зелёный, отдельные карточки услуг. */
+.prices-page .price-section{padding:clamp(24px,4vw,48px) 0;scroll-margin-top:100px}
+.prices-page .price-benefits,.prices-page .price-nav,.prices-page .price-factors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prices-page .price-benefits span,.prices-page .price-nav a,.prices-page .price-factors article{background:var(--card-bg);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.prices-page .price-benefits span::before{content:"✓ ";color:var(--green);font-weight:900}
+.prices-page .price-nav a{color:var(--green);font-weight:800;text-decoration:none}
+.prices-page .price-nav a:hover{background:var(--mint)}
+.prices-page .tariff-block{background:var(--mint);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px);box-shadow:0 6px 20px rgba(35,79,53,.09);margin-bottom:20px;min-width:0}
+.prices-page .tariff-block h3{color:var(--green);font-size:clamp(22px,2.5vw,30px)}
+.prices-page .tariff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0}
+.prices-page .tariff-tile{background:var(--card-bg);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,20px);display:flex;flex-direction:column;gap:8px;min-width:0}
+.prices-page .tariff-name{font-weight:800;line-height:1.35}
+.prices-page .tariff-note{color:var(--muted);font-size:14px}
+.prices-page .tariff-value{color:var(--green);font-size:clamp(19px,2.3vw,29px);line-height:1.25;margin-top:auto;overflow-wrap:anywhere}
+.prices-page .tariff-actions{display:flex;justify-content:flex-end}
+.prices-page .tariff-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.prices-page .tariff-pair .tariff-block{display:flex;flex-direction:column}
+.prices-page .tariff-pair .tariff-actions{margin-top:auto}
+.prices-page .price-factors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prices-page .price-factors article{background:var(--mint)}
+.prices-page .price-factors p{margin:0}
+.prices-page .price-faq{display:grid;gap:12px}
+.prices-page .works-seo a,.prices-page .tariff-block a{color:var(--green);text-decoration:underline}
+@media(min-width:860px){.prices-page .price-heading{display:flex;align-items:center;gap:20px}.prices-page .price-heading::after{content:"";flex:1;height:3px;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--mint-2),transparent)}}
+@media(max-width:859px){.prices-page .price-benefits,.prices-page .price-nav,.prices-page .price-factors{grid-template-columns:repeat(2,minmax(0,1fr))}.prices-page .tariff-pair{grid-template-columns:1fr;gap:0}}
+@media(max-width:480px){.prices-page .tariff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prices-page .tariff-name{font-size:14px}.prices-page .price-benefits span,.prices-page .price-nav a,.prices-page .price-factors article{padding:12px}.prices-page .tariff-actions .btn-order{width:100%;justify-content:center}}
+@media(max-width:340px){.prices-page .tariff-grid,.prices-page .price-factors{grid-template-columns:1fr}}
+.prices-page .tariff-art{display:block;width:100%;height:90px;color:var(--green)}
