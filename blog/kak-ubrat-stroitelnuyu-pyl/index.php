@@ -10,8 +10,8 @@ $pageTitle = 'Как избавиться от строительной пыли
 $pageDescription = 'Как убрать строительную пыль после ремонта, очистить полы, стены, мебель и воздух. Причины повторного появления пыли, советы мастера и чек-лист.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-ubrat-stroitelnuyu-pyl.webp';
+$articleAlt = 'Удаление строительной пыли';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
