@@ -73,7 +73,7 @@
         <ul class="m-sub" id="m-about" hidden>
           <li><a href="/o-mastere/">О мастере</a></li>
           <li><a href="/primery-rabot/">Примеры работ</a></li>
-          <li><a href="/otzyvy" data-page>Отзывы клиентов</a></li>
+          <li><a href="/otzyvy/">Отзывы клиентов</a></li>
         </ul>
       </li>
       <li>

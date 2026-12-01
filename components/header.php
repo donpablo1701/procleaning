@@ -62,7 +62,7 @@
         <div class="dropdown" id="dd-about"><ul>
           <li><a href="/o-mastere/"><span>О мастере</span></a></li>
           <li><a href="/primery-rabot/"><span>Примеры работ</span></a></li>
-          <li><a href="/otzyvy" data-page><span>Отзывы клиентов</span></a></li>
+          <li><a href="/otzyvy/"><span>Отзывы клиентов</span></a></li>
         </ul></div>
       </li>
       <li class="has-sub">

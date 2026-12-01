@@ -1,0 +1,54 @@
+<?php if (!defined('PROCLEANING_PAGE')) { http_response_code(404); exit; }
+$esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); };
+// Календарная дата Слуцка; относительные даты только для демонстрационных карточек.
+$today = new DateTimeImmutable('today', new DateTimeZone('Europe/Minsk'));
+?>
+<main id="top" class="works-page reviews-page">
+<section class="works-intro"><div class="wrap">
+<nav class="works-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a> / Отзывы клиентов</nav>
+<p class="eyebrow">Мнения клиентов</p>
+<h1>Отзывы об уборке и химчистке <span class="script"><span class="brush">в Слуцке</span></span></h1>
+<p>Здесь можно ознакомиться с отзывами о моей работе и переписками с клиентами.</p>
+</div></section>
+<!-- Скриншоты: пять в ряд на компьютере, два на телефоне. -->
+<section class="works-gallery-section"><div class="wrap">
+<div class="section-heading-right"><h2>Отзывы <span class="script">в переписках</span></h2></div>
+<div class="works-grid review-screens" id="works-grid">
+<?php for ($i=0;$i<max(10,count($reviewScreens));$i++):
+$screen = $reviewScreens[$i] ?? null;
+$src = $screen['src'] ?? 'data:image/svg+xml,'.rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><rect width="600" height="900" fill="#EEF6F0"/><g fill="#2F6B47" font-family="sans-serif" text-anchor="middle"><text x="300" y="420" font-size="34">Скриншот '.($i+1).'</text><text x="300" y="470" font-size="24">Место для фото</text></g></svg>');
+?>
+<a class="works-tile" href="<?= $esc($src) ?>"><img src="<?= $esc($src) ?>" alt="<?= $esc($screen['alt'] ?? 'Заглушка скриншота '.($i+1)) ?>" width="600" height="900" loading="lazy" decoding="async"><span class="works-zoom" aria-hidden="true">+</span></a>
+<?php endfor; ?>
+</div>
+<?php if(count($reviewScreens)<10): ?><p class="works-demo-note">Места для скриншотов настоящих переписок.</p><?php endif; ?>
+</div></section>
+<!-- Карточки отзывов: реальные даты фиксируются в data/reviews.php. -->
+<section class="works-seo"><div class="wrap">
+<div class="section-heading-left"><h2>Отзывы <span class="script">о моей работе</span></h2></div>
+<p class="review-demo-note">Демонстрационные примеры карточек — не отзывы реальных клиентов.</p>
+<div class="review-grid">
+<?php foreach($reviews as $review):
+$demo = $review['demo'] ?? true;
+$date = $demo ? $today->modify('-'.(int)$review['days'].' days') : new DateTimeImmutable($review['date'],new DateTimeZone('Europe/Minsk'));
+?>
+<article class="review-card">
+<h3>Услуга: <?= $esc($review['service']) ?></h3>
+<p><?= $esc($review['text']) ?></p>
+<div class="review-meta"><strong><?= $esc($review['name']) ?></strong><time datetime="<?= $date->format('Y-m-d') ?>"><?= $date->format('d.m.Y') ?></time></div>
+<?php if($demo): ?><small>Пример отзыва</small><?php endif; ?>
+</article>
+<?php endforeach; ?>
+</div></div></section>
+<section class="works-contact"><div class="wrap works-contact-row"><div>
+<div class="section-heading-right"><h2>Обсудим <span class="script">вашу уборку?</span></h2></div>
+<p>Расскажите, что нужно убрать. Бесплатно оценю объём работ и согласую стоимость. Также можно посмотреть <a href="/primery-rabot/">примеры работ</a> и узнать <a href="/o-mastere/">обо мне</a>.</p>
+</div><div class="about-cta"><button class="btn-order" type="button" data-open="call-modal" data-service="Отзывы клиентов">Обсудить уборку</button></div></div></section>
+  <dialog class="works-lightbox" id="works-lightbox" aria-label="Просмотр фотографий">
+    <button class="works-close" type="button" aria-label="Закрыть">×</button>
+    <button class="works-prev" type="button" aria-label="Предыдущая фотография">‹</button>
+    <img class="works-full" alt="">
+    <button class="works-next" type="button" aria-label="Следующая фотография">›</button>
+    <div class="works-count" aria-live="polite"></div>
+  </dialog>
+</main>
