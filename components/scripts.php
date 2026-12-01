@@ -2,7 +2,7 @@
 <!-- Общая база тарифов и подстановка цен по ключам data-price. -->
 <script src="/data/prices.js"></script>
 <script src="/js/price-render.js"></script>
-<script src="/js/script.js"></script>
+<script src="/js/script.js?v=2"></script>
 
 <?php if (!empty($pageScript)): ?>
 <script src="<?= htmlspecialchars($pageScript, ENT_QUOTES, 'UTF-8') ?>"></script>
