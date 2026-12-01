@@ -15,6 +15,40 @@ const requiredKeys=[...fields.map(f=>f.dataset.key),'window_min','kitchen_regula
 if(!requiredKeys.every(known)){ $('calc-lines').textContent='Тарифы временно недоступны. Уточните стоимость по телефону.';return; }
 for(const el of form.querySelectorAll('[data-rate]')){const k=el.dataset.rate;const field=fields.find(f=>f.dataset.key===k);el.textContent=prices[k]===null?'По договорённости':money(prices[k])+' / '+field.dataset.unit;}
 $('calc-window-min').textContent=money(prices.window_min);
+// Визуальный аккордеон поверх исходного select: имена и значения формы сохраняются.
+const pickers=['clean_type','kitchen_type','bath_type','office_type'].map(id=>{
+  const select=$(id), title=form.querySelector('label[for="'+id+'"]');
+  const details=document.createElement('details');details.className='calc-picker';
+  const summary=document.createElement('summary');
+  const heading=document.createElement('span');heading.className='calc-picker-title';heading.textContent=title.textContent;
+  const current=document.createElement('span');current.className='calc-picker-current';
+  const mark=document.createElement('span');mark.className='calc-picker-mark';mark.setAttribute('aria-hidden','true');
+  summary.append(heading,current,mark);
+  const choices=document.createElement('div');choices.className='calc-picker-options';
+  const buttons=Array.from(select.options,option=>{
+    const button=document.createElement('button');button.type='button';button.textContent=option.textContent;
+    button.addEventListener('click',()=>{
+      if(select.disabled)return;
+      select.value=option.value;details.open=false;
+      select.dispatchEvent(new Event('change',{bubbles:true}));summary.focus();
+    });
+    choices.append(button);return button;
+  });
+  details.append(summary,choices);select.after(details);select.hidden=true;title.hidden=true;
+  summary.addEventListener('click',e=>{if(select.disabled)e.preventDefault();});
+  details.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){e.preventDefault();details.open=false;summary.focus();}});
+  return {select,details,summary,current,buttons};
+});
+function syncPickers(){
+  for(const p of pickers){
+    p.current.textContent=p.select.selectedOptions[0].textContent;
+    p.summary.setAttribute('aria-disabled',String(p.select.disabled));
+    p.summary.tabIndex=p.select.disabled?-1:0;
+    p.details.classList.toggle('is-disabled',p.select.disabled);
+    if(p.select.disabled)p.details.open=false;
+    p.buttons.forEach((b,i)=>{b.disabled=p.select.disabled;b.setAttribute('aria-pressed',String(i===p.select.selectedIndex));});
+  }
+}
 let orderValid=false;
 function calculate(){
 const items=[], pending=[], errors=[];
@@ -52,6 +86,7 @@ const total=round(items.reduce((s,x)=>s+x.subtotal,0));
 const hasItems=items.length>0||pending.length>0;
 orderValid=!errors.length&&hasItems;
 $('calc-callback-open').disabled=!orderValid;
+syncPickers();
 const lines=$('calc-lines');lines.replaceChildren();
 function line(name,value){const row=document.createElement('div');row.className='calc-line';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=name;b.textContent=value;row.append(a,b);lines.append(row);}
 for(const x of items)line(x.name+' · '+x.quantity+' '+x.unit,money(x.subtotal));
