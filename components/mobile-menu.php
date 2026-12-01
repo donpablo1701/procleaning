@@ -83,6 +83,7 @@
           <li><a href="/voprosy-i-otvety/">Вопросы и ответы</a></li>
         </ul>
       </li>
+      <li><a class="m-item" href="/voprosy-i-otvety/">Вопросы и ответы</a></li>
       <li><a class="m-item" href="<?= !empty($isHome) ? '' : '/' ?>#kontakty">Контакты</a></li>
     </ul>
   </div>
