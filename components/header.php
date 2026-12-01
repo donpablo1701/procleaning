@@ -72,6 +72,7 @@
           <li><a href="/voprosy-i-otvety/"><span>Вопросы и ответы</span></a></li>
         </ul></div>
       </li>
+      <li><a class="nav-link" href="/voprosy-i-otvety/"><span>Вопросы и ответы</span></a></li>
       <li><a class="nav-link" href="<?= !empty($isHome) ? '' : '/' ?>#kontakty"><span>Контакты</span></a></li>
     </ul>
 
