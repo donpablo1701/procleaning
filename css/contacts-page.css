@@ -14,8 +14,8 @@
 .contacts-page .contact-messengers{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .contacts-page .contact-unavailable{opacity:.6;cursor:default}
 .contacts-page .contact-area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);align-items:center}
-.contacts-page .contact-map{min-width:0;min-height:615px;border-radius:18px;overflow:hidden;background:var(--card-bg)}
-.contacts-page .contact-map iframe{display:block;width:100%;height:615px;border:0}
+.contacts-page .contact-map{min-width:0;border-radius:18px;overflow:hidden;background:var(--card-bg)}
+.contacts-page .contact-map iframe{display:block;max-width:100%;border:0}
 @media(max-width:859px){.contacts-page .contact-area-grid{grid-template-columns:1fr}}
 
 /* Фирменные цвета мессенджеров только на странице контактов. */
