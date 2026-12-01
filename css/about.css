@@ -1,6 +1,6 @@
 /* Стили страницы о мастере. Все правила ограничены классом master-page. */
 .master-page .mp-section{padding:clamp(36px,6vw,80px) 0}
-.master-page .mp-hero{background:var(--mint)}
+.master-page .mp-hero{background:var(--mint);padding-top:var(--breadcrumb-top-space)}
 .master-page .mp-crumb{font-size:14px;color:var(--muted);margin-bottom:26px}
 .master-page .mp-crumb a{color:var(--green)}
 .master-page .mp-split{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}

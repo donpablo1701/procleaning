@@ -19,6 +19,8 @@
   --f-brush:'Marck Script','Segoe Script','Brush Script MT',cursive;
   --f-body:'Nunito','Trebuchet MS',system-ui,sans-serif;
   --header-h:68px;
+  /* Отступ от шапки до хлебных крошек внутренних страниц. */
+  --breadcrumb-top-space:clamp(18px,3vw,40px);
   /* Цвета общих компонентов: меняются сразу на всех страницах. */
   --header-bg:#FFFFFF;
   --footer-bg:var(--green-ink);

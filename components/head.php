@@ -14,7 +14,7 @@
 <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
 <!-- Локальные шрифты: без запросов к Google Fonts. -->
 <link rel="stylesheet" href="/css/fonts.css">
-<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/style.css?v=7">
 <?php if (!empty($pageStyle)): ?>
 <link rel="stylesheet" href="<?= htmlspecialchars($pageStyle, ENT_QUOTES, 'UTF-8') ?>">
 <?php endif; ?>
