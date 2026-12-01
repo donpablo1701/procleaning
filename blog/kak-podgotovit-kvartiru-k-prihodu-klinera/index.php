@@ -10,8 +10,8 @@ $pageTitle = 'Как подготовить квартиру к приходу �
 $pageDescription = 'Что сделать перед приходом клинера: подготовка кухни, ванной, окон и мебели, домашние животные, согласование стоимости и чек-лист перед уборкой.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-podgotovit-kvartiru-k-prihodu-klinera.webp';
+$articleAlt = 'Подготовка инвентаря к уборке';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
