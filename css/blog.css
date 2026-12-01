@@ -13,3 +13,10 @@
 .blog-copy button:disabled{opacity:.55;cursor:default}
 @media(min-width:860px){.blog-card:nth-child(even) .blog-picture{grid-column:2;grid-row:1}.blog-card:nth-child(even) .blog-copy{grid-column:1;grid-row:1}}
 @media(max-width:859px){.blog-card{grid-template-columns:1fr;gap:16px}.blog-list{gap:16px}}
+
+/* Информационный текст под каталогом. */
+.blog-seo{padding:clamp(28px,5vw,64px) 0;background:var(--mint)}
+.blog-seo h2{margin-bottom:20px;text-align:left}
+.blog-seo h3{margin:24px 0 10px;font-size:clamp(19px,2.4vw,25px)}
+.blog-seo p{margin:0 0 14px;line-height:1.75}
+.blog-seo a{color:inherit;text-decoration:underline;text-underline-offset:3px}
