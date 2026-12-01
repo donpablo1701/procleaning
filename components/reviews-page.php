@@ -56,4 +56,5 @@ $date = $demo ? $today->modify('-'.(int)$review['days'].' days') : new DateTimeI
     <button class="works-next" type="button" aria-label="Следующая фотография">›</button>
     <div class="works-count" aria-live="polite"></div>
   </dialog>
+<div class="wrap"><p>Условия сотрудничества и порядок приёмки работы описаны в разделе <a href="/voprosy-i-otvety/">«Вопросы и ответы»</a>.</p></div>
 </main>
