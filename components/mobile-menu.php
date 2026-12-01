@@ -81,6 +81,8 @@
         <ul class="m-sub" id="m-blog" hidden>
           <li><a href="/blog/">Блог</a></li>
           <li><a href="/voprosy-i-otvety/">Вопросы и ответы</a></li>
+          <li><a href="/uborka-territorii/" data-page>Уборка территории</a></li>
+          <li><a href="/pokos-travy/" data-page>Покос травы</a></li>
         </ul>
       </li>
       <li><a class="m-item" href="<?= !empty($isHome) ? '' : '/' ?>#kontakty">Контакты</a></li>
