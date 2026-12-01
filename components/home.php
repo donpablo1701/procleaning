@@ -354,7 +354,7 @@
   <section class="about" id="o-mastere" aria-labelledby="about-title">
     <div class="wrap">
       <div class="about-card reveal">
-        <div class="about-media has-img"><img src="img/master-976.webp" srcset="img/master-600.webp 600w, img/master-976.webp 976w" sizes="(min-width: 860px) 520px, calc(100vw - 56px)" alt="Мастер в перчатках протирает столешницу микрофиброй, рядом моющий пылесос и чистящие средства" width="976" height="1088" loading="lazy" decoding="async"></div>
+        <div class="about-media has-img"><img src="img/master-976.webp" srcset="img/master-600.webp 600w, img/master-976.webp 976w" sizes="(min-width: 860px) 520px, calc(100vw - 56px)" alt="Мастер в перчатках протирает столешницу микрофиброй, рядом моющий пылесос и чистящие средства" width="976" height="1088" loading="lazy" decoding="async"><?php require __DIR__ . '/ratings.php'; ?></div>
         <div class="about-body">
           <p class="eyebrow">О мастере</p>
           <h2 id="about-title">Меня зовут <span class="script"><span class="brush">Вячеслав</span></span></h2>
