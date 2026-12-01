@@ -168,9 +168,9 @@
           <details class="price-group" open>
             <summary>Генеральная уборка</summary>
             <table class="ptable" aria-label="Генеральная уборка"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Однокомнатная квартира (до 40 м²)</td><td class="p" data-price="general_1" data-unit="руб.">от 180 руб.</td></tr>
-              <tr><td>Двухкомнатная квартира (до 60 м²)</td><td class="p" data-price="general_2" data-unit="руб.">от 270 руб.</td></tr>
-              <tr><td>Трёхкомнатная квартира (до 80 м²)</td><td class="p" data-price="general_3" data-unit="руб.">от 360 руб.</td></tr>
+              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="general_1" data-unit="руб.">от 180 руб.</td></tr>
+              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="general_2" data-unit="руб.">от 270 руб.</td></tr>
+              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="general_3" data-unit="руб.">от 360 руб.</td></tr>
               <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="general_m2" data-unit="руб./м²">от 4,5 руб./м²</td></tr>
             </tbody></table>
           </details>
@@ -178,9 +178,9 @@
           <details class="price-group">
             <summary>Поддерживающая уборка</summary>
             <table class="ptable" aria-label="Поддерживающая уборка"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Однокомнатная квартира (до 40 м²)</td><td class="p" data-price="regular_1" data-unit="руб.">от 80 руб.</td></tr>
-              <tr><td>Двухкомнатная квартира (до 60 м²)</td><td class="p" data-price="regular_2" data-unit="руб.">от 120 руб.</td></tr>
-              <tr><td>Трёхкомнатная квартира (до 80 м²)</td><td class="p" data-price="regular_3" data-unit="руб.">от 160 руб.</td></tr>
+              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="regular_1" data-unit="руб.">от 80 руб.</td></tr>
+              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="regular_2" data-unit="руб.">от 120 руб.</td></tr>
+              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="regular_3" data-unit="руб.">от 160 руб.</td></tr>
               <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="regular_m2" data-unit="руб./м²">от 2 руб./м²</td></tr>
             </tbody></table>
           </details>
@@ -188,9 +188,9 @@
           <details class="price-group">
             <summary>Уборка после ремонта</summary>
             <table class="ptable" aria-label="Уборка после ремонта"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Однокомнатная квартира (до 40 м²)</td><td class="p" data-price="repair_1" data-unit="руб.">от 220 руб.</td></tr>
-              <tr><td>Двухкомнатная квартира (до 60 м²)</td><td class="p" data-price="repair_2" data-unit="руб.">от 330 руб.</td></tr>
-              <tr><td>Трёхкомнатная квартира (до 80 м²)</td><td class="p" data-price="repair_3" data-unit="руб.">от 440 руб.</td></tr>
+              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="repair_1" data-unit="руб.">от 220 руб.</td></tr>
+              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="repair_2" data-unit="руб.">от 330 руб.</td></tr>
+              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="repair_3" data-unit="руб.">от 440 руб.</td></tr>
               <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="repair_m2" data-unit="руб./м²">от 5,5 руб./м²</td></tr>
             </tbody></table>
           </details>
@@ -198,9 +198,9 @@
           <details class="price-group">
             <summary>Уборка после переезда и квартирантов</summary>
             <table class="ptable" aria-label="Уборка после переезда и квартирантов"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Однокомнатная квартира (до 40 м²)</td><td class="p" data-price="move_1" data-unit="руб.">от 180 руб.</td></tr>
-              <tr><td>Двухкомнатная квартира (до 60 м²)</td><td class="p" data-price="move_2" data-unit="руб.">от 270 руб.</td></tr>
-              <tr><td>Трёхкомнатная квартира (до 80 м²)</td><td class="p" data-price="move_3" data-unit="руб.">от 360 руб.</td></tr>
+              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="move_1" data-unit="руб.">от 180 руб.</td></tr>
+              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="move_2" data-unit="руб.">от 270 руб.</td></tr>
+              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="move_3" data-unit="руб.">от 360 руб.</td></tr>
               <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="move_m2" data-unit="руб./м²">от 4,5 руб./м²</td></tr>
             </tbody></table>
           </details>
