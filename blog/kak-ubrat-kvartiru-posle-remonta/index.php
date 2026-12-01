@@ -10,8 +10,8 @@ $pageTitle = 'Как убрать квартиру после ремонта —
 $pageDescription = 'Как правильно убрать квартиру после ремонта, удалить строительную пыль, следы краски и клея. Последовательность работ, советы мастера и чек-лист.';
 $pageStyle = '/css/article.css?v=1';
 $articleTitle = $pageBreadcrumb;
-$articleImage = '/img/hero-bg-1440.webp';
-$articleAlt = 'Инвентарь для уборки квартиры';
+$articleImage = '/img/blog/kak-ubrat-kvartiru-posle-remonta.webp';
+$articleAlt = 'Уборка помещения после ремонта';
 $articleDate = '2026-12-01';
 $articleBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','article-page','footer','widgets','modals','scripts'] as $component) {
