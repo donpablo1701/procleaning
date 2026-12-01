@@ -75,3 +75,6 @@
 .calculator-page .calc-remove{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #B6D7C1;border-radius:9px;background:#fff;color:var(--green);font:inherit;font-size:25px;line-height:1;cursor:pointer;padding:0}
 .calculator-page .calc-remove:hover{background:#D6E8DB;border-color:var(--green)}
 @media(pointer:coarse){.calculator-page .calc-remove{flex-basis:44px;width:44px;height:44px}}
+
+/* Воздух между выделенным вопросом и ответом. */
+.calculator-page .faq-item .faq-a{padding-top:14px}
