@@ -22,14 +22,14 @@ $servicePhoto = static function ($name, $alt, $label) {
 
 <!-- Первый экран и четыре утверждённых условия работы. -->
 <section class="mp-section mp-hero"><div class="wrap">
-<nav class="mp-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a> / Уборка после переезда и квартирантов</nav>
+<nav class="mp-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a> / Уборка после переезда</nav>
 <div class="mp-split">
   <div>
     <p class="eyebrow">Частный мастер по клинингу</p>
-    <h1>Уборка после переезда и квартирантов <span class="script"><span class="brush">в Слуцке</span></span></h1>
-    <p class="mp-lead">Подготовлю жильё к заселению, сдаче в аренду или передаче хозяину. Уберу следы проживания прежних жильцов, очищу кухню и санузел, вымою полы и доступные поверхности, в том числе места, освободившиеся после вывоза мебели.</p>
+    <h1>Уборка после переезда <span class="script"><span class="brush">в Слуцке</span></span></h1>
+    <p class="mp-lead">Подготовлю квартиру или дом к заселению либо приведу прежнее жильё в порядок после вывоза вещей. Очищу кухню, санузел, полы и участки, которые раньше закрывала мебель. Согласуем уборку с датой переезда и доставки вещей.</p>
     <p class="svc-price"><?= $price('move_1') ?></p>
-    <div class="about-cta"><button class="btn-order" type="button" data-open="call-modal" data-service="Уборка после переезда и квартирантов: первый экран">Заказать уборку</button><a class="btn-more" href="<?= htmlspecialchars($contacts['tel'], ENT_QUOTES, 'UTF-8') ?>">Позвонить</a></div>
+    <div class="about-cta"><button class="btn-order" type="button" data-open="call-modal" data-service="Уборка после переезда: первый экран">Заказать уборку</button><a class="btn-more" href="<?= htmlspecialchars($contacts['tel'], ENT_QUOTES, 'UTF-8') ?>">Позвонить</a></div>
   </div>
   <div class="mp-photo">
     <?php if (is_file(__DIR__.'/../img/services/uborka-posle-pereezda/hero.webp')): ?>
@@ -48,7 +48,7 @@ $servicePhoto = static function ($name, $alt, $label) {
 </div>
 </div></section>
 
-<!-- Состав и сценарии уборки при смене жильцов. -->
+<!-- Состав и сценарии уборки при переезде. -->
 <section class="mp-section mp-tint"><div class="wrap"><div class="section-heading-left"><h2>Что входит в уборку после переезда?</h2></div><div class="svc-rooms">
 <article><?php $servicePhoto('living', 'Чистая освобождённая жилая комната', 'Жилые комнаты'); ?><div class="svc-room-body"><h3>Жилые комнаты</h3><ul><li>Удаление пыли с доступных поверхностей</li><li>Мытьё пола и плинтусов в местах, где стояла мебель</li><li>Протирка дверей, ручек и подоконников</li><li>Очистка доступных зеркал и стеклянных поверхностей</li></ul></div></article>
 <article><?php $servicePhoto('kitchen', 'Чистая кухня квартиры перед заселением', 'Кухня'); ?><div class="svc-room-body"><h3>Кухня</h3><ul><li>Очистка столешницы, фартука и фасадов</li><li>Удаление бытового жира с доступных поверхностей</li><li>Мытьё раковины и смесителя</li><li>Очистка техники снаружи</li></ul></div></article>
@@ -58,7 +58,7 @@ $servicePhoto = static function ($name, $alt, $label) {
 <section class="mp-section"><div class="wrap"><div class="section-heading-right"><h2>Когда пригодится моя помощь</h2></div><div class="mp-grid">
 <article><div class="mp-card-heading"><span>01</span><h3>Перед заселением</h3></div><p>Подготовлю купленную или арендованную квартиру к завозу вещей. Удобнее убрать освобождённые участки до установки мебели.</p></article>
 <article><div class="mp-card-heading"><span>02</span><h3>После выезда</h3></div><p>Пока вы заняты перевозкой вещей, приведу прежнее жильё в порядок перед передачей собственнику или покупателю.</p></article>
-<article><div class="mp-card-heading"><span>03</span><h3>После квартирантов</h3></div><p>Помогу собственнику подготовить квартиру к показам и заселению новых арендаторов, уделяя внимание кухне, сантехнике и следам повседневного использования.</p></article>
+<article><div class="mp-card-heading"><span>03</span><h3>Между вывозом и доставкой мебели</h3></div><p>Если часть вещей уже перевезена, согласуем уборку освобождённых комнат и участков, пока к ним есть удобный доступ.</p></article>
 </div></div></section>
 <!-- Таблица ориентировочных цен и дополнительные услуги. -->
 <section class="mp-section"><div class="wrap">
@@ -71,7 +71,7 @@ $servicePhoto = static function ($name, $alt, $label) {
 <tr><th scope="row"><div class="svc-price-label"><svg class="price-tile-icon" viewBox="0 0 64 64" aria-hidden="true" fill="#D6E8DB" stroke="currentColor" stroke-width="2.2"><path d="M6 29 32 7l26 22M12 25v30h40V25"/><rect x="26" y="34" width="12" height="21" fill="white"/><rect x="16" y="29" width="8" height="10" fill="white"/><rect x="41" y="29" width="8" height="10" fill="white"/></svg><span>Частные дома и большие квартиры</span></div></th><td><?= $price('move_m2', 'руб./м²') ?></td></tr>
 </tbody></table>
 <p>Цены ориентировочные. Учитываю количество мебели, степень загрязнения, состояние кухни и сантехники, необходимость очистки шкафов и техники внутри. Окончательную стоимость называю до начала работ.</p>
-<div class="svc-price-actions"><button class="btn-order" type="button" data-open="call-modal" data-service="Уборка после переезда и квартирантов: стоимость">Заказать уборку</button><a class="btn-more" href="/kalkulyator/">Рассчитать стоимость</a><a class="btn-more" href="/ceny/">Все цены</a></div>
+<div class="svc-price-actions"><button class="btn-order" type="button" data-open="call-modal" data-service="Уборка после переезда: стоимость">Заказать уборку</button><a class="btn-more" href="/kalkulyator/">Рассчитать стоимость</a><a class="btn-more" href="/ceny/">Все цены</a></div>
 <div class="svc-extra"><h3>Что можно заказать дополнительно</h3><ul>
 <li><a href="/ceny/#windows">Мойка окон</a><strong>По договорённости</strong></li>
 <li><a href="/ceny/#furniture">Химчистка дивана</a><strong><?= $price('sofa_2') ?></strong></li>
@@ -122,17 +122,17 @@ for ($n = 1; $n <= 8; $n++):
 <!-- Семь тематических вопросов и ответов; используются также в общей SEO-разметке. -->
 <section class="mp-section mp-tint"><div class="wrap"><div class="section-heading-left"><h2>Частые вопросы об уборке после переезда</h2></div><div class="mp-faq">
 <details class="faq-item"><summary><span class="q-num">1</span><span class="q-text">Можно ли заказать уборку до завоза мебели?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Да. В освобождённом помещении проще очистить полы, плинтусы и участки, которые позднее закроет мебель. Согласуйте визит до доставки вещей.</p></div></details>
-<details class="faq-item"><summary><span class="q-num">2</span><span class="q-text">Убираете ли квартиру с мебелью после квартирантов?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Да, очищаю доступные поверхности. Передвижение тяжёлой мебели и работы внутри шкафов обсуждаем заранее. Химчистка обивки может быть рассчитана отдельно.</p></div></details>
+<details class="faq-item"><summary><span class="q-num">2</span><span class="q-text">Можно ли заказать уборку, если часть мебели ещё не вывезена?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Да, очищаю доступные поверхности. Передвижение тяжёлой мебели и работы внутри шкафов обсуждаем заранее. Химчистка обивки может быть рассчитана отдельно.</p></div></details>
 <details class="faq-item"><summary><span class="q-num">3</span><span class="q-text">Входит ли очистка холодильника и духовки внутри?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Внутреннюю очистку техники и шкафов согласуем при оценке. Для холодильника необходимо заранее убрать продукты и при необходимости разморозить его.</p></div></details>
-<details class="faq-item"><summary><span class="q-num">4</span><span class="q-text">Можно ли устранить запах табака или животных?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Сначала нужно определить источник запаха. Очистка поверхностей и химчистка текстиля могут помочь, но устойчивый запах способен оставаться в отделке. Полное устранение не обещаю без оценки.</p></div></details>
-<details class="faq-item"><summary><span class="q-num">5</span><span class="q-text">Что делать с вещами прежних жильцов?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>До начала уборки определите, что нужно сохранить, а что выбросить. Не распоряжаюсь чужим имуществом самостоятельно. Вывоз мебели и крупного мусора не относится к базовой уборке.</p></div></details>
+<details class="faq-item"><summary><span class="q-num">4</span><span class="q-text">Когда лучше назначить уборку относительно переезда?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>По возможности после вывоза вещей из прежнего жилья или до доставки мебели в новое. Если переезд проходит поэтапно, согласуем доступные комнаты и время визита.</p></div></details>
+<details class="faq-item"><summary><span class="q-num">5</span><span class="q-text">Нужно ли заранее убрать коробки и личные вещи?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Желательно освободить проходы и поверхности, которые нужно очистить. Перемещение коробок обсуждаем заранее. Перевозка мебели и вывоз крупного мусора не относятся к базовой уборке.</p></div></details>
 <details class="faq-item"><summary><span class="q-num">6</span><span class="q-text">Поможет ли уборка вернуть залог за квартиру?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Уборка помогает подготовить жильё к приёмке, но решение о возврате залога зависит от договора аренды, состояния имущества и расчётов между сторонами. Гарантировать возврат залога нельзя.</p></div></details>
 <details class="faq-item"><summary><span class="q-num">7</span><span class="q-text">Как рассчитывается стоимость и срок уборки?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Учитываю площадь, количество мебели, загрязнения и дополнительные задачи. Предварительная оценка в Слуцке бесплатна. Окончательную цену и срок согласуем до начала работ.</p></div></details>
 </div><p class="svc-note"><a href="/voprosy-i-otvety/">Все вопросы и ответы о клининге</a></p></div></section>
 
 <!-- Полноширинный полезный текст и тематическая перелинковка. -->
-<section class="mp-section"><div class="wrap"><div class="section-heading-right"><h2>Как подготовить квартиру к смене жильцов</h2></div><div class="svc-seo">
-<h3>Сначала осмотр, затем уборка</h3><p>Если квартира сдавалась в аренду, до уборки зафиксируйте состояние мебели, техники и отделки. Уточните судьбу оставленных вещей. Так проще отличить загрязнения от повреждений и согласовать перечень работ.</p>
+<section class="mp-section"><div class="wrap"><div class="section-heading-right"><h2>Как организовать клининг при переезде</h2></div><div class="svc-seo">
+<h3>Согласуйте уборку с перевозкой вещей</h3><p>Определите, когда освободятся комнаты и когда приедут грузчики. Оставьте доступ к воде и электричеству, чтобы можно было выполнить согласованные работы до доставки мебели или передачи ключей.</p>
 <h3>Какую уборку выбрать</h3><p>При обычных накопившихся бытовых загрязнениях подходит <a href="/generalnaya-uborka/">генеральная уборка</a>. Если остались следы отделочных работ, нужна <a href="/uborka-posle-remonta/">уборка после ремонта</a>. Для регулярного ухода после заселения можно заказать <a href="/podderzhivayushchaya-uborka/">поддерживающую уборку</a>.</p>
 <h3>Уборка перед переездом в Слуцке</h3><p>Занимаюсь клинингом с 2024 года. Приезжаю лично со своей техникой и средствами. Сообщите дату передачи ключей или доставки мебели, чтобы согласовать подходящее время. За пределы Слуцка выезжаю по индивидуальной договорённости.</p>
 </div></div></section>
