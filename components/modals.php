@@ -43,7 +43,7 @@
     <div class="done" hidden>
       <div class="big">Спасибо!</div>
       <p>Перезвоню в удобное для вас время.</p>
-      <p class="hint">Прототип: на рабочем сайте здесь подключится отправка заявки.</p>
+      
     </div>
   </div>
 </div>
@@ -126,7 +126,7 @@
           <input type="file" id="f-photos" name="photos[]" accept="image/*" multiple>
         </label>
         <div class="thumbs"></div>
-        <div class="hint">До 5 фото. По ним проще сразу назвать точную цену.</div>
+        <div class="hint"> По ним проще сразу назвать точную цену.</div>
       </div>
       <div class="field">
         <label for="f-comment">Комментарий</label>
@@ -143,7 +143,7 @@
     <div class="done" hidden>
       <div class="big">Спасибо!</div>
       <p>Заявка принята. Перезвоню в ближайшее время.</p>
-      <p class="hint">Прототип: на рабочем сайте здесь подключится отправка заявки.</p>
+      
     </div>
   </div>
 </div>
