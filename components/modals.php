@@ -11,6 +11,7 @@
     </div>
     <!-- Поля формы звонка; service_source хранит источник заявки. -->
     <form class="form" novalidate>
+      <?php require __DIR__ . '/form-context.php'; ?>
       <input type="hidden" name="service_source" id="c-source" value="">
 
       <div class="field">
@@ -60,6 +61,8 @@
     </div>
     <!-- Поля формы оценки стоимости. -->
     <form class="form" novalidate>
+      <?php require __DIR__ . '/form-context.php'; ?>
+      <input type="hidden" name="service_source" value="">
       <div class="field">
         <label for="f-name">Как к вам обращаться</label>
         <input type="text" id="f-name" name="name" autocomplete="given-name" placeholder="Имя" data-autofocus>
