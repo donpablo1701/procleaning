@@ -236,7 +236,7 @@ html{scroll-behavior:smooth}
 .q-ic::before,.q-ic::after{content:"";position:absolute;left:3px;right:3px;top:9px;height:2.5px;border-radius:2px;background:var(--green);transition:transform .25s}
 .q-ic::after{transform:rotate(90deg)}
 .faq-item[open] .q-ic::after{transform:rotate(0)}
-.faq-a{padding:0 16px 16px 62px}
+.faq-a{padding:20px 16px 20px 62px}
 .faq-a p{margin:0;font-size:15.5px;line-height:1.55;color:#2B342E}
 .faq-more{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 @media (max-width:480px){.faq-more{display:grid;grid-template-columns:minmax(0,1fr)}.faq-more .btn-order,.faq-more .btn-more{justify-content:center}.faq-a{padding-left:16px}}
