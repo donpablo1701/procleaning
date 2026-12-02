@@ -72,11 +72,13 @@ $('calc-home-price').textContent='';
 if(clean){
 const key=clean+'_'+room;
 const n=room==='m2'?quantity(areaField,true):1;
-const name=({general:'Генеральная уборка',regular:'Поддерживающая уборка',repair:'Уборка после ремонта',move:'Уборка после переезда и квартирантов'}[clean])+' — '+form.querySelector('[name="room_type"]:checked').parentElement.textContent.trim().replace(/\s+/g,' ');
+const name=({general:'Генеральная уборка (обычные окна включены)',regular:'Поддерживающая уборка',repair:'Уборка после ремонта',move:'Уборка после переезда и квартирантов'}[clean])+' — '+form.querySelector('[name="room_type"]:checked').parentElement.textContent.trim().replace(/\s+/g,' ');
 if(n>0){add(key,name,n,room==='m2'?'м²':'объект');$('calc-home-price').textContent=prices[key]===null?'По договорённости':money(round(n*prices[key]));}
 }
 for(const [id,prefix] of [['kitchen_type','Кухня'],['bath_type','Санузел']])if(selected(id)&&!$(id).disabled)add(selected(id),prefix+' — '+label(id),1,'объект');
-for(const f of fields){const n=quantity(f);if(n>0)add(f.dataset.key,f.dataset.label,n,f.dataset.unit);}
+const includedWindows=clean==='general';
+$('calc-windows-included').hidden=!includedWindows;
+for(const f of fields){const included=includedWindows&&/^window_[123]$/.test(f.dataset.key);if(included)f.value='0';f.disabled=included;if(included)continue;const n=quantity(f);if(n>0)add(f.dataset.key,f.dataset.label,n,f.dataset.unit);}
 const office=selected('office_type');$('office_area').disabled=!office;
 if(office){const n=quantity($('office_area'),true);if(n>0)add(office,'Офис / магазин — '+label('office_type'),n,'м²');}
 const windows=items.filter(x=>x.key.startsWith('window_'));
@@ -125,7 +127,7 @@ for(const e of errors)line(e,'Уточните');
 if(!hasItems&&!errors.length)lines.textContent='Выберите услуги для расчёта.';
 $('calc-total').textContent=errors.length?'Уточните параметры':items.length?'от '+money(total)+(pending.length?' + индивидуальная оценка':''):pending.length?'По договорённости':'—';
 $('estimated-total').value=!errors.length&&items.length?String(total):'';
-$('calculation-json').value=JSON.stringify({version:1,currency:'BYN',source:'calculator',items,pending,estimated_total:!errors.length&&items.length?total:null,valid:!errors.length&&hasItems,parameters:{clean_type:clean||null,room_type:clean?room:null,home_area:clean&&room==='m2'?areaField.valueAsNumber:null,office_type:office||null,office_area:office?$('office_area').valueAsNumber:null}});
+$('calculation-json').value=JSON.stringify({version:1,currency:'BYN',source:'calculator',items,pending,estimated_total:!errors.length&&items.length?total:null,valid:!errors.length&&hasItems,parameters:{ordinary_windows_included:includedWindows,clean_type:clean||null,room_type:clean?room:null,home_area:clean&&room==='m2'?areaField.valueAsNumber:null,office_type:office||null,office_area:office?$('office_area').valueAsNumber:null}});
 }
 form.addEventListener('input',calculate);form.addEventListener('change',calculate);
 // Контактный этап остаётся частью той же формы и того же расчёта.
