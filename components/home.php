@@ -47,7 +47,7 @@
       <ul class="svc-list">
         <!-- Карточка: генеральная уборка. -->
         <li class="svc" id="generalnaya-uborka">
-          <div class="svc-media"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11"/><path d="M5 10 V20 H19 V10"/><path d="M15 6 l1-2 1 2 2 1-2 1-1 2-1-2-2-1z"/></svg><span>[фото: генеральная уборка]</span></div>
+          <div class="svc-media has-img"><img src="/img/home/generalnaya-uborka.webp" alt="Чистая гостиная после генеральной уборки" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="svc-body">
             <h3>Генеральная уборка</h3><p>Мойка обычных окон, рам и подоконников включена.</p>
             <p>Отмываю квартиру от пола до потолка. Убираю пыль на шкафах, карнизах и люстрах, мою двери, батареи, плинтусы и выключатели. Кухню и санузел отмываю от жира и налёта, двигаю лёгкую мебель, чтобы убрать под ней. Подходит, когда давно не убирались, перед праздником или приездом гостей.</p>
@@ -64,7 +64,7 @@
 
         <!-- Карточка: поддерживающая уборка. -->
         <li class="svc flip" id="podderzhivayushchaya-uborka">
-          <div class="svc-media"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg><span>[фото: поддерживающая уборка]</span></div>
+          <div class="svc-media has-img"><img src="/img/home/podderzhivayushchaya-uborka.webp" alt="Чистая кухня после поддерживающей уборки" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="svc-body">
             <h3>Поддерживающая уборка</h3>
             <p>Лёгкая регулярная уборка раз в неделю или раз в две недели. Протираю пыль, мою полы, привожу в порядок кухню и санузел, выношу мусор. Дома всегда чисто, а выходные остаются свободными. Удобно заказать для пожилых родителей: договоримся по телефону, после уборки пришлю фото.</p>
@@ -81,7 +81,7 @@
 
         <!-- Карточка: после ремонта. -->
         <li class="svc" id="uborka-posle-remonta">
-          <div class="svc-media"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="10" height="6" rx="1"/><path d="M13 6h3a2 2 0 0 1 2 2v2H9v3"/><rect x="7" y="13" width="4" height="8" rx="1"/></svg><span>[фото: уборка после ремонта]</span></div>
+          <div class="svc-media has-img"><img src="/img/home/uborka-posle-remonta.webp" alt="Квартира после ремонта и уборки" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="svc-body">
             <h3>Уборка после ремонта</h3>
             <p>Строительная пыль оседает везде, и обычной тряпкой её не убрать: она возвращается через день. Собираю пыль профессиональным пылесосом, отмываю следы краски, затирки, клея и шпаклёвки с пола, плитки, сантехники и подоконников. Снимаю защитную плёнку с окон и отмываю стёкла без разводов. После уборки можно сразу заезжать.</p>
@@ -98,7 +98,7 @@
 
         <!-- Карточка: частные дома. -->
         <li class="svc flip" id="uborka-domov">
-          <div class="svc-media"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 4l10 8"/><path d="M4 11v9h16v-9"/><path d="M10 20v-5h4v5"/><path d="M16 6V3h2v5"/></svg><span>[фото: частный дом]</span></div>
+          <div class="svc-media has-img"><img src="/img/home/uborka-domov.webp" alt="Чистая гостиная загородного дома" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="svc-body">
             <h3>Частные дома и коттеджи</h3>
             <p>Убираю частные дома в Слуцке и районе: комнаты, кухню, санузлы, лестницы, веранду и прихожую. В доме грязи обычно больше, чем в квартире, потому что её приносят с улицы и с участка. Приезжаю со своим инвентарём, химией и техникой, вам ничего не нужно готовить.</p>
@@ -115,7 +115,7 @@
 
         <!-- Карточка: химчистка. -->
         <li class="svc" id="himchistka">
-          <div class="svc-media"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg><span>[фото: химчистка дивана]</span></div>
+          <div class="svc-media has-img"><img src="/img/home/himchistka-divanov.webp" alt="Чистый диван с тканевой обивкой" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="svc-body">
             <h3>Химчистка диванов</h3>
             <p>Чищу прямые и угловые диваны прямо у вас дома, никуда не нужно везти. Моющий пылесос вытягивает грязь из глубины ткани, парогенератор освежает обивку и убирает запахи. Перед чисткой проверяю, как ткань реагирует на средство, чтобы не испортить мебель.</p>
@@ -132,7 +132,7 @@
 
         <!-- Карточка: мойка окон. -->
         <li class="svc flip" id="mojka-okon">
-          <div class="svc-media"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/><path d="M7 7l2-2M15 15l2-2"/></svg><span>[фото: мойка окон]</span></div>
+          <div class="svc-media has-img"><img src="/img/home/mojka-okon.webp" alt="Чистые окна и принадлежности для мойки" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="svc-body">
             <h3>Мойка окон</h3>
             <p>Мою стёкла с двух сторон, рамы, уплотнители, подоконники и откосы. Работаю специальным инвентарём, поэтому после мойки не остаётся разводов и ворсинок. Можно заказать вместе с балконом или лоджией, а также сезонную мойку весной и осенью.</p>
