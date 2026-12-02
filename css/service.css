@@ -30,3 +30,19 @@
 .service-page .mp-faq .faq-a{padding-top:14px}
 @media(max-width:859px){.service-page .svc-steps{grid-template-columns:1fr;gap:32px}.service-page .svc-steps article:not(:last-child)::after{content:'↓';right:auto;left:calc(50% - 8px);top:auto;bottom:-32px}.service-page .svc-rooms{grid-template-columns:1fr}.service-page .mp-photo{max-height:none}.service-page .svc-hero-placeholder{max-height:510px}}
 @media(max-width:480px){.service-page .price-benefits span{flex-direction:column;align-items:flex-start;font-size:14px}.service-page .svc-room-body{padding:18px}}
+
+/* Компактная стоимость и текст вместо повторяющихся карточек. */
+.service-page .svc-centered-copy{max-width:85ch;margin:36px auto 0;text-align:center;line-height:1.7}
+.service-page .svc-centered-copy h3,.service-page .svc-extra h3{font-size:clamp(22px,3vw,30px);margin:0 0 16px}
+.service-page .svc-compact-prices{max-width:850px;margin:0 auto}
+.service-page .svc-price-table{width:100%;border-collapse:collapse;table-layout:auto;margin:20px 0;background:#fff;border:1px solid #C9DFD0;font-size:clamp(14px,1.8vw,17px)}
+.service-page .svc-price-table th,.service-page .svc-price-table td{padding:14px 16px;text-align:left;border-bottom:1px solid #C9DFD0;overflow-wrap:anywhere}
+.service-page .svc-price-table thead{background:#E7F1E9}
+.service-page .svc-price-table tbody th{font-weight:600}
+.service-page .svc-price-table td,.service-page .svc-price-table thead th:last-child{text-align:right}
+.service-page .svc-price-table td{color:#2F6B47;font-weight:800}
+.service-page .svc-extra{margin-top:32px}
+.service-page .svc-extra ul{list-style:none;padding:0;margin:0}
+.service-page .svc-extra li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #C9DFD0}
+.service-page .svc-extra strong{text-align:right;color:#2F6B47;flex-shrink:0;max-width:45%}
+@media(max-width:480px){.service-page .svc-price-table th,.service-page .svc-price-table td{padding:10px 8px}.service-page .svc-extra li{font-size:14px}.service-page .svc-centered-copy{margin-top:24px}}
