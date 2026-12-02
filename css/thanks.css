@@ -1,1 +1,11 @@
-.thanks-page{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 20px;gap:18px}.thanks-page h1{font-size:clamp(28px,5vw,46px);margin:0;color:var(--green)}.thanks-page p{max-width:620px;margin:0}.thanks-page .btn{margin-top:10px}
+/* Страница подтверждения заявки — локальные стили. */
+.thanks-page{min-height:60vh;display:grid;place-items:center;padding:clamp(36px,6vw,80px) 16px;background:linear-gradient(145deg,#f1f8f3,#f8fbf8);text-align:center}
+.thanks-card{box-sizing:border-box;width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center;gap:20px;padding:clamp(28px,5vw,56px) clamp(18px,5vw,48px);background:#fff;border:1px solid #dcebe1;border-radius:28px;box-shadow:0 12px 40px rgba(35,79,53,.08)}
+.thanks-icon{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#e5f3e9;color:var(--green)}
+.thanks-card h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:0;color:var(--green-ink)}
+.thanks-card p{margin:0;max-width:480px}
+.thanks-message{font-size:clamp(16px,2vw,18px);line-height:1.65;color:#34443a}
+.thanks-page .thanks-card .btn-main{box-sizing:border-box;width:auto;max-width:100%;min-height:54px;margin-top:8px;padding:12px 26px;white-space:normal;line-height:1.35}
+.thanks-card .thanks-timer{font-size:14px;line-height:1.5;color:#596b60}
+.thanks-timer strong{color:var(--green-ink);font-variant-numeric:tabular-nums}
+@media(max-width:480px){.thanks-card{border-radius:22px;gap:16px}.thanks-icon{width:64px;height:64px}.thanks-page .thanks-card .btn-main{padding:12px 18px;font-size:15px}}
