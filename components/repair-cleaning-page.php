@@ -70,11 +70,11 @@ $servicePhoto = static function ($name, $alt, $label) {
 <p>Цены ориентировочные. Учитываю вид ремонта, количество строительной пыли, материалы отделки и сложность удаления пятен. Окончательную стоимость называю до начала работ.</p>
 <div class="svc-price-actions"><button class="btn-order" type="button" data-open="call-modal" data-service="Уборка после ремонта: стоимость">Заказать уборку</button><a class="btn-more" href="/kalkulyator/">Рассчитать стоимость</a><a class="btn-more" href="/ceny/">Все цены</a></div>
 <div class="svc-extra"><h3>Что можно заказать дополнительно</h3><ul>
-<li><a href="/ceny/#windows">Мойка окон после ремонта</a><strong>По договорённости</strong></li>
-<li><a href="/ceny/#furniture">Химчистка дивана</a><strong><?= $price('sofa_2') ?></strong></li>
-<li><a href="/ceny/#carpets">Химчистка ковра</a><strong><?= $price('carpet_short', 'руб./м²') ?></strong></li>
-<li><a href="/ceny/#curtains">Стирка тюля</a><strong><?= $price('curtain_tulle', 'руб./окно') ?></strong></li>
-<li><a href="/ceny/#rooms">Очистка шкафов и техники внутри</a><strong>По договорённости</strong></li>
+<li><a href="/mojka-okon/">Мойка окон после ремонта</a><strong>По договорённости</strong></li>
+<li><a href="/himchistka-divanov/">Химчистка дивана</a><strong><?= $price('sofa_2') ?></strong></li>
+<li><a href="/himchistka-kovrov/">Химчистка ковра</a><strong><?= $price('carpet_short', 'руб./м²') ?></strong></li>
+<li><a href="/stirka-shtor-i-tyulya/">Стирка тюля</a><strong><?= $price('curtain_tulle', 'руб./окно') ?></strong></li>
+<li><a href="/uborka-kuhni/">Очистка шкафов и техники внутри</a><strong>По договорённости</strong></li>
 </ul></div>
 </div></div></section>
 
