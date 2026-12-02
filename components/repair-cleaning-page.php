@@ -117,7 +117,7 @@ for ($n = 1; $n <= 8; $n++):
 </div></div></section>
 
 <!-- Семь тематических вопросов и ответов; используются также в общей SEO-разметке. -->
-<section class="mp-section mp-tint"><div class="wrap"><div class="section-heading-right"><h2>Частые вопросы о поддерживающей уборке</h2></div><div class="mp-faq">
+<section class="mp-section mp-tint"><div class="wrap"><div class="section-heading-right"><h2>Частые вопросы об уборке после ремонта</h2></div><div class="mp-faq">
 <details class="faq-item"><summary><span class="q-num">1</span><span class="q-text">Когда лучше проводить уборку после ремонта?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>После завершения пыльных и чистовых работ, когда покрытия высохли или набрали прочность согласно рекомендациям производителя. Если строители продолжат сверлить или шлифовать, пыль осядет снова.</p></div></details>
 <details class="faq-item"><summary><span class="q-num">2</span><span class="q-text">Чем уборка после ремонта отличается от генеральной?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Послеремонтная уборка направлена на строительную пыль и остатки отделочных материалов. <a href="/generalnaya-uborka/">Генеральная уборка</a> прежде всего устраняет накопившиеся бытовые загрязнения.</p></div></details>
 <details class="faq-item"><summary><span class="q-num">3</span><span class="q-text">Входит ли мойка окон в стоимость?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Перечень работ по остеклению согласуем при оценке. Обычная мойка и удаление засохшей краски, плёнки или раствора со стекла и профиля отличаются по трудоёмкости.</p></div></details>
