@@ -56,3 +56,12 @@
 .prices-page #windows .price-tile-icon{height:90px}
 .prices-page .price-icon-heading{display:flex;align-items:center;gap:12px}
 @media(max-width:480px){.prices-page .price-benefits span,.prices-page .price-nav a{flex-direction:column;align-items:flex-start;gap:6px;overflow-wrap:anywhere}.prices-page .price-icon{width:36px;height:36px}.prices-page .price-tile-icon{height:52px}}
+
+/* Карточки тарифов: ширина учитывает длинные русские слова. */
+.prices-page .tariff-name,.prices-page .tariff-note,.prices-page .tariff-value{overflow-wrap:normal;word-break:normal;hyphens:none}
+.prices-page .tariff-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+@media(max-width:759px){
+  .prices-page .tariff-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  .prices-page .tariff-value{font-size:clamp(17px,4.5vw,19px)}
+  .prices-page .tariff-tile{padding:12px}
+}
