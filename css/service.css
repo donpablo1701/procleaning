@@ -94,7 +94,7 @@
 /* Полноширинный тематический текст. */
 .service-page .svc-seo{width:100%;max-width:none}
 .service-page .mp-section a:not(.btn-more):not(.btn-order){color:var(--green)}
-.service-page .mp-faq .faq-a{padding-top:14px}
+.service-page .mp-faq .faq-a{padding-block:20px}
 @media(max-width:859px){.service-page .svc-steps{grid-template-columns:1fr;gap:32px}.service-page .svc-steps article:not(:last-child)::after{content:'↓';right:auto;left:calc(50% - 8px);top:auto;bottom:-32px}.service-page .svc-rooms{grid-template-columns:1fr}.service-page .mp-photo{max-height:none}.service-page .svc-hero-placeholder{max-height:510px}}
 @media(max-width:480px){.service-page .price-benefits span{flex-direction:column;align-items:flex-start;font-size:14px}.service-page .svc-room-body{padding:18px}}
 
