@@ -59,3 +59,8 @@
 /* Фотографии услуги: сохраняем пропорции макета. */
 .service-page .svc-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .service-page .svc-photo-hero{aspect-ratio:976/1088;max-width:510px;margin-inline:auto;border-radius:18px}
+
+/* Рейтинги внутри границ фотографии первого экрана услуги. */
+.service-page .mp-hero .mp-photo{width:100%;max-width:510px;margin-inline:auto;min-width:0}
+.service-page .mp-hero .mp-ratings{left:12px;right:12px;width:auto;max-width:none;box-sizing:border-box}
+.service-page .mp-hero .mp-rating>div{min-width:0}
