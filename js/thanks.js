@@ -1,0 +1,1 @@
+(function(){const count=document.getElementById('thanks-count'),link=document.getElementById('thanks-return');const deadline=Date.now()+15000;const timer=setInterval(()=>{const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));count.textContent=left;if(!left){clearInterval(timer);location.replace(link.href);}},200);})();
