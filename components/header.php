@@ -9,28 +9,28 @@
 
     <ul class="nav" aria-label="Основное меню">
       <li class="has-sub">
-        <!-- Выпадающий список услуг: ссылки на якоря карточек. -->
+        <!-- Выпадающий список услуг: готовые услуги ведут на самостоятельные страницы. -->
         <div class="nav-parent"><a class="nav-link" href="/uslugi/"><span>Услуги</span></a><button class="nav-toggle" type="button" aria-label="Раскрыть: Услуги" aria-expanded="false" aria-controls="dd-services"><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <div class="dropdown wide" id="dd-services">
           <div>
             <div class="group">По видам уборки</div>
             <ul>
-              <li><a href="<?= !empty($isHome) ? '' : '/' ?>#generalnaya-uborka"><span>Генеральная уборка</span></a></li>
-              <li><a href="<?= !empty($isHome) ? '' : '/' ?>#podderzhivayushchaya-uborka"><span>Поддерживающая уборка</span></a></li>
-              <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-posle-remonta"><span>Уборка после ремонта</span></a></li>
-              <li><a href="/uborka-posle-pereezda" data-page><span>Уборка после переезда</span></a></li>
-              <li><a href="/uborka-posle-kvartirantov/" data-page><span>Уборка после квартирантов</span></a></li>
+              <li><a href="/generalnaya-uborka/"><span>Генеральная уборка</span></a></li>
+              <li><a href="/podderzhivayushchaya-uborka/"><span>Поддерживающая уборка</span></a></li>
+              <li><a href="/uborka-posle-remonta/"><span>Уборка после ремонта</span></a></li>
+              <li><a href="/uborka-posle-pereezda/"><span>Уборка после переезда</span></a></li>
+              <li><a href="/uborka-posle-kvartirantov/"><span>Уборка после квартирантов</span></a></li>
             </ul>
           </div>
           <div>
             <div class="group">По объектам уборки</div>
             <ul>
-              <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uslugi"><span>Уборка квартир</span></a></li>
-              <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-domov"><span>Уборка домов и коттеджей</span></a></li>
-              <li><a href="/uborka-kuhni" data-page><span>Уборка кухни</span></a></li>
-              <li><a href="/uborka-sanuzla" data-page><span>Уборка санузла</span></a></li>
-              <li><a href="/uborka-ofisov" data-page><span>Уборка офисов</span></a></li>
-              <li><a href="/uborka-ofisov" data-page><span>Уборка магазинов</span></a></li>
+              <li><a href="/uborka-kvartir/"><span>Уборка квартир</span></a></li>
+              <li><a href="/uborka-domov/"><span>Уборка домов и коттеджей</span></a></li>
+              <li><a href="/uborka-kuhni/"><span>Уборка кухни</span></a></li>
+              <li><a href="/uborka-sanuzla/"><span>Уборка санузла</span></a></li>
+              <li><a href="/uborka-ofisov/"><span>Уборка офисов</span></a></li>
+              <li><a href="/uborka-magazinov/"><span>Уборка магазинов</span></a></li>
             </ul>
           </div>
           <div>
