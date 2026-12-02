@@ -512,3 +512,10 @@ html{scroll-behavior:smooth}
   .service-page .svc-steps article > h3{margin:0;min-width:0;font-size:clamp(17px,4.8vw,22px);line-height:1.25;overflow-wrap:normal;word-break:normal}
   .service-page .svc-steps article > p{grid-column:1/-1;margin:0}
 }
+
+/* Финальный контактный блок: телефон всегда целиком, без разрыва номера. */
+.contact-cta-box .about-cta a[href^="tel:"]{white-space:nowrap;justify-content:center}
+@media(max-width:600px){
+  .contact-cta-box .about-cta{display:grid;grid-template-columns:minmax(0,1fr);max-width:340px}
+  .contact-cta-box .about-cta .btn-order,.contact-cta-box .about-cta .btn-more{box-sizing:border-box;width:100%;justify-content:center;font-size:clamp(14px,4vw,16px);padding:0 10px}
+}
