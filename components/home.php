@@ -56,7 +56,7 @@
               <div class="price"><small>от</small><span class="brush" data-price="general_1" data-unit="руб." data-price-prefix="none">144 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Генеральная уборка">Заказать</button>
-                <a class="btn-more" href="/generalnaya-uborka" data-page>Подробнее</a>
+                <a class="btn-more" href="/generalnaya-uborka/">Подробнее</a>
               </div>
             </div>
           </div>
@@ -73,7 +73,7 @@
               <div class="price"><small>от</small><span class="brush" data-price="regular_1" data-unit="руб." data-price-prefix="none">64 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Поддерживающая уборка">Заказать</button>
-                <a class="btn-more" href="/podderzhivayushchaya-uborka" data-page>Подробнее</a>
+                <a class="btn-more" href="/podderzhivayushchaya-uborka/">Подробнее</a>
               </div>
             </div>
           </div>
@@ -90,7 +90,7 @@
               <div class="price"><small>от</small><span class="brush" data-price="repair_1" data-unit="руб." data-price-prefix="none">176 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Уборка после ремонта">Заказать</button>
-                <a class="btn-more" href="/uborka-posle-remonta" data-page>Подробнее</a>
+                <a class="btn-more" href="/uborka-posle-remonta/">Подробнее</a>
               </div>
             </div>
           </div>
@@ -107,7 +107,7 @@
               <div class="price"><small>от</small><span class="brush" data-price="regular_m2" data-unit="руб./м²" data-price-prefix="none">1,6 руб./м²</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Уборка частного дома">Заказать</button>
-                <a class="btn-more" href="/uborka-domov" data-page>Подробнее</a>
+                <a class="btn-more" href="/uborka-domov/">Подробнее</a>
               </div>
             </div>
           </div>
@@ -124,7 +124,7 @@
               <div class="price"><small>от</small><span class="brush" data-price="sofa_2" data-unit="руб." data-price-prefix="none">40 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Химчистка диванов">Заказать</button>
-                <a class="btn-more" href="/himchistka-divanov" data-page>Подробнее</a>
+                <a class="btn-more" href="/himchistka-divanov/">Подробнее</a>
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@
               <div class="price"><small>от</small><span class="brush" data-price="window_min" data-unit="руб." data-price-prefix="none">32 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Мойка окон">Заказать</button>
-                <a class="btn-more" href="/mojka-okon" data-page>Подробнее</a>
+                <a class="btn-more" href="/mojka-okon/">Подробнее</a>
               </div>
             </div>
           </div>
