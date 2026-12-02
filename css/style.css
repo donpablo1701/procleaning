@@ -485,3 +485,21 @@ html{scroll-behavior:smooth}
 /* Ошибка телефона непосредственно под полем во всех формах. */
 .phone-error{color:#b42318;font-size:13px;line-height:1.4;margin-top:5px;overflow-wrap:break-word}
 .phone-error[hidden]{display:none!important}
+
+/* Мобильные таблицы: перенос только по границам слов, цена остаётся целой. */
+@media(max-width:759px){
+  table th,table td,.article-body table th,.article-body table td,
+  .service-page .svc-price-table th,.service-page .svc-price-table td,
+  .prices-page .full-price-group table th,.prices-page .full-price-group table td,
+  .price-group .ptable td:first-child,.price-group .ptable .p{overflow-wrap:normal;word-break:normal;hyphens:none}
+  .price-group>.ptable,.prices-page .full-price-group table,.service-page .svc-price-table{table-layout:auto}
+  .ptable td,.ptable thead th,.price-group .ptable td,.prices-page .full-price-group table th,.prices-page .full-price-group table td,.service-page .svc-price-table th,.service-page .svc-price-table td{padding:10px 6px;vertical-align:middle}
+  .ptable .p,.price-group .ptable .p,.prices-page .full-price-group table td:last-child,.service-page .svc-price-table td{white-space:nowrap;width:auto}
+  .price-group,.prices-page .full-price-group{overflow-x:auto}
+  .service-page .svc-price-table thead th:last-child{width:auto}
+  .service-page .svc-table-scroll{max-width:100%;overflow-x:auto;margin:20px 0;border-radius:16px}
+  .service-page .svc-table-scroll .svc-price-table{min-width:460px;margin:0}
+  .service-page .svc-price-table:not(.svc-price-table-wide){min-width:0}
+  .service-page .svc-table-scroll .svc-price-table.svc-price-table-wide{min-width:460px}
+  .price-group>summary{overflow-wrap:normal;word-break:normal;hyphens:none}
+}
