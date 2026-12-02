@@ -44,7 +44,7 @@
             <details class="m-service-group">
               <summary>Мойка и стирка</summary>
               <ul class="m-service-links">
-                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка окон</a></li>
+                <li><a href="/mojka-okon/">Мойка окон</a></li>
                 <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка балконов и лоджий</a></li>
                 <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon">Мойка витрин</a></li>
                 <li><a href="/shtory" data-page>Стирка штор и тюля</a></li>
