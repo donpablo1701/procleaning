@@ -54,7 +54,7 @@ foreach($files as $file) {
     $message.="--".$boundary."\r\nContent-Type: ".$file['mime']."\r\nContent-Disposition: attachment; filename=\"".$file['name']."\"\r\nContent-Transfer-Encoding: base64\r\n\r\n".chunk_split(base64_encode($file['bytes']));
 }
 $message.="--".$boundary."--\r\n";
-if (!mail($to,'ProCleaning: new request',$message,$headers)) reply(503,'Не удалось отправить заявку. Попробуйте позже или позвоните.');
+if (!@mail($to,'ProCleaning: new request',$message,$headers)) reply(503,'Не удалось отправить заявку. Попробуйте позже или позвоните.');
 session_start();
 $_SESSION['lead_success']=['path'=>$path,'scroll'=>max(0,(int)field('return_scroll'))];
 session_write_close();
