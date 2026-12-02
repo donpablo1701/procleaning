@@ -7,8 +7,8 @@ $esc = static function ($value) { return htmlspecialchars($value, ENT_QUOTES, 'U
 <img class="article-cover" src="<?= $esc($articleImage) ?>" alt="<?= $esc($articleAlt) ?>" width="1500" height="650" fetchpriority="high">
 <h1><?= $esc($articleTitle) ?></h1>
 <p class="article-byline">Автор: <a href="/o-mastere/">Вячеслав</a> · <time datetime="<?= $esc($articleDate) ?>"><?= date('d.m.Y',strtotime($articleDate)) ?></time></p>
-<div class="article-body"><?php require $articleBody; ?></div>
+<div class="article-body"><?php require $articleBody; ?>
+<p>О стоимости, подготовке и условиях сотрудничества читайте в разделе <a href="/voprosy-i-otvety/">«Вопросы и ответы»</a>.</p></div>
 </article>
-<p>О стоимости, подготовке и условиях сотрудничества читайте в разделе <a href="/voprosy-i-otvety/">«Вопросы и ответы»</a>.</p>
 <div class="article-bottom"><a class="btn-more" href="/blog/">Все статьи</a><a class="btn-order" href="/uslugi/">Посмотреть услуги</a></div>
 </div></main>
