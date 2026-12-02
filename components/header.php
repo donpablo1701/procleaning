@@ -50,7 +50,7 @@
               <li><a href="/himchistka-kresel-i-stulev/"><span>Химчистка кресел и стульев</span></a></li>
               <li><a href="/himchistka-matrasov/"><span>Химчистка матрасов</span></a></li>
               <li><a href="/himchistka-kovrov/"><span>Химчистка ковров</span></a></li>
-              <li><a href="/himchistka" data-page><span>Химчистка ковролина</span></a></li>
+              <li><a href="/himchistka-kovrolina/"><span>Химчистка ковролина</span></a></li>
             </ul>
           </div>
         </div>
