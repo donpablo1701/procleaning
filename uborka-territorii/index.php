@@ -10,7 +10,7 @@ $pageTitle = 'Уборка территории и участков в Слуц�
 $pageDescription = 'Уборка участков, листвы, снега и мусора, обрезка веток, распил лежащей древесины и уход за местами захоронений в Слуцке. Выезд за город по договорённости.';
 $pageStyle = '/css/article.css?v=1';
 $outdoorTitle = 'Уборка территории и участков в Слуцке';
-$outdoorImage = '/img/uborka-territorii.webp';
+$outdoorImage = is_file(__DIR__.'/../img/uborka-territorii.webp') ? '/img/uborka-territorii.webp' : '/img/uborka-territorii-placeholder.svg';
 $outdoorAlt = 'Ухоженная территория частного дома с чистыми дорожками';
 $outdoorBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','outdoor-page','footer','widgets','modals','scripts'] as $component) {
