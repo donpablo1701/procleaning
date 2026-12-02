@@ -48,7 +48,7 @@
               <li><a href="/himchistka-myagkoj-mebeli/"><span>Химчистка мягкой мебели</span></a></li>
               <li><a href="/himchistka-divanov/"><span>Химчистка диванов</span></a></li>
               <li><a href="/himchistka-kresel-i-stulev/"><span>Химчистка кресел и стульев</span></a></li>
-              <li><a href="/himchistka" data-page><span>Химчистка матрасов</span></a></li>
+              <li><a href="/himchistka-matrasov/"><span>Химчистка матрасов</span></a></li>
               <li><a href="/himchistka" data-page><span>Химчистка ковров</span></a></li>
               <li><a href="/himchistka" data-page><span>Химчистка ковролина</span></a></li>
             </ul>
