@@ -79,7 +79,7 @@ $servicePhoto = static function ($name, $alt, $label) {
 <p>Цены ориентировочные. Площадь — только один из факторов: учитываю исходное состояние жилья, количество помещений и согласованный объём. Окончательную стоимость называю до начала работ.</p>
 <div class="svc-price-actions"><button class="btn-order" type="button" data-open="call-modal" data-service="Поддерживающая уборка: стоимость">Заказать уборку</button><a class="btn-more" href="/kalkulyator/">Рассчитать стоимость</a><a class="btn-more" href="/ceny/">Все цены</a></div>
 <div class="svc-extra"><h3>Что можно заказать дополнительно</h3><ul>
-<li><a href="/ceny/#windows">Мойка обычных окон</a><strong><?= $price('window_1', 'руб./створка') ?></strong></li>
+<li><a href="/ceny/#windows">Мойка одностворчатого окна</a><strong><?= $price('window_1') ?></strong></li>
 <li><a href="/ceny/#furniture">Химчистка дивана</a><strong><?= $price('sofa_2') ?></strong></li>
 <li><a href="/ceny/#carpets">Химчистка ковра</a><strong><?= $price('carpet_short', 'руб./м²') ?></strong></li>
 <li><a href="/ceny/#curtains">Стирка тюля</a><strong><?= $price('curtain_tulle', 'руб./окно') ?></strong></li>
@@ -122,8 +122,7 @@ for ($n = 1; $n <= 8; $n++):
 <div class="mp-grid">
 <article><div class="mp-card-heading"><span>01</span><h3>Один знакомый мастер</h3></div><p>Работаю лично, без сменяющихся сотрудников. При повторном визите могу учитывать ранее согласованные особенности вашего дома.</p></article>
 <article><div class="mp-card-heading"><span>02</span><h3>Деликатный уход</h3></div><p>Обращаю внимание на тип покрытия и состояние вещей. Не применяю агрессивную очистку там, где она может повредить материал.</p></article>
-<article><div class="mp-card-heading"><span>03</span><h3>Сначала ваши приоритеты</h3></div><p>Если для вас важнее кухня или санузел, обсудим это при оценке и распределим объём работы до начала уборки.</p></article>
-<article><div class="mp-card-heading"><span>04</span><h3>Своё оборудование</h3></div><p>Занимаюсь клинингом с 2024 года. Для уборки привожу собственную технику и чистящие средства.</p></article>
+<article><div class="mp-card-heading"><span>03</span><h3>Своё оборудование</h3></div><p>Занимаюсь клинингом с 2024 года. Для уборки привожу собственную технику и чистящие средства.</p></article>
 </div></div></section>
 
 <!-- Семь тематических вопросов и ответов; используются также в общей SEO-разметке. -->
