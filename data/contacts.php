@@ -6,5 +6,5 @@ $contacts = [
     'tel' => 'tel:' . $phone, // Ссылка для звонка.
     'display' => '+375 (29) 775-22-94', // Видимый номер.
     'viber' => 'viber://chat?number=' . rawurlencode($phone), // Viber использует тот же номер.
-    'telegram' => 'https://t.me/', // Временная ссылка до получения адреса мастера.
+    'telegram' => 'https://t.me/slavaSlutsk17', // Telegram мастера.
 ];
