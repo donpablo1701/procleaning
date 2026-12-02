@@ -52,3 +52,5 @@
 /* Заголовки используют общую типографику; локально сохраняем размер и расположение. */
 .master-page h2{font-weight:900;text-wrap:balance;letter-spacing:-.4px}
 .master-page h1 .script,.master-page h2 .script{display:inline-block}
+
+.master-page .mp-faq-more{margin:24px 0 0;text-align:center}
