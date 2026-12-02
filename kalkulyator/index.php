@@ -8,7 +8,7 @@ $pageBreadcrumb = 'Калькулятор';
 $pageTitle = 'Калькулятор стоимости уборки в Слуцке — рассчитать цену клининга';
 $pageDescription = 'Рассчитайте предварительную стоимость уборки квартиры, дома, химчистки мебели, ковров и мойки окон в Слуцке. Онлайн-калькулятор ProCleaning.';
 $pageStyle = '/css/calculator.css?v=6';
-$pageScript = '/js/calculator.js?v=5';
+$pageScript = '/js/calculator.js?v=6';
 ob_start();
 require __DIR__.'/../components/calculator-page.php';
 $pageContent = ob_get_clean();
