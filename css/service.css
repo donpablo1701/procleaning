@@ -24,8 +24,6 @@
 .service-page .mp-card-heading>span{flex:0 0 42px}
 .service-page .mp-card-heading h3{margin:0;font-size:clamp(17px,1.65vw,21px);overflow-wrap:anywhere}
 
-  /* Декоративная линия занимает свободное место слева, не выходит за контейнер. */
-.service-page .mp-faq .faq-a{padding-top:14px}
 .service-page .mp-faq .faq-a p{max-width:90ch;line-height:1.7}
 
 .service-page h2{font-weight:900;text-wrap:balance;letter-spacing:-.4px}
@@ -84,6 +82,7 @@
 .service-page .svc-room-body li{position:relative;padding-left:25px;line-height:1.55}
 .service-page .svc-room-body li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:900}
 .service-page .svc-note{margin:24px 0 0;text-align:center}
+/* Этапы сотрудничества: четыре карточки и направляющие стрелки. */
 .service-page .svc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
 .service-page .svc-steps article{position:relative;padding:20px;border:1px solid #DCE8DF;border-radius:18px;background:#F7FAF7;min-width:0}
 .service-page .svc-steps article:nth-child(2){background:#EDF5EF;border-color:#BCD6C3}
@@ -92,6 +91,7 @@
 .service-page .svc-steps article:not(:last-child)::after{content:'→';position:absolute;right:-27px;top:45%;color:#2F6B47;font-size:25px;font-weight:900}
 .service-page .svc-step-num{display:block;color:var(--green);font-weight:900}
 .service-page .svc-steps p{margin:0}
+/* Полноширинный тематический текст. */
 .service-page .svc-seo{width:100%;max-width:none}
 .service-page .mp-section a:not(.btn-more):not(.btn-order){color:var(--green)}
 .service-page .mp-faq .faq-a{padding-top:14px}
@@ -102,6 +102,7 @@
 .service-page .svc-centered-copy{max-width:none;margin:36px 0 0;text-align:left;line-height:1.7}
 .service-page .svc-centered-copy h3,.service-page .svc-extra h3{font-size:clamp(22px,3vw,30px);margin:0 0 16px}
 .service-page .svc-compact-prices{width:100%;max-width:none;margin:0}
+/* Таблица тарифов и дополнительные услуги. */
 .service-page .svc-price-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;table-layout:fixed;margin:20px 0;background:#fff;border:1px solid #C9DFD0;font-size:clamp(14px,1.8vw,17px)}
 .service-page .svc-price-table th,.service-page .svc-price-table td{padding:14px 16px;text-align:left;border-bottom:1px solid #C9DFD0;overflow-wrap:break-word}
 .service-page .svc-price-table thead{background:#E7F1E9}
