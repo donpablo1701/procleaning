@@ -60,7 +60,7 @@
     function syncBackTop(){var visible=desktopTop.matches && window.scrollY>300;backTop.classList.toggle("is-visible",visible);backTop.tabIndex=visible?0:-1;}
     window.addEventListener("scroll",syncBackTop,{passive:true});
     desktopTop.addEventListener("change",syncBackTop);
-    backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+    backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
     syncBackTop();
   }
 
@@ -70,7 +70,8 @@
   /* Открытие окна по id; service и title передаются из data-атрибутов кнопки. */
   function openModal(id,service,title){
     if(!panel.hidden){ panel.hidden=true; mOverlay.hidden=true; burger.setAttribute('aria-expanded','false'); }
-    lastFocus=document.activeElement; current=document.getElementById(id);
+    var target=document.getElementById(id); if(!target) return;
+    lastFocus=document.activeElement; current=target;
     // hidden field tells which block the request came from
     var src=current.querySelector('input[name=service_source]');
     if(src){
@@ -80,13 +81,14 @@
     var h=current.querySelector('#call-title'); if(h) h.textContent=title||'Заказать звонок';
     form.hidden=false; done.hidden=true;
     current.hidden=false; setFab(false); body.classList.add('locked');
-    setTimeout(function(){ var f=current.querySelector('[data-autofocus]'); if(f) f.focus(); },30);
+    var opened=current;
+    setTimeout(function(){ if(current!==opened || opened.hidden) return; var f=opened.querySelector('[data-autofocus]'); if(f) f.focus(); },30);
   }
   /* Закрытие окна и возврат фокуса на исходную кнопку. */
   function closeModal(){
     if(!current) return;
     current.hidden=true; current=null; body.classList.remove('locked');
-    if(lastFocus) lastFocus.focus();
+    if(lastFocus && lastFocus.getClientRects().length) lastFocus.focus(); else if(burger.getClientRects().length) burger.focus(); else document.querySelector('.header .logo').focus();
   }
   document.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ openModal(b.getAttribute('data-open'), b.getAttribute('data-service'), b.getAttribute('data-title')); }); });
 
@@ -229,11 +231,18 @@
   });
   /* Escape закрывает активное окно или меню. */
   document.addEventListener('keydown',function(e){
+    if(e.key==='Tab' && current){
+      var focusable=Array.from(current.querySelectorAll('button, a[href], input, select, textarea, [tabindex]')).filter(function(el){return !el.disabled && el.tabIndex>=0 && el.getClientRects().length;});
+      if(!focusable.length){e.preventDefault();return;}
+      var first=focusable[0], last=focusable[focusable.length-1], active=document.activeElement;
+      if(!focusable.includes(active) || (e.shiftKey && active===first) || (!e.shiftKey && active===last)){e.preventDefault();(e.shiftKey?last:first).focus();}
+      return;
+    }
     if(e.key!=='Escape') return;
     if(current) closeModal();
     else if(!panel.hidden) setPanel(false);
     else if(!fabList.hidden) setFab(false);
-    subs.forEach(function(li){ li.classList.remove('open'); });
+    subs.forEach(function(li){ var wasOpen=li.classList.contains('open'); li.classList.remove('open'); var btn=li.querySelector('button[aria-controls]'); btn.setAttribute('aria-expanded','false'); if(wasOpen && li.contains(document.activeElement)) btn.focus(); });
   });
 
   /* КОНЕЦ: формы. НАЧАЛО: маска и проверка белорусского телефона. */
