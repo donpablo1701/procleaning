@@ -17,7 +17,7 @@
 <li><a href="/uborka-domov/">Уборка домов и коттеджей<span aria-hidden="true">→</span></a></li>
 <li><a href="/uborka-kuhni/">Уборка кухни<span aria-hidden="true">→</span></a></li>
 <li><a href="/uborka-sanuzla/">Уборка санузла<span aria-hidden="true">→</span></a></li>
-<li><button type="button" data-open="call-modal" data-service="Уборка офисов">Уборка офисов<span aria-hidden="true">→</span></button></li>
+<li><a href="/uborka-ofisov/">Уборка офисов<span aria-hidden="true">→</span></a></li>
 <li><button type="button" data-open="call-modal" data-service="Уборка магазинов">Уборка магазинов<span aria-hidden="true">→</span></button></li>
 <li><a href="/uborka-territorii/">Уборка территорий<span aria-hidden="true">→</span></a></li></ul></section>
 <section class="catalog-card"><h2>Мойка и стирка</h2><ul><li><a href="/#mojka-okon">Мойка окон<span aria-hidden="true">→</span></a></li>
