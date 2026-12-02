@@ -8,7 +8,7 @@ $pageBreadcrumb = 'Генеральная уборка';
 $pageTitle = 'Генеральная уборка квартир и домов в Слуцке — цены | ProCleaning';
 $pageDescription = 'Генеральная уборка квартир и домов в Слуцке. Частный мастер, собственное оборудование, бесплатная оценка и оплата после приёмки.';
 $pageIndexable = false; // Макет до согласования состава работ и фотографий.
-$pageStyle = '/css/service.css?v=1';
+$pageStyle = '/css/service.css?v=2';
 ob_start();
 require __DIR__.'/../components/general-cleaning-page.php';
 $pageContent = ob_get_clean();
