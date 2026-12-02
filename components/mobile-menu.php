@@ -47,7 +47,7 @@
                 <li><a href="/mojka-okon/">Мойка окон</a></li>
                 <li><a href="/mojka-balkonov-i-lodzhij/">Мойка балконов и лоджий</a></li>
                 <li><a href="/mojka-vitrin/">Мойка витрин</a></li>
-                <li><a href="/shtory" data-page>Стирка штор и тюля</a></li>
+                <li><a href="/stirka-shtor-i-tyulya/">Стирка штор и тюля</a></li>
               </ul>
             </details>
           </li>
