@@ -62,7 +62,7 @@ $servicePhoto = static function ($name, $alt, $label) {
 </div></div></section>
 <!-- Таблица ориентировочных цен и дополнительные услуги. -->
 <section class="mp-section"><div class="wrap">
-<div class="section-heading-right"><h2>Сколько стоит уборка после переезда?</h2></div>
+<div class="section-heading-left"><h2>Сколько стоит уборка после переезда?</h2></div>
 <div class="svc-compact-prices"><p>Тарифы рассчитаны на уборку жилья при смене жильцов. Состояние квартиры и дополнительные работы учитываю при предварительной оценке.</p>
 <table class="svc-price-table"><thead><tr><th scope="col">Помещение</th><th scope="col">Стоимость</th></tr></thead><tbody>
 <tr><th scope="row"><div class="svc-price-label"><svg class="price-tile-icon" viewBox="0 0 64 64" aria-hidden="true" fill="#D6E8DB" stroke="currentColor" stroke-width="2.2"><rect x="18" y="18" width="28" height="28" rx="2"/></svg><span>Однокомнатная квартира (до 35 м²)</span></div></th><td><?= $price('move_1') ?></td></tr>
@@ -82,7 +82,7 @@ $servicePhoto = static function ($name, $alt, $label) {
 </div></div></section>
 
 <!-- Галерея: только реальные работы, до загрузки файлов — маркированные заглушки. -->
-<section class="mp-section"><div class="wrap"><div class="section-heading-left"><h2>Примеры выполненных уборок</h2></div>
+<section class="mp-section"><div class="wrap"><div class="section-heading-right"><h2>Примеры выполненных уборок</h2></div>
 <div class="works-grid" id="works-grid">
 <?php
 $galleryPending = false;
@@ -103,7 +103,7 @@ for ($n = 1; $n <= 8; $n++):
 </div></section>
 
 <!-- Последовательность сотрудничества с частным мастером. -->
-<section class="mp-section mp-tint"><div class="wrap"><div class="section-heading-right"><h2>Как проходит заказ уборки</h2></div>
+<section class="mp-section mp-tint"><div class="wrap"><div class="section-heading-left"><h2>Как проходит заказ уборки</h2></div>
 <div class="svc-steps">
 <article><svg class="svc-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h40v40H12z M12 24h40 M22 7v10 M42 7v10 M22 35h20"/></svg><span class="svc-step-num">01</span><h3>Обсуждаем задачу</h3><p>Расскажите о площади, состоянии жилья, оставшейся мебели и дате передачи ключей.</p></article>
 <article><svg class="svc-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 28 32 9l22 19v25H10z M24 53V35h16v18"/></svg><span class="svc-step-num">02</span><h3>Согласуем объём</h3><p>Оцениваю загрязнения, доступность поверхностей и необходимый объём работ. Предварительная оценка в Слуцке бесплатна.</p></article>
@@ -112,7 +112,7 @@ for ($n = 1; $n <= 8; $n++):
 </div></div></section>
 
 <!-- Личные принципы: особенности работы с одним мастером, без дублирования тарифов. -->
-<section class="mp-section"><div class="wrap"><div class="section-heading-left"><p class="eyebrow">Мои принципы</p><h2>Подготовка жилья к новой <span class="script"><span class="brush">жизни</span></span></h2></div>
+<section class="mp-section"><div class="wrap"><div class="section-heading-right"><p class="eyebrow">Мои принципы</p><h2>Подготовка жилья к новой <span class="script"><span class="brush">жизни</span></span></h2></div>
 <div class="mp-grid">
 <article><div class="mp-card-heading"><span>01</span><h3>Личная ответственность</h3></div><p>Выполняю работы лично. Вы обсуждаете особенности квартиры непосредственно с мастером.</p></article>
 <article><div class="mp-card-heading"><span>02</span><h3>Учёт материалов</h3></div><p>Подбираю средства с учётом состояния покрытий и мебели, оставшейся в квартире.</p></article>
@@ -120,7 +120,7 @@ for ($n = 1; $n <= 8; $n++):
 </div></div></section>
 
 <!-- Семь тематических вопросов и ответов; используются также в общей SEO-разметке. -->
-<section class="mp-section mp-tint"><div class="wrap"><div class="section-heading-right"><h2>Частые вопросы об уборке после переезда</h2></div><div class="mp-faq">
+<section class="mp-section mp-tint"><div class="wrap"><div class="section-heading-left"><h2>Частые вопросы об уборке после переезда</h2></div><div class="mp-faq">
 <details class="faq-item"><summary><span class="q-num">1</span><span class="q-text">Можно ли заказать уборку до завоза мебели?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Да. В освобождённом помещении проще очистить полы, плинтусы и участки, которые позднее закроет мебель. Согласуйте визит до доставки вещей.</p></div></details>
 <details class="faq-item"><summary><span class="q-num">2</span><span class="q-text">Убираете ли квартиру с мебелью после квартирантов?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Да, очищаю доступные поверхности. Передвижение тяжёлой мебели и работы внутри шкафов обсуждаем заранее. Химчистка обивки может быть рассчитана отдельно.</p></div></details>
 <details class="faq-item"><summary><span class="q-num">3</span><span class="q-text">Входит ли очистка холодильника и духовки внутри?</span><span class="q-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Внутреннюю очистку техники и шкафов согласуем при оценке. Для холодильника необходимо заранее убрать продукты и при необходимости разморозить его.</p></div></details>
@@ -131,7 +131,7 @@ for ($n = 1; $n <= 8; $n++):
 </div><p class="svc-note"><a href="/voprosy-i-otvety/">Все вопросы и ответы о клининге</a></p></div></section>
 
 <!-- Полноширинный полезный текст и тематическая перелинковка. -->
-<section class="mp-section"><div class="wrap"><div class="section-heading-left"><h2>Как подготовить квартиру к смене жильцов</h2></div><div class="svc-seo">
+<section class="mp-section"><div class="wrap"><div class="section-heading-right"><h2>Как подготовить квартиру к смене жильцов</h2></div><div class="svc-seo">
 <h3>Сначала осмотр, затем уборка</h3><p>Если квартира сдавалась в аренду, до уборки зафиксируйте состояние мебели, техники и отделки. Уточните судьбу оставленных вещей. Так проще отличить загрязнения от повреждений и согласовать перечень работ.</p>
 <h3>Какую уборку выбрать</h3><p>При обычных накопившихся бытовых загрязнениях подходит <a href="/generalnaya-uborka/">генеральная уборка</a>. Если остались следы отделочных работ, нужна <a href="/uborka-posle-remonta/">уборка после ремонта</a>. Для регулярного ухода после заселения можно заказать <a href="/podderzhivayushchaya-uborka/">поддерживающую уборку</a>.</p>
 <h3>Уборка перед переездом в Слуцке</h3><p>Занимаюсь клинингом с 2024 года. Приезжаю лично со своей техникой и средствами. Сообщите дату передачи ключей или доставки мебели, чтобы согласовать подходящее время. За пределы Слуцка выезжаю по индивидуальной договорённости.</p>
