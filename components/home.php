@@ -49,11 +49,11 @@
         <li class="svc" id="generalnaya-uborka">
           <div class="svc-media"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11"/><path d="M5 10 V20 H19 V10"/><path d="M15 6 l1-2 1 2 2 1-2 1-1 2-1-2-2-1z"/></svg><span>[фото: генеральная уборка]</span></div>
           <div class="svc-body">
-            <h3>Генеральная уборка</h3>
+            <h3>Генеральная уборка</h3><p>Мойка обычных окон, рам и подоконников включена.</p>
             <p>Отмываю квартиру от пола до потолка. Убираю пыль на шкафах, карнизах и люстрах, мою двери, батареи, плинтусы и выключатели. Кухню и санузел отмываю от жира и налёта, двигаю лёгкую мебель, чтобы убрать под ней. Подходит, когда давно не убирались, перед праздником или приездом гостей.</p>
             <ul class="incl"><li>Все комнаты</li><li>Кухня</li><li>Санузел</li><li>Под мебелью</li></ul>
             <div class="svc-foot">
-              <div class="price"><small>от</small><span class="brush" data-price="general_1" data-unit="руб." data-price-prefix="none">180 руб.</span></div>
+              <div class="price"><small>от</small><span class="brush" data-price="general_1" data-unit="руб." data-price-prefix="none">144 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Генеральная уборка">Заказать</button>
                 <a class="btn-more" href="/generalnaya-uborka" data-page>Подробнее</a>
@@ -70,7 +70,7 @@
             <p>Лёгкая регулярная уборка раз в неделю или раз в две недели. Протираю пыль, мою полы, привожу в порядок кухню и санузел, выношу мусор. Дома всегда чисто, а выходные остаются свободными. Удобно заказать для пожилых родителей: договоримся по телефону, после уборки пришлю фото.</p>
             <ul class="incl"><li>Пыль и полы</li><li>Кухня</li><li>Санузел</li><li>Вынос мусора</li></ul>
             <div class="svc-foot">
-              <div class="price"><small>от</small><span class="brush" data-price="regular_1" data-unit="руб." data-price-prefix="none">80 руб.</span></div>
+              <div class="price"><small>от</small><span class="brush" data-price="regular_1" data-unit="руб." data-price-prefix="none">64 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Поддерживающая уборка">Заказать</button>
                 <a class="btn-more" href="/podderzhivayushchaya-uborka" data-page>Подробнее</a>
@@ -87,7 +87,7 @@
             <p>Строительная пыль оседает везде, и обычной тряпкой её не убрать: она возвращается через день. Собираю пыль профессиональным пылесосом, отмываю следы краски, затирки, клея и шпаклёвки с пола, плитки, сантехники и подоконников. Снимаю защитную плёнку с окон и отмываю стёкла без разводов. После уборки можно сразу заезжать.</p>
             <ul class="incl"><li>Строительная пыль</li><li>Следы краски и клея</li><li>Окна и плёнка</li><li>Сантехника</li></ul>
             <div class="svc-foot">
-              <div class="price"><small>от</small><span class="brush" data-price="repair_1" data-unit="руб." data-price-prefix="none">220 руб.</span></div>
+              <div class="price"><small>от</small><span class="brush" data-price="repair_1" data-unit="руб." data-price-prefix="none">176 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Уборка после ремонта">Заказать</button>
                 <a class="btn-more" href="/uborka-posle-remonta" data-page>Подробнее</a>
@@ -104,7 +104,7 @@
             <p>Убираю частные дома в Слуцке и районе: комнаты, кухню, санузлы, лестницы, веранду и прихожую. В доме грязи обычно больше, чем в квартире, потому что её приносят с улицы и с участка. Приезжаю со своим инвентарём, химией и техникой, вам ничего не нужно готовить.</p>
             <ul class="incl"><li>Комнаты и кухня</li><li>Лестницы</li><li>Веранда</li><li>Слуцк и район</li></ul>
             <div class="svc-foot">
-              <div class="price"><small>от</small><span class="brush" data-price="regular_m2" data-unit="руб./м²" data-price-prefix="none">2 руб./м²</span></div>
+              <div class="price"><small>от</small><span class="brush" data-price="regular_m2" data-unit="руб./м²" data-price-prefix="none">1,6 руб./м²</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Уборка частного дома">Заказать</button>
                 <a class="btn-more" href="/uborka-domov" data-page>Подробнее</a>
@@ -121,7 +121,7 @@
             <p>Чищу прямые и угловые диваны прямо у вас дома, никуда не нужно везти. Моющий пылесос вытягивает грязь из глубины ткани, парогенератор освежает обивку и убирает запахи. Перед чисткой проверяю, как ткань реагирует на средство, чтобы не испортить мебель.</p>
             <ul class="incl"><li>Прямые диваны</li><li>Угловые диваны</li><li>Обивка</li><li>Пятна и запахи</li></ul>
             <div class="svc-foot">
-              <div class="price"><small>от</small><span class="brush" data-price="sofa_2" data-unit="руб." data-price-prefix="none">50 руб.</span></div>
+              <div class="price"><small>от</small><span class="brush" data-price="sofa_2" data-unit="руб." data-price-prefix="none">40 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Химчистка диванов">Заказать</button>
                 <a class="btn-more" href="/himchistka-divanov" data-page>Подробнее</a>
@@ -138,7 +138,7 @@
             <p>Мою стёкла с двух сторон, рамы, уплотнители, подоконники и откосы. Работаю специальным инвентарём, поэтому после мойки не остаётся разводов и ворсинок. Можно заказать вместе с балконом или лоджией, а также сезонную мойку весной и осенью.</p>
             <ul class="incl"><li>Стёкла с двух сторон</li><li>Рамы</li><li>Подоконники</li><li>Балкон</li></ul>
             <div class="svc-foot">
-              <div class="price"><small>от</small><span class="brush" data-price="window_min" data-unit="руб." data-price-prefix="none">40 руб.</span></div>
+              <div class="price"><small>от</small><span class="brush" data-price="window_min" data-unit="руб." data-price-prefix="none">32 руб.</span></div>
               <div class="svc-btns">
                 <button class="btn-order" type="button" data-open="call-modal" data-service="Мойка окон">Заказать</button>
                 <a class="btn-more" href="/mojka-okon" data-page>Подробнее</a>
@@ -168,133 +168,133 @@
           <details class="price-group" open>
             <summary>Генеральная уборка</summary>
             <table class="ptable" aria-label="Генеральная уборка"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="general_1" data-unit="руб.">от 180 руб.</td></tr>
-              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="general_2" data-unit="руб.">от 270 руб.</td></tr>
-              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="general_3" data-unit="руб.">от 360 руб.</td></tr>
-              <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="general_m2" data-unit="руб./м²">от 4,5 руб./м²</td></tr>
+              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="general_1" data-unit="руб.">от 144 руб.</td></tr>
+              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="general_2" data-unit="руб.">от 216 руб.</td></tr>
+              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="general_3" data-unit="руб.">от 288 руб.</td></tr>
+              <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="general_m2" data-unit="руб./м²">от 3,6 руб./м²</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Поддерживающая уборка. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Поддерживающая уборка</summary>
             <table class="ptable" aria-label="Поддерживающая уборка"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="regular_1" data-unit="руб.">от 80 руб.</td></tr>
-              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="regular_2" data-unit="руб.">от 120 руб.</td></tr>
-              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="regular_3" data-unit="руб.">от 160 руб.</td></tr>
-              <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="regular_m2" data-unit="руб./м²">от 2 руб./м²</td></tr>
+              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="regular_1" data-unit="руб.">от 64 руб.</td></tr>
+              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="regular_2" data-unit="руб.">от 96 руб.</td></tr>
+              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="regular_3" data-unit="руб.">от 128 руб.</td></tr>
+              <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="regular_m2" data-unit="руб./м²">от 1,6 руб./м²</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Уборка после ремонта. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Уборка после ремонта</summary>
             <table class="ptable" aria-label="Уборка после ремонта"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="repair_1" data-unit="руб.">от 220 руб.</td></tr>
-              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="repair_2" data-unit="руб.">от 330 руб.</td></tr>
-              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="repair_3" data-unit="руб.">от 440 руб.</td></tr>
-              <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="repair_m2" data-unit="руб./м²">от 5,5 руб./м²</td></tr>
+              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="repair_1" data-unit="руб.">от 176 руб.</td></tr>
+              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="repair_2" data-unit="руб.">от 264 руб.</td></tr>
+              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="repair_3" data-unit="руб.">от 352 руб.</td></tr>
+              <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="repair_m2" data-unit="руб./м²">от 4,4 руб./м²</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Уборка после переезда и квартирантов. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Уборка после переезда и квартирантов</summary>
             <table class="ptable" aria-label="Уборка после переезда и квартирантов"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="move_1" data-unit="руб.">от 180 руб.</td></tr>
-              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="move_2" data-unit="руб.">от 270 руб.</td></tr>
-              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="move_3" data-unit="руб.">от 360 руб.</td></tr>
-              <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="move_m2" data-unit="руб./м²">от 4,5 руб./м²</td></tr>
+              <tr><td>Однокомнатная квартира (до 35 м²)</td><td class="p" data-price="move_1" data-unit="руб.">от 144 руб.</td></tr>
+              <tr><td>Двухкомнатная квартира (до 55 м²)</td><td class="p" data-price="move_2" data-unit="руб.">от 216 руб.</td></tr>
+              <tr><td>Трёхкомнатная квартира (до 75 м²)</td><td class="p" data-price="move_3" data-unit="руб.">от 288 руб.</td></tr>
+              <tr><td>Частные дома и большие квартиры</td><td class="p" data-price="move_m2" data-unit="руб./м²">от 3,6 руб./м²</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Уборка частных домов и коттеджей. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Уборка частных домов и коттеджей</summary>
             <table class="ptable" aria-label="Уборка частных домов и коттеджей"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Генеральная уборка</td><td class="p" data-price="general_m2" data-unit="руб./м²">от 4,5 руб./м²</td></tr>
-              <tr><td>Поддерживающая уборка</td><td class="p" data-price="regular_m2" data-unit="руб./м²">от 2 руб./м²</td></tr>
-              <tr><td>Уборка после ремонта</td><td class="p" data-price="repair_m2" data-unit="руб./м²">от 5,5 руб./м²</td></tr>
-              <tr><td>Уборка после переезда и квартирантов</td><td class="p" data-price="move_m2" data-unit="руб./м²">от 4,5 руб./м²</td></tr>
+              <tr><td>Генеральная уборка</td><td class="p" data-price="general_m2" data-unit="руб./м²">от 3,6 руб./м²</td></tr>
+              <tr><td>Поддерживающая уборка</td><td class="p" data-price="regular_m2" data-unit="руб./м²">от 1,6 руб./м²</td></tr>
+              <tr><td>Уборка после ремонта</td><td class="p" data-price="repair_m2" data-unit="руб./м²">от 4,4 руб./м²</td></tr>
+              <tr><td>Уборка после переезда и квартирантов</td><td class="p" data-price="move_m2" data-unit="руб./м²">от 3,6 руб./м²</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Уборка кухни. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Уборка кухни</summary>
             <table class="ptable" aria-label="Уборка кухни"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Поддерживающая уборка кухни</td><td class="p" data-price="kitchen_regular" data-unit="руб.">от 50 руб.</td></tr>
-              <tr><td>Генеральная уборка кухни</td><td class="p" data-price="kitchen_general" data-unit="руб.">от 100 руб.</td></tr>
-              <tr><td>Полная уборка с чисткой шкафов и техники внутри</td><td class="p" data-price="kitchen_full" data-unit="руб.">от 180 руб.</td></tr>
+              <tr><td>Поддерживающая уборка кухни</td><td class="p" data-price="kitchen_regular" data-unit="руб.">от 40 руб.</td></tr>
+              <tr><td>Генеральная уборка кухни</td><td class="p" data-price="kitchen_general" data-unit="руб.">от 80 руб.</td></tr>
+              <tr><td>Полная уборка с чисткой шкафов и техники внутри</td><td class="p" data-price="kitchen_full" data-unit="руб.">от 144 руб.</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Уборка ванной и санузла. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Уборка ванной и санузла</summary>
             <table class="ptable" aria-label="Уборка ванной и санузла"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Поддерживающая уборка санузла</td><td class="p" data-price="bath_regular" data-unit="руб.">от 50 руб.</td></tr>
-              <tr><td>Генеральная уборка санузла</td><td class="p" data-price="bath_general" data-unit="руб.">от 80 руб.</td></tr>
+              <tr><td>Поддерживающая уборка санузла</td><td class="p" data-price="bath_regular" data-unit="руб.">от 40 руб.</td></tr>
+              <tr><td>Генеральная уборка санузла</td><td class="p" data-price="bath_general" data-unit="руб.">от 64 руб.</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Мойка окон и остекления. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Мойка окон и остекления</summary>
             <table class="ptable" aria-label="Мойка окон и остекления"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Одностворчатое окно</td><td class="p" data-price="window_1" data-unit="руб.">от 12 руб.</td></tr>
-              <tr><td>Двустворчатое окно</td><td class="p" data-price="window_2" data-unit="руб.">от 24 руб.</td></tr>
-              <tr><td>Трёхстворчатое окно</td><td class="p" data-price="window_3" data-unit="руб.">от 36 руб.</td></tr>
-              <tr><td>Остекление балконов и лоджий</td><td class="p" data-price="window_balcony" data-unit="руб./м²">от 10 руб./м²</td></tr>
-              <tr><td>Витрины и панорамное остекление</td><td class="p" data-price="window_shop" data-unit="руб./м²">от 10 руб./м²</td></tr>
-              <tr><td>Минимальный заказ на мойку окон</td><td class="p" data-price="window_min" data-unit="руб." data-price-prefix="none">40 руб.</td></tr>
+              <tr><td>Одностворчатое окно</td><td class="p" data-price="window_1" data-unit="руб.">от 9,6 руб.</td></tr>
+              <tr><td>Двустворчатое окно</td><td class="p" data-price="window_2" data-unit="руб.">от 19,2 руб.</td></tr>
+              <tr><td>Трёхстворчатое окно</td><td class="p" data-price="window_3" data-unit="руб.">от 28,8 руб.</td></tr>
+              <tr><td>Остекление балконов и лоджий</td><td class="p" data-price="window_balcony" data-unit="руб./м²">от 8 руб./м²</td></tr>
+              <tr><td>Витрины и панорамное остекление</td><td class="p" data-price="window_shop" data-unit="руб./м²">от 8 руб./м²</td></tr>
+              <tr><td>Минимальный заказ на мойку окон</td><td class="p" data-price="window_min" data-unit="руб." data-price-prefix="none">32 руб.</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Стирка штор и тюля. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Стирка штор и тюля</summary>
             <table class="ptable" aria-label="Стирка штор и тюля"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Снять, постирать и повесить тюль</td><td class="p" data-price="curtain_tulle" data-unit="руб./окно">от 25 руб./окно</td></tr>
-              <tr><td>Снять, постирать и повесить шторы</td><td class="p" data-price="curtain_only" data-unit="руб./окно">от 35 руб./окно</td></tr>
-              <tr><td>Комплексная стирка штор и тюля</td><td class="p" data-price="curtain_both" data-unit="руб./окно">от 50 руб./окно</td></tr>
+              <tr><td>Снять, постирать и повесить тюль</td><td class="p" data-price="curtain_tulle" data-unit="руб./окно">от 20 руб./окно</td></tr>
+              <tr><td>Снять, постирать и повесить шторы</td><td class="p" data-price="curtain_only" data-unit="руб./окно">от 28 руб./окно</td></tr>
+              <tr><td>Комплексная стирка штор и тюля</td><td class="p" data-price="curtain_both" data-unit="руб./окно">от 40 руб./окно</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Химчистка диванов. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Химчистка диванов</summary>
             <table class="ptable" aria-label="Химчистка диванов"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Двухместный диван</td><td class="p" data-price="sofa_2" data-unit="руб.">от 50 руб.</td></tr>
-              <tr><td>Трёхместный диван</td><td class="p" data-price="sofa_3" data-unit="руб.">от 70 руб.</td></tr>
-              <tr><td>Угловой диван</td><td class="p" data-price="sofa_corner" data-unit="руб.">от 90 руб.</td></tr>
-              <tr><td>Кожаный диван</td><td class="p" data-price="sofa_leather" data-unit="руб.">от 100 руб.</td></tr>
+              <tr><td>Двухместный диван</td><td class="p" data-price="sofa_2" data-unit="руб.">от 40 руб.</td></tr>
+              <tr><td>Трёхместный диван</td><td class="p" data-price="sofa_3" data-unit="руб.">от 56 руб.</td></tr>
+              <tr><td>Угловой диван</td><td class="p" data-price="sofa_corner" data-unit="руб.">от 72 руб.</td></tr>
+              <tr><td>Кожаный диван</td><td class="p" data-price="sofa_leather" data-unit="руб.">от 80 руб.</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Химчистка мягкой мебели. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Химчистка мягкой мебели</summary>
             <table class="ptable" aria-label="Химчистка мягкой мебели"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Кресло</td><td class="p" data-price="chair_arm" data-unit="руб.">от 25 руб.</td></tr>
-              <tr><td>Стул</td><td class="p" data-price="chair" data-unit="руб.">от 15 руб.</td></tr>
+              <tr><td>Кресло</td><td class="p" data-price="chair_arm" data-unit="руб.">от 20 руб.</td></tr>
+              <tr><td>Стул</td><td class="p" data-price="chair" data-unit="руб.">от 12 руб.</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Химчистка матрасов. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Химчистка матрасов</summary>
             <table class="ptable" aria-label="Химчистка матрасов"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Односпальный матрас</td><td class="p" data-price="mattress_1" data-unit="руб.">от 50 руб.</td></tr>
-              <tr><td>Двуспальный матрас</td><td class="p" data-price="mattress_2" data-unit="руб.">от 70 руб.</td></tr>
+              <tr><td>Односпальный матрас</td><td class="p" data-price="mattress_1" data-unit="руб.">от 40 руб.</td></tr>
+              <tr><td>Двуспальный матрас</td><td class="p" data-price="mattress_2" data-unit="руб.">от 56 руб.</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Химчистка ковров и ковролина на дому. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Химчистка ковров и ковролина на дому</summary>
             <table class="ptable" aria-label="Химчистка ковров и ковролина на дому"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Ковёр с коротким ворсом</td><td class="p" data-price="carpet_short" data-unit="руб./м²">от 7 руб./м²</td></tr>
-              <tr><td>Ковёр с длинным ворсом</td><td class="p" data-price="carpet_long" data-unit="руб./м²">от 9 руб./м²</td></tr>
-              <tr><td>Ковролин</td><td class="p" data-price="carpet_floor" data-unit="руб./м²">от 8 руб./м²</td></tr>
+              <tr><td>Ковёр с коротким ворсом</td><td class="p" data-price="carpet_short" data-unit="руб./м²">от 5,6 руб./м²</td></tr>
+              <tr><td>Ковёр с длинным ворсом</td><td class="p" data-price="carpet_long" data-unit="руб./м²">от 7,2 руб./м²</td></tr>
+              <tr><td>Ковролин</td><td class="p" data-price="carpet_floor" data-unit="руб./м²">от 6,4 руб./м²</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Уборка офисов и магазинов. Цены подставляются по ключам из data/prices.js. -->
           <details class="price-group">
             <summary>Уборка офисов и магазинов</summary>
             <table class="ptable" aria-label="Уборка офисов и магазинов"><thead><tr><th scope="col">Услуга</th><th scope="col" class="p">Цена</th></tr></thead><tbody>
-              <tr><td>Разовая поддерживающая уборка офиса или магазина</td><td class="p" data-price="office_once" data-unit="руб./м²">от 2 руб./м²</td></tr>
-              <tr><td>Регулярная уборка офиса или магазина</td><td class="p" data-price="office_regular" data-unit="руб./м²">от 1,5 руб./м²</td></tr>
-              <tr><td>Генеральная уборка офиса или магазина</td><td class="p" data-price="office_general" data-unit="руб./м²">от 4,5 руб./м²</td></tr>
-              <tr><td>Уборка офиса или магазина после ремонта</td><td class="p" data-price="office_repair" data-unit="руб./м²">от 5,5 руб./м²</td></tr>
+              <tr><td>Разовая поддерживающая уборка офиса или магазина</td><td class="p" data-price="office_once" data-unit="руб./м²">от 1,6 руб./м²</td></tr>
+              <tr><td>Регулярная уборка офиса или магазина</td><td class="p" data-price="office_regular" data-unit="руб./м²">от 1,2 руб./м²</td></tr>
+              <tr><td>Генеральная уборка офиса или магазина</td><td class="p" data-price="office_general" data-unit="руб./м²">от 3,6 руб./м²</td></tr>
+              <tr><td>Уборка офиса или магазина после ремонта</td><td class="p" data-price="office_repair" data-unit="руб./м²">от 4,4 руб./м²</td></tr>
             </tbody></table>
           </details>
           <!-- Прайс: Уборка территорий. Цены подставляются по ключам из data/prices.js. -->
