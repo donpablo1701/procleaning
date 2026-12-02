@@ -10,7 +10,7 @@
 <section class="works-gallery-section"><div class="wrap catalog-grid">
 <section class="catalog-card"><h2>По видам уборки</h2><ul><li><a href="/#generalnaya-uborka">Генеральная уборка<span aria-hidden="true">→</span></a></li>
 <li><a href="/podderzhivayushchaya-uborka/">Поддерживающая уборка<span aria-hidden="true">→</span></a></li>
-<li><a href="/#uborka-posle-remonta">Уборка после ремонта<span aria-hidden="true">→</span></a></li>
+<li><a href="/uborka-posle-remonta/">Уборка после ремонта<span aria-hidden="true">→</span></a></li>
 <li><button type="button" data-open="call-modal" data-service="Уборка после переезда">Уборка после переезда<span aria-hidden="true">→</span></button></li>
 <li><button type="button" data-open="call-modal" data-service="Уборка после квартирантов">Уборка после квартирантов<span aria-hidden="true">→</span></button></li></ul></section>
 <section class="catalog-card"><h2>По объектам уборки</h2><ul><li><a href="/#uslugi">Уборка квартир<span aria-hidden="true">→</span></a></li>
