@@ -36,7 +36,7 @@
           <div>
             <div class="group">Мойка и стирка</div>
             <ul>
-              <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon"><span>Мойка окон</span></a></li>
+              <li><a href="/mojka-okon/"><span>Мойка окон</span></a></li>
               <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon"><span>Мойка балконов и лоджий</span></a></li>
               <li><a href="<?= !empty($isHome) ? '' : '/' ?>#mojka-okon"><span>Мойка витрин</span></a></li>
               <li><a href="/shtory" data-page><span>Стирка штор и тюля</span></a></li>
