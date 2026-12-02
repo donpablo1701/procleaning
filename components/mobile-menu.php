@@ -19,11 +19,11 @@
             <details class="m-service-group">
               <summary>По видам уборки</summary>
               <ul class="m-service-links">
-                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#generalnaya-uborka">Генеральная уборка</a></li>
-                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#podderzhivayushchaya-uborka">Поддерживающая уборка</a></li>
-                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-posle-remonta">Уборка после ремонта</a></li>
-                <li><a href="/uborka-posle-pereezda" data-page>Уборка после переезда</a></li>
-                <li><a href="/uborka-posle-kvartirantov/" data-page>Уборка после квартирантов</a></li>
+                <li><a href="/generalnaya-uborka/">Генеральная уборка</a></li>
+                <li><a href="/podderzhivayushchaya-uborka/">Поддерживающая уборка</a></li>
+                <li><a href="/uborka-posle-remonta/">Уборка после ремонта</a></li>
+                <li><a href="/uborka-posle-pereezda/">Уборка после переезда</a></li>
+                <li><a href="/uborka-posle-kvartirantov/">Уборка после квартирантов</a></li>
               </ul>
             </details>
           </li>
@@ -31,12 +31,12 @@
             <details class="m-service-group">
               <summary>По объектам уборки</summary>
               <ul class="m-service-links">
-                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uslugi">Уборка квартир</a></li>
-                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-domov">Уборка домов и коттеджей</a></li>
-                <li><a href="/uborka-kuhni" data-page>Уборка кухни</a></li>
-                <li><a href="/uborka-sanuzla" data-page>Уборка санузла</a></li>
-                <li><a href="/uborka-ofisov" data-page>Уборка офисов</a></li>
-                <li><a href="/uborka-ofisov" data-page>Уборка магазинов</a></li>
+                <li><a href="/uborka-kvartir/">Уборка квартир</a></li>
+                <li><a href="/uborka-domov/">Уборка домов и коттеджей</a></li>
+                <li><a href="/uborka-kuhni/">Уборка кухни</a></li>
+                <li><a href="/uborka-sanuzla/">Уборка санузла</a></li>
+                <li><a href="/uborka-ofisov/">Уборка офисов</a></li>
+                <li><a href="/uborka-magazinov/">Уборка магазинов</a></li>
               </ul>
             </details>
           </li>
