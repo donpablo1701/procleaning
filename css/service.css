@@ -1,0 +1,32 @@
+@import url('/css/about.css?v=10');
+@import url('/css/prices-page.css?v=3');
+/* Пробная страница услуги, без изменения общих стилей. */
+.service-page .price-benefits{margin-top:30px}
+.service-page .price-benefits span{display:flex;align-items:center;gap:12px;font-weight:800}
+.service-page .price-benefits span::before{content:none}
+.service-page .price-icon{flex:0 0 48px;width:48px;height:48px;color:var(--green)}
+.service-page .price-tile-icon{width:64px;height:64px;color:var(--green)}
+.service-page .svc-price{font-size:30px;font-weight:900;color:var(--green)}
+.service-page .svc-icon{width:48px;height:48px;color:var(--green)}
+.service-page .svc-placeholder{aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:12px;background:#DCECE1;color:#2F6B47;text-align:center;padding:20px}
+.service-page .svc-hero-placeholder{aspect-ratio:976/1088;max-height:510px}
+.service-page .svc-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.service-page .svc-rooms article{border:1px solid #C9DFD0;border-radius:18px;overflow:hidden;background:#fff;min-width:0}
+.service-page .svc-room-body{padding:24px}
+.service-page .svc-room-body ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.service-page .svc-room-body li{position:relative;padding-left:25px;line-height:1.55}
+.service-page .svc-room-body li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:900}
+.service-page .svc-note{margin:24px 0 0;text-align:center}
+.service-page .svc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.service-page .svc-steps article{position:relative;padding:20px;border:1px solid #DCE8DF;border-radius:18px;background:#F7FAF7;min-width:0}
+.service-page .svc-steps article:nth-child(2){background:#EDF5EF;border-color:#BCD6C3}
+.service-page .svc-steps article:nth-child(3){background:#E0EEE3;border-color:#91B99B}
+.service-page .svc-steps article:nth-child(4){background:#D0E6D6;border:2px solid #2F6B47}
+.service-page .svc-steps article:not(:last-child)::after{content:'→';position:absolute;right:-27px;top:45%;color:#2F6B47;font-size:25px;font-weight:900}
+.service-page .svc-step-num{display:block;color:var(--green);font-weight:900}
+.service-page .svc-steps p{margin:0}
+.service-page .svc-seo{max-width:90ch}
+.service-page .mp-section a:not(.btn-more):not(.btn-order){color:var(--green)}
+.service-page .mp-faq .faq-a{padding-top:14px}
+@media(max-width:859px){.service-page .svc-steps{grid-template-columns:1fr;gap:32px}.service-page .svc-steps article:not(:last-child)::after{content:'↓';right:auto;left:calc(50% - 8px);top:auto;bottom:-32px}.service-page .svc-rooms{grid-template-columns:1fr}.service-page .mp-photo{max-height:none}.service-page .svc-hero-placeholder{max-height:510px}}
+@media(max-width:480px){.service-page .price-benefits span{flex-direction:column;align-items:flex-start;font-size:14px}.service-page .svc-room-body{padding:18px}}
