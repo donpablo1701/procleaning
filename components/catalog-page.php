@@ -29,7 +29,7 @@
 <li><a href="/himchistka-kresel-i-stulev/">Химчистка кресел и стульев<span aria-hidden="true">→</span></a></li>
 <li><a href="/himchistka-matrasov/">Химчистка матрасов<span aria-hidden="true">→</span></a></li>
 <li><a href="/himchistka-kovrov/">Химчистка ковров<span aria-hidden="true">→</span></a></li>
-<li><button type="button" data-open="call-modal" data-service="Химчистка ковролина">Химчистка ковролина<span aria-hidden="true">→</span></button></li></ul></section>
+<li><a href="/himchistka-kovrolina/">Химчистка ковролина<span aria-hidden="true">→</span></a></li></ul></section>
 </div></section>
 <!-- SEO-текст каталога: общие услуги клининга, польза и условия работы. -->
 <section class="works-gallery-section"><div class="wrap works-copy">
