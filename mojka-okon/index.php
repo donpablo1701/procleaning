@@ -1,0 +1,22 @@
+<?php
+define('PROCLEANING_PAGE', true);
+$isHome = false;
+require __DIR__.'/../data/contacts.php';
+$pagePath = '/mojka-okon/';
+$pageType = 'WebPage';
+$pageBreadcrumb = 'Мойка окон';
+$pageTitle = 'Мойка окон в Слуцке — цены | ProCleaning';
+$pageDescription = 'Мойка окон в квартирах и домах в Слуцке: стёкла, рамы и подоконники. Цены за окно, минимальный заказ 32 руб. Частный мастер, оплата после приёмки.';
+$pageIndexable = false; // Шаблон утверждён; индексация после финального наполнения и аудита.
+$pageStyle = '/css/service.css?v=7';
+// Цены выводятся PHP; клиентская база тарифов здесь не нужна.
+$loadPriceScripts = false;
+// Галерея подключается только на страницах с фотографиями работ.
+$pageScript = '/js/works.js?v=2';
+ob_start();
+require __DIR__.'/../components/window-cleaning-page.php';
+$pageContent = ob_get_clean();
+foreach (['head','header','mobile-menu','window-cleaning-page','footer','widgets','modals','scripts'] as $component) {
+    if ($component === 'window-cleaning-page') { echo $pageContent; continue; }
+    require __DIR__.'/../components/'.$component.'.php';
+}
