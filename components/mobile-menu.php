@@ -56,7 +56,7 @@
               <summary>Химчистка</summary>
               <ul class="m-service-links">
                 <li><a href="/himchistka-myagkoj-mebeli/">Химчистка мягкой мебели</a></li>
-                <li><a href="<?= !empty($isHome) ? '' : '/' ?>#himchistka">Химчистка диванов</a></li>
+                <li><a href="/himchistka-divanov/">Химчистка диванов</a></li>
                 <li><a href="/himchistka" data-page>Химчистка кресел и стульев</a></li>
                 <li><a href="/himchistka" data-page>Химчистка матрасов</a></li>
                 <li><a href="/himchistka" data-page>Химчистка ковров</a></li>
