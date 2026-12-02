@@ -1,5 +1,8 @@
 <?php
-// Общий обработчик. Настройки доставки задаются на сервере, не в публичном репозитории.
+// Настройки Telegram: редактировать здесь. Не публиковать исходник с действующим токеном.
+$botToken = '8910135892:AAFm0Pia0Flivx6lZI3Zv0OLU4Oygz5CT18';
+$chatId = '-1003990193786';
+// Общий обработчик заявок.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 function reply($status, $message, $extra = []) {
@@ -39,8 +42,8 @@ if (isset($_FILES['photos'])) {
         $files[]=['mime'=>$mime,'name'=>'photo-'.($i+1).'.'.$mimeMap[$mime],'bytes'=>$bytes];
     }
 }
-$token=getenv('PROCLEANING_BOT_TOKEN');
-$chat=getenv('PROCLEANING_CHAT_ID') ?: '-1003990193786';
+$token=$botToken;
+$chat=$chatId;
 if (!$token || !preg_match('/^[0-9]+:[A-Za-z0-9_-]+$/D',$token) || !function_exists('curl_init')) reply(503,'Отправка временно недоступна. Позвоните мастеру.');
 function telegram($method,$data) {
     global $token;
