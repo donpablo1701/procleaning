@@ -222,7 +222,7 @@
     form.addEventListener('submit',function(e){
       e.preventDefault();
       var ph=form.querySelector('[data-phone]');
-      if(!isValidPhone(ph.value)){ err.textContent='Проверьте номер: нужен белорусский формат, например +375 (29) 123-45-67.'; err.hidden=false; ph.focus(); return; }
+      if(!isValidPhone(ph.value)){ ph.focus(); return; }
       if(!form.querySelector('[data-consent]').checked){ err.textContent='Отметьте согласие на обработку данных.'; err.hidden=false; return; }
       var picker=form.querySelector('[data-service-picker]');
       if(picker && !picker.querySelector('input').value){err.textContent='Выберите услугу или вариант «Другое / Нужна консультация».';err.hidden=false;picker.querySelector('.service-trigger').focus();return;}
@@ -271,16 +271,45 @@
   /* Проверка длины и кода номера. */
   window.isValidPhone=function(v){ var l=localDigits(v); return /^(25|29|33|44)[0-9]{7}$/.test(l); };
   document.querySelectorAll('[data-phone]').forEach(function(inp){
-    var prev='';
-    inp.addEventListener('focus',function(){ if(!inp.value) inp.value='+375 ('; });
-    inp.addEventListener('blur',function(){ if(localDigits(inp.value).length===0) inp.value=''; });
+    var prev=inp.value;
+    var notice=document.createElement('div');
+    notice.className='phone-error';
+    notice.id=inp.id+'-error';
+    notice.setAttribute('role','alert');
+    notice.textContent='Введите корректный номер телефона для связи';
+    notice.hidden=true;
+    inp.after(notice);
+    inp.setAttribute('aria-describedby', [inp.getAttribute('aria-describedby'),notice.id].filter(Boolean).join(' '));
+    function showError(show){
+      notice.hidden=!show;
+      inp.setAttribute('aria-invalid',String(show));
+    }
+    function checkPhone(force){
+      var l=localDigits(inp.value);
+      var bad=l==='invalid'||(l.length>=2&&CODES.indexOf(l.slice(0,2))===-1)||l.length>9;
+      showError(!window.isValidPhone(inp.value)&&(bad||force));
+    }
+    inp.addEventListener('focus',function(){ if(!inp.value) inp.value='+375 ('; prev=inp.value; });
+    inp.addEventListener('blur',function(){
+      if(localDigits(inp.value).length===0) inp.value='';
+      checkPhone(Boolean(inp.value));
+      prev=inp.value;
+    });
     inp.addEventListener('input',function(e){
       var l=localDigits(inp.value);
-      // backspace over a separator: remove the digit before it
       if(e.inputType==='deleteContentBackward' && l===localDigits(prev)) l=l.slice(0,-1);
       inp.value=l.length>9||l==='invalid'?inp.value:fmt(l); prev=inp.value;
-      inp.setAttribute('aria-invalid', l.length===9 && !isValidPhone(inp.value) ? 'true':'false');
+      checkPhone(false);
     });
+    inp.addEventListener('invalid',function(e){ e.preventDefault(); checkPhone(true); inp.focus(); });
+    if(inp.form) inp.form.addEventListener('submit',function(e){
+      if(inp.disabled) return;
+      checkPhone(true);
+      if(!window.isValidPhone(inp.value)){
+        e.preventDefault(); e.stopImmediatePropagation(); inp.focus();
+      }
+    },true);
+    if(inp.form) inp.form.addEventListener('reset',function(){ showError(false); prev=''; });
   });
 
   /* КОНЕЦ: телефон. НАЧАЛО: предпросмотр фотографий в обеих формах. */
