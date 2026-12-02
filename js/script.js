@@ -88,7 +88,7 @@
   function closeModal(){
     if(!current) return;
     current.hidden=true; current=null; body.classList.remove('locked');
-    if(lastFocus && lastFocus.getClientRects().length) lastFocus.focus(); else if(burger.getClientRects().length) burger.focus(); else document.querySelector('.header .logo').focus();
+    if(lastFocus && lastFocus.getClientRects().length) lastFocus.focus(); else if(burger.getClientRects().length) burger.focus(); else {var logo=document.querySelector('.header .logo');if(logo)logo.focus();}
   }
   document.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ openModal(b.getAttribute('data-open'), b.getAttribute('data-service'), b.getAttribute('data-title')); }); });
 
@@ -251,6 +251,7 @@
   var CODES=['25','29','33','44'];
   /* Удаление префикса и лишних символов. */
   function localDigits(v){
+    if(/[^0-9\s()+-]/.test(v))return 'invalid';
     var d=v.replace(/\D/g,'');
     if(d.indexOf('375')===0) d=d.slice(3);
     else if(d.indexOf('80')===0) d=d.slice(2);
@@ -268,7 +269,7 @@
     return s;
   }
   /* Проверка длины и кода номера. */
-  window.isValidPhone=function(v){ var l=localDigits(v); return l.length===9 && CODES.indexOf(l.slice(0,2))>-1; };
+  window.isValidPhone=function(v){ var l=localDigits(v); return /^(25|29|33|44)[0-9]{7}$/.test(l); };
   document.querySelectorAll('[data-phone]').forEach(function(inp){
     var prev='';
     inp.addEventListener('focus',function(){ if(!inp.value) inp.value='+375 ('; });
@@ -277,7 +278,7 @@
       var l=localDigits(inp.value);
       // backspace over a separator: remove the digit before it
       if(e.inputType==='deleteContentBackward' && l===localDigits(prev)) l=l.slice(0,-1);
-      inp.value=l.length>9?inp.value:fmt(l); prev=inp.value;
+      inp.value=l.length>9||l==='invalid'?inp.value:fmt(l); prev=inp.value;
       inp.setAttribute('aria-invalid', l.length===9 && !isValidPhone(inp.value) ? 'true':'false');
     });
   });
