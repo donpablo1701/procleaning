@@ -220,13 +220,13 @@
     ov.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click',closeModal); });
     var form=ov.querySelector('form'), err=ov.querySelector('.err'), done=ov.querySelector('.done');
     form.addEventListener('submit',function(e){
-      e.preventDefault(); // prototype: no real sending yet
+      e.preventDefault();
       var ph=form.querySelector('[data-phone]');
       if(!isValidPhone(ph.value)){ err.textContent='Проверьте номер: нужен белорусский формат, например +375 (29) 123-45-67.'; err.hidden=false; ph.focus(); return; }
       if(!form.querySelector('[data-consent]').checked){ err.textContent='Отметьте согласие на обработку данных.'; err.hidden=false; return; }
       var picker=form.querySelector('[data-service-picker]');
       if(picker && !picker.querySelector('input').value){err.textContent='Выберите услугу или вариант «Другое / Нужна консультация».';err.hidden=false;picker.querySelector('.service-trigger').focus();return;}
-      err.hidden=true; form.hidden=true; done.hidden=false;
+      err.hidden=true; window.submitLead(form,err);
     });
   });
   /* Escape закрывает активное окно или меню. */
@@ -248,13 +248,13 @@
   /* КОНЕЦ: формы. НАЧАЛО: маска и проверка белорусского телефона. */
   /* ---- Phone mask +375 (XX) XXX-XX-XX ---- */
   /* Допустимые двухзначные коды номера. */
-  var CODES=['25','29','33','44','17'];
+  var CODES=['25','29','33','44'];
   /* Удаление префикса и лишних символов. */
   function localDigits(v){
     var d=v.replace(/\D/g,'');
     if(d.indexOf('375')===0) d=d.slice(3);
     else if(d.indexOf('80')===0) d=d.slice(2);
-    return d.slice(0,9);
+    return d;
   }
   /* Форматирование номера для отображения. */
   function fmt(l){
@@ -277,7 +277,7 @@
       var l=localDigits(inp.value);
       // backspace over a separator: remove the digit before it
       if(e.inputType==='deleteContentBackward' && l===localDigits(prev)) l=l.slice(0,-1);
-      inp.value=fmt(l); prev=inp.value;
+      inp.value=l.length>9?inp.value:fmt(l); prev=inp.value;
       inp.setAttribute('aria-invalid', l.length===9 && !isValidPhone(inp.value) ? 'true':'false');
     });
   });
@@ -289,7 +289,7 @@
     input.addEventListener('change',function(){
       thumbs.innerHTML='';
       /* Показываются первые пять выбранных файлов; это не серверное ограничение загрузки. */
-      var files=Array.prototype.slice.call(input.files||[],0,5);
+      var files=Array.prototype.slice.call(input.files||[]);
       upText.textContent=files.length?('Выбрано фото: '+files.length):'Прикрепить фото';
       files.forEach(function(f){
         var r=new FileReader();
@@ -297,6 +297,26 @@
         r.readAsDataURL(f);
       });
     });
+  });
+window.submitLead=async function(form,err){
+    if(form.dataset.sending==='1')return;
+    form.dataset.sending='1';
+    var data=new FormData(form);
+    data.set('return_scroll',String(Math.round(window.scrollY)));
+    var button=form.querySelector('button[type=submit]');
+    if(button)button.disabled=true;
+    try{
+      var response=await fetch(form.action,{method:'POST',body:data,credentials:'same-origin'});
+      var result=await response.json();
+      if(!response.ok||!result.ok||result.redirect!=='/spasibo/')throw new Error(result.message||'Не удалось отправить заявку.');
+      document.querySelectorAll('form').forEach(function(f){f.reset();f.querySelectorAll('.thumbs').forEach(function(t){t.replaceChildren();});f.querySelectorAll('.upload-text').forEach(function(t){t.textContent='Прикрепить фото';});f.querySelectorAll('.service-trigger').forEach(function(t){t.firstElementChild.textContent='Выберите услугу';});});
+      location.assign(result.redirect);
+    }catch(e){err.textContent=e.message||'Ошибка отправки. Попробуйте позже.';err.hidden=false;}
+    finally{delete form.dataset.sending;if(button)button.disabled=false;}
+  };
+  window.addEventListener('pageshow',function(){
+    var match=location.hash.match(/^#return-scroll-([0-9]+)$/);
+    if(match){history.replaceState(null,'',location.pathname+location.search);requestAnimationFrame(function(){window.scrollTo(0,Number(match[1]));});}
   });
 /* КОНЕЦ: предпросмотр фотографий и основной скрипт. */
 })();
