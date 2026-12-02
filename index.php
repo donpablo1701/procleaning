@@ -4,7 +4,7 @@ define('PROCLEANING_PAGE', true);
 // На главной якоря локальные; на внутренних страницах ведут на главную.
 $isHome = true;
 // Уникальные стили главной страницы.
-$pageStyle = '/css/home.css?v=3';
+$pageStyle = '/css/home.css?v=4';
 require __DIR__ . '/data/contacts.php';
 // Индивидуальные SEO-данные главной страницы.
 // Канонический URL и смысловой тип страницы.
