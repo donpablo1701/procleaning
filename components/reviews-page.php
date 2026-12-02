@@ -8,7 +8,7 @@ $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Minsk'));
 <nav class="works-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a> / Отзывы клиентов</nav>
 <p class="eyebrow">Мнения клиентов</p>
 <h1>Отзывы об уборке и химчистке <span class="script"><span class="brush">в Слуцке</span></span></h1>
-<p>Здесь можно ознакомиться с отзывами о моей работе и переписками с клиентами.</p>
+<p>Здесь можно ознакомиться с отзывами о моих клининговых услугах и переписками с клиентами.</p>
 </div></section>
 <!-- Скриншоты: пять в ряд на компьютере, два на телефоне. -->
 <section class="works-gallery-section"><div class="wrap">
