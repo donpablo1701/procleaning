@@ -503,3 +503,12 @@ html{scroll-behavior:smooth}
   .service-page .svc-table-scroll .svc-price-table.svc-price-table-wide{min-width:460px}
   .price-group>summary{overflow-wrap:normal;word-break:normal;hyphens:none}
 }
+
+/* Мобильные этапы услуг: иконка, номер и заголовок в одном ряду. */
+@media(max-width:859px){
+  .service-page .svc-steps article{display:grid;grid-template-columns:36px max-content minmax(0,1fr);align-items:center;gap:12px;padding:18px}
+  .service-page .svc-steps article > .svc-icon{width:36px;height:36px;margin:0}
+  .service-page .svc-steps article > .svc-step-num{margin:0}
+  .service-page .svc-steps article > h3{margin:0;min-width:0;font-size:clamp(17px,4.8vw,22px);line-height:1.25;overflow-wrap:normal;word-break:normal}
+  .service-page .svc-steps article > p{grid-column:1/-1;margin:0}
+}
