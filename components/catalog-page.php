@@ -24,7 +24,7 @@
 <li><a href="/mojka-balkonov-i-lodzhij/">Мойка балконов и лоджий<span aria-hidden="true">→</span></a></li>
 <li><a href="/mojka-vitrin/">Мойка витрин<span aria-hidden="true">→</span></a></li>
 <li><a href="/stirka-shtor-i-tyulya/">Стирка штор и тюля<span aria-hidden="true">→</span></a></li></ul></section>
-<section class="catalog-card"><h2>Химчистка</h2><ul><li><button type="button" data-open="call-modal" data-service="Химчистка мягкой мебели">Химчистка мягкой мебели<span aria-hidden="true">→</span></button></li>
+<section class="catalog-card"><h2>Химчистка</h2><ul><li><a href="/himchistka-myagkoj-mebeli/">Химчистка мягкой мебели<span aria-hidden="true">→</span></a></li>
 <li><a href="/#himchistka">Химчистка диванов<span aria-hidden="true">→</span></a></li>
 <li><button type="button" data-open="call-modal" data-service="Химчистка кресел и стульев">Химчистка кресел и стульев<span aria-hidden="true">→</span></button></li>
 <li><button type="button" data-open="call-modal" data-service="Химчистка матрасов">Химчистка матрасов<span aria-hidden="true">→</span></button></li>
