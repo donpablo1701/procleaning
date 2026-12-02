@@ -63,7 +63,7 @@ $servicePhoto = static function ($name, $alt, $label) {
 <!-- Таблица ориентировочных цен и дополнительные услуги. -->
 <section class="mp-section"><div class="wrap">
 <div class="section-heading-left"><h2>Сколько стоит уборка после переезда?</h2></div>
-<div class="svc-compact-prices"><p>Тарифы рассчитаны на уборку жилья при смене жильцов. Состояние квартиры и дополнительные работы учитываю при предварительной оценке.</p>
+<div class="svc-compact-prices"><p>Тарифы рассчитаны на уборку жилья перед заселением или после вывоза вещей. Состояние квартиры и дополнительные работы учитываю при предварительной оценке.</p>
 <table class="svc-price-table"><thead><tr><th scope="col">Помещение</th><th scope="col">Стоимость</th></tr></thead><tbody>
 <tr><th scope="row"><div class="svc-price-label"><svg class="price-tile-icon" viewBox="0 0 64 64" aria-hidden="true" fill="#D6E8DB" stroke="currentColor" stroke-width="2.2"><rect x="18" y="18" width="28" height="28" rx="2"/></svg><span>Однокомнатная квартира (до 35 м²)</span></div></th><td><?= $price('move_1') ?></td></tr>
 <tr><th scope="row"><div class="svc-price-label"><svg class="price-tile-icon" viewBox="0 0 64 64" aria-hidden="true" fill="#D6E8DB" stroke="currentColor" stroke-width="2.2"><rect x="7" y="18" width="24" height="24" rx="2"/><rect x="34" y="18" width="23" height="36" rx="2" fill="#EEF6F0"/></svg><span>Двухкомнатная квартира (до 55 м²)</span></div></th><td><?= $price('move_2') ?></td></tr>
