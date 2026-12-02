@@ -77,4 +77,4 @@
 @media(pointer:coarse){.calculator-page .calc-remove{flex-basis:44px;width:44px;height:44px}}
 
 /* Воздух между выделенным вопросом и ответом. */
-.calculator-page .faq-item .faq-a{padding-top:14px}
+.calculator-page .faq-item .faq-a{padding-block:20px}
