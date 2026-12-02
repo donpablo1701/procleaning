@@ -141,7 +141,14 @@ function callbackStage(open){
 $('calc-callback-open').addEventListener('click',()=>{calculate();if(orderValid)callbackStage(true);});
 $('calc-callback-back').addEventListener('click',()=>callbackStage(false));
 // До подключения серверного обработчика не отправляем данные и не имитируем успех.
-form.addEventListener('submit',e=>{e.preventDefault();calculate();});
+form.addEventListener('submit',e=>{
+e.preventDefault();calculate();
+let err=$('calc-send-error');
+if(!err){err=document.createElement('p');err.id='calc-send-error';err.setAttribute('role','alert');$('calc-callback-submit').before(err);}
+err.hidden=true;
+if(!orderValid||!window.isValidPhone($('calc-phone').value)||!$('calc-consent').checked){err.textContent='Проверьте расчёт, мобильный номер и согласие.';err.hidden=false;return;}
+window.submitLead(form,err);
+});
 $('calc-reset').addEventListener('click',()=>{for(const el of form.querySelectorAll('.calc-options input,.calc-options select')){if(el.type==='radio')el.checked=el.defaultChecked;else if(el.type==='checkbox')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=el.defaultValue;}calculate();});
 calculate();
 })();
