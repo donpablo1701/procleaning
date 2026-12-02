@@ -55,3 +55,7 @@
 .service-page .svc-price-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px;margin:20px 0 0}
 .service-page .svc-price-actions a{display:inline-flex;align-items:center;justify-content:center;text-align:center;max-width:100%;box-sizing:border-box}
 @media(max-width:520px){.service-page .svc-price-label{gap:8px}.service-page .svc-price-label .price-tile-icon{flex-basis:32px;width:32px;height:32px}.service-page .svc-price-table thead th:last-child{width:36%}.service-page .svc-price-actions a{width:100%}}
+
+/* Фотографии услуги: сохраняем пропорции макета. */
+.service-page .svc-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.service-page .svc-photo-hero{aspect-ratio:976/1088;max-width:510px;margin-inline:auto;border-radius:18px}
