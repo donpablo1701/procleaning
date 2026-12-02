@@ -8,7 +8,7 @@
 </div></section>
 <!-- Каталог: временно ведём на существующие блоки или открываем консультацию. После создания отдельных страниц заменяем адреса. -->
 <section class="works-gallery-section"><div class="wrap catalog-grid">
-<section class="catalog-card"><h2>По видам уборки</h2><ul><li><a href="/#generalnaya-uborka">Генеральная уборка<span aria-hidden="true">→</span></a></li>
+<section class="catalog-card"><h2>По видам уборки</h2><ul><li><a href="/generalnaya-uborka/">Генеральная уборка<span aria-hidden="true">→</span></a></li>
 <li><a href="/podderzhivayushchaya-uborka/">Поддерживающая уборка<span aria-hidden="true">→</span></a></li>
 <li><a href="/uborka-posle-remonta/">Уборка после ремонта<span aria-hidden="true">→</span></a></li>
 <li><a href="/uborka-posle-pereezda/">Уборка после переезда<span aria-hidden="true">→</span></a></li>
