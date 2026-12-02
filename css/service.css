@@ -1,6 +1,73 @@
-@import url('/css/about.css?v=10');
-@import url('/css/prices-page.css?v=3');
-/* Пробная страница услуги, без изменения общих стилей. */
+/* Типовые страницы услуг. Только используемые компоненты; без импортов других страниц. */
+/* Первый экран, типографика, сетка принципов и FAQ. */
+.service-page .mp-section{padding:clamp(36px,6vw,80px) 0}
+.service-page .mp-hero{background:var(--mint);padding-top:var(--breadcrumb-top-space)}
+.service-page .mp-crumb{font-size:14px;color:var(--muted);margin-bottom:26px}
+.service-page .mp-crumb a{color:var(--green)}
+.service-page .mp-split{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.service-page h1{font-size:clamp(34px,4.2vw,58px);line-height:1.12;margin:12px 0 22px}
+.service-page h2{font-size:clamp(27px,3.2vw,42px);line-height:1.2;margin:8px 0 24px}
+.service-page h3{font-size:21px;line-height:1.25;margin:10px 0}
+.service-page p{line-height:1.65;margin:0 0 16px}
+.service-page .mp-lead{font-size:clamp(18px,2vw,23px)}
+.service-page .mp-photo{border-radius:24px;overflow:hidden;max-height:510px}
+.service-page .mp-photo img{width:100%;height:100%;max-height:510px;object-fit:cover;display:block}
+.service-page .mp-card-heading>span{display:inline-grid;place-items:center;background:var(--mint);color:var(--green);border-radius:12px;width:42px;height:42px;font-weight:800}
+.service-page .mp-grid p{margin-bottom:0;color:var(--muted)}
+.service-page .mp-tint{background:var(--mint)}
+
+.service-page .mp-photo{position:relative}
+.service-page .mp-faq{display:grid;gap:10px}
+.service-page .mp-faq .faq-a p{margin:0}
+
+.service-page .mp-card-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.service-page .mp-card-heading>span{flex:0 0 42px}
+.service-page .mp-card-heading h3{margin:0;font-size:clamp(17px,1.65vw,21px);overflow-wrap:anywhere}
+
+  /* Декоративная линия занимает свободное место слева, не выходит за контейнер. */
+.service-page .mp-faq .faq-a{padding-top:14px}
+.service-page .mp-faq .faq-a p{max-width:90ch;line-height:1.7}
+
+.service-page h2{font-weight:900;text-wrap:balance;letter-spacing:-.4px}
+.service-page h1 .script,.service-page h2 .script{display:inline-block}
+
+
+.service-page .mp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.service-page .mp-grid article{background:var(--card-bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+@media(max-width:859px){.service-page .mp-split{grid-template-columns:1fr}.service-page .mp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.service-page .mp-grid{grid-template-columns:1fr}.service-page .mp-grid article{padding:20px}}
+
+/* Галерея: сетка и полноэкранный просмотр. */
+.works-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.works-tile{aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:14px;background:var(--mint);border:1px solid var(--line)}
+.works-tile{display:block;cursor:zoom-in}
+.works-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.works-tile:hover img{transform:scale(1.035)}
+.works-zoom{position:absolute;right:10px;bottom:10px;background:var(--card-bg);color:var(--green);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-size:24px}
+.works-lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#111e;color:white;overflow:hidden}
+.works-lightbox[open]{display:grid;place-items:center}
+.works-lightbox::backdrop{background:#111}
+.works-full{max-width:calc(100% - 112px);max-height:calc(100% - 100px);object-fit:contain;touch-action:pan-y;user-select:none}
+.works-lightbox button{position:absolute;display:grid;place-items:center;border:0;border-radius:12px;background:#ffffff25;color:white;width:44px;height:44px;font-size:36px;cursor:pointer;z-index:2;line-height:1}
+.works-lightbox button:hover{background:#ffffff45}
+.works-close{right:16px;top:16px}.works-prev{left:12px;top:calc(50% - 22px)}.works-next{right:12px;top:calc(50% - 22px)}
+.works-count{position:absolute;bottom:20px;left:0;right:0;text-align:center;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.works-tile img{transition:none}}
+.works-lightbox button[hidden]{display:none}
+.works-demo-note{text-align:center;color:var(--muted);margin-top:16px!important}
+.works-full{cursor:pointer;width:auto;height:auto;min-width:0;min-height:0;touch-action:pan-y}
+@media(max-width:859px){.works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.works-grid{gap:8px}.works-full{max-width:100%;max-height:calc(100% - 150px)}.works-prev,.works-next{top:auto;bottom:16px}.works-count{bottom:28px}}
+
+/* Четыре преимущества и тарифные SVG. */
+.service-page .price-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.service-page .price-benefits span{background:var(--card-bg);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.service-page .price-icon{display:block}
+.service-page .price-tile-icon{display:block}
+@media(max-width:859px){.service-page .price-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.service-page .price-benefits span{padding:12px;gap:6px;overflow-wrap:anywhere}}
+
+/* Состав услуги, цена первого экрана, этапы и адаптивность. */
 .service-page .price-benefits{margin-top:30px}
 .service-page .price-benefits span{display:flex;align-items:center;gap:12px;font-weight:800}
 .service-page .price-benefits span::before{content:none}
