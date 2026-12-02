@@ -39,22 +39,53 @@ if (isset($_FILES['photos'])) {
         $files[]=['mime'=>$mime,'name'=>'photo-'.($i+1).'.'.$mimeMap[$mime],'bytes'=>$bytes];
     }
 }
-$to=getenv('PROCLEANING_MAIL_TO');
-$from=getenv('PROCLEANING_MAIL_FROM');
-if (!filter_var($to,FILTER_VALIDATE_EMAIL) || !filter_var($from,FILTER_VALIDATE_EMAIL)) reply(503,'Отправка временно недоступна. Позвоните мастеру.');
+$token=getenv('PROCLEANING_BOT_TOKEN');
+$chat=getenv('PROCLEANING_CHAT_ID') ?: '-1003990193786';
+if (!$token || !preg_match('/^[0-9]+:[A-Za-z0-9_-]+$/D',$token) || !function_exists('curl_init')) reply(503,'Отправка временно недоступна. Позвоните мастеру.');
+function telegram($method,$data) {
+    global $token;
+    $curl=curl_init('https://api.telegram.org/bot'.$token.'/'.$method);
+    curl_setopt_array($curl,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>$data,CURLOPT_RETURNTRANSFER=>true,CURLOPT_CONNECTTIMEOUT=>10,CURLOPT_TIMEOUT=>45]);
+    $raw=curl_exec($curl);
+    $status=curl_getinfo($curl,CURLINFO_HTTP_CODE);
+    curl_close($curl);
+    $result=is_string($raw)?json_decode($raw,true):null;
+    return $status===200 && is_array($result) && !empty($result['ok']) ? $result['result'] : false;
+}
+$labels=['form_type'=>'Тип формы','name'=>'Имя','phone'=>'Телефон','service'=>'Услуга','comment'=>'Комментарий','page_name'=>'Страница','page_url'=>'URL','service_source'=>'Источник','consent'=>'Согласие','estimated_total'=>'Предварительная стоимость, BYN','calculation_json'=>'Состав расчёта'];
 $fields=$_POST;
 $fields['phone']='+375'.$phone;
-$fields['page_url']=$path;
-$fields['calculation_note']='Расчёт клиента предварительный, не подтверждён сервером.';
-$body="Новая заявка ProCleaning\n\n".json_encode($fields,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT|JSON_INVALID_UTF8_SUBSTITUTE);
-$boundary=bin2hex(random_bytes(20));
-$headers="From: ".$from."\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"".$boundary."\"";
-$message="--".$boundary."\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n".chunk_split(base64_encode($body));
-foreach($files as $file) {
-    $message.="--".$boundary."\r\nContent-Type: ".$file['mime']."\r\nContent-Disposition: attachment; filename=\"".$file['name']."\"\r\nContent-Transfer-Encoding: base64\r\n\r\n".chunk_split(base64_encode($file['bytes']));
+$fields['page_url']='https://procleaning.by'.$path;
+unset($fields['return_scroll']);
+$leadId=bin2hex(random_bytes(6));
+$body="Новая заявка ProCleaning № ".$leadId."\n";
+foreach($fields as $key=>$value) {
+    if($key==='calculation_json') {
+        $decoded=json_decode(is_string($value)?$value:'',true);
+        if(is_array($decoded)) $value=json_encode($decoded,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT|JSON_INVALID_UTF8_SUBSTITUTE);
+    }
+    if(!is_string($value)) $value=json_encode($value,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
+    if($value!=='') $body.="\n".($labels[$key]??$key).": ".$value;
 }
-$message.="--".$boundary."--\r\n";
-if (!@mail($to,'ProCleaning: new request',$message,$headers)) reply(503,'Не удалось отправить заявку. Попробуйте позже или позвоните.');
+$body.="\n\nРасчёт предварительный. Фото: ".count($files);
+if(!function_exists('mb_str_split')) reply(503,'Отправка временно недоступна.');
+$first=null;
+foreach(mb_str_split($body,1800,'UTF-8') as $part) {
+    $data=['chat_id'=>$chat,'text'=>$part];
+    if($first!==null) $data['reply_to_message_id']=$first;
+    $sent=telegram('sendMessage',$data);
+    if($sent===false) reply(503,'Не удалось полностью отправить заявку. Позвоните мастеру.');
+    if($first===null) $first=$sent['message_id'];
+}
+foreach($files as $file) {
+    $tmp=tempnam(sys_get_temp_dir(),'pc_');
+    if($tmp===false) reply(503,'Не удалось подготовить фото.');
+    try {
+        if(file_put_contents($tmp,$file['bytes'])===false) reply(503,'Не удалось подготовить фото.');
+        $sent=telegram('sendDocument',['chat_id'=>$chat,'document'=>new CURLFile($tmp,$file['mime'],$file['name']),'caption'=>'Фото к заявке № '.$leadId,'reply_to_message_id'=>$first]);
+    } finally { @unlink($tmp); }
+    if($sent===false) reply(503,'Заявка отправлена частично: не удалось передать фото. Позвоните мастеру.');
+}
 session_start();
 $_SESSION['lead_success']=['path'=>$path,'scroll'=>max(0,(int)field('return_scroll'))];
 session_write_close();
