@@ -45,7 +45,7 @@
           <div>
             <div class="group">Химчистка</div>
             <ul>
-              <li><a href="/himchistka" data-page><span>Химчистка мягкой мебели</span></a></li>
+              <li><a href="/himchistka-myagkoj-mebeli/"><span>Химчистка мягкой мебели</span></a></li>
               <li><a href="<?= !empty($isHome) ? '' : '/' ?>#himchistka"><span>Химчистка диванов</span></a></li>
               <li><a href="/himchistka" data-page><span>Химчистка кресел и стульев</span></a></li>
               <li><a href="/himchistka" data-page><span>Химчистка матрасов</span></a></li>
