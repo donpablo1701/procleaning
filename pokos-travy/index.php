@@ -10,8 +10,8 @@ $pageTitle = 'Покос травы и бурьяна в Слуцке — ProCle
 $pageDescription = 'Покос травы на дачах, частных и придомовых участках в Слуцке профессиональным инструментом STIHL. Выезд в район и Солигорск по договорённости.';
 $pageStyle = '/css/article.css?v=1';
 $outdoorTitle = 'Покос травы и бурьяна в Слуцке';
-$outdoorImage = '/img/pokos-travy-placeholder.svg';
-$outdoorAlt = 'Иллюстрация: покос травы';
+$outdoorImage = '/img/pokos-travy.webp';
+$outdoorAlt = 'Свежескошенная трава на участке частного дома';
 $outdoorBody = __DIR__.'/content.php';
 foreach (['head','header','mobile-menu','outdoor-page','footer','widgets','modals','scripts'] as $component) {
     require __DIR__.'/../components/'.$component.'.php';
