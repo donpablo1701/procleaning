@@ -26,7 +26,7 @@
 <li><a href="/stirka-shtor-i-tyulya/">Стирка штор и тюля<span aria-hidden="true">→</span></a></li></ul></section>
 <section class="catalog-card"><h2>Химчистка</h2><ul><li><a href="/himchistka-myagkoj-mebeli/">Химчистка мягкой мебели<span aria-hidden="true">→</span></a></li>
 <li><a href="/himchistka-divanov/">Химчистка диванов<span aria-hidden="true">→</span></a></li>
-<li><button type="button" data-open="call-modal" data-service="Химчистка кресел и стульев">Химчистка кресел и стульев<span aria-hidden="true">→</span></button></li>
+<li><a href="/himchistka-kresel-i-stulev/">Химчистка кресел и стульев<span aria-hidden="true">→</span></a></li>
 <li><button type="button" data-open="call-modal" data-service="Химчистка матрасов">Химчистка матрасов<span aria-hidden="true">→</span></button></li>
 <li><button type="button" data-open="call-modal" data-service="Химчистка ковров">Химчистка ковров<span aria-hidden="true">→</span></button></li>
 <li><button type="button" data-open="call-modal" data-service="Химчистка ковролина">Химчистка ковролина<span aria-hidden="true">→</span></button></li></ul></section>
