@@ -5,9 +5,9 @@ $isHome = false;
 require __DIR__.'/../data/contacts.php';
 $pagePath = '/uborka-posle-pereezda/';
 $pageType = 'WebPage';
-$pageBreadcrumb = 'Уборка после переезда и квартирантов';
-$pageTitle = 'Уборка после переезда и квартирантов в Слуцке — цены | ProCleaning';
-$pageDescription = 'Уборка квартир после квартирантов, перед заселением и после переезда в Слуцке. Услуги клининга от частного мастера, бесплатная оценка, оплата после приёмки.';
+$pageBreadcrumb = 'Уборка после переезда';
+$pageTitle = 'Уборка после переезда в Слуцке — цены | ProCleaning';
+$pageDescription = 'Уборка квартир и домов после переезда и перед заселением в Слуцке. Клининг до доставки мебели или передачи ключей. Бесплатная оценка, оплата после приёмки.';
 $pageIndexable = false; // Временный noindex до окончательного наполнения и аудита.
 $pageStyle = '/css/service.css?v=7';
 $loadPriceScripts = false; // Стоимость читается из data/prices.js на стороне PHP.
