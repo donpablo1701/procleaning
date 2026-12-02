@@ -19,7 +19,7 @@
               <li><a href="<?= !empty($isHome) ? '' : '/' ?>#podderzhivayushchaya-uborka"><span>Поддерживающая уборка</span></a></li>
               <li><a href="<?= !empty($isHome) ? '' : '/' ?>#uborka-posle-remonta"><span>Уборка после ремонта</span></a></li>
               <li><a href="/uborka-posle-pereezda" data-page><span>Уборка после переезда</span></a></li>
-              <li><a href="/uborka-posle-pereezda" data-page><span>Уборка после квартирантов</span></a></li>
+              <li><a href="/uborka-posle-kvartirantov/" data-page><span>Уборка после квартирантов</span></a></li>
             </ul>
           </div>
           <div>
