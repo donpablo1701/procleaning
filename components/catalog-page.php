@@ -14,7 +14,7 @@
 <li><a href="/uborka-posle-pereezda/">Уборка после переезда<span aria-hidden="true">→</span></a></li>
 <li><button type="button" data-open="call-modal" data-service="Уборка после квартирантов">Уборка после квартирантов<span aria-hidden="true">→</span></button></li></ul></section>
 <section class="catalog-card"><h2>По объектам уборки</h2><ul><li><a href="/uborka-kvartir/">Уборка квартир<span aria-hidden="true">→</span></a></li>
-<li><a href="/#uborka-domov">Уборка домов и коттеджей<span aria-hidden="true">→</span></a></li>
+<li><a href="/uborka-domov/">Уборка домов и коттеджей<span aria-hidden="true">→</span></a></li>
 <li><button type="button" data-open="call-modal" data-service="Уборка кухни">Уборка кухни<span aria-hidden="true">→</span></button></li>
 <li><button type="button" data-open="call-modal" data-service="Уборка санузла">Уборка санузла<span aria-hidden="true">→</span></button></li>
 <li><button type="button" data-open="call-modal" data-service="Уборка офисов">Уборка офисов<span aria-hidden="true">→</span></button></li>
