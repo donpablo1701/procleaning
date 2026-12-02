@@ -10,7 +10,8 @@
       <button class="x" type="button" data-close aria-label="Закрыть"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <!-- Поля формы звонка; service_source хранит источник заявки. -->
-    <form class="form" novalidate>
+    <form class="form" action="/send.php" method="post" enctype="multipart/form-data" novalidate>
+<input type="hidden" name="form_type" value="callback">
       <?php require __DIR__ . '/form-context.php'; ?>
       <input type="hidden" name="service_source" id="c-source" value="">
 
@@ -27,7 +28,7 @@
         <label class="upload" for="c-photos">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
           <span class="upload-text">Прикрепить фото</span>
-          <input type="file" id="c-photos" name="photos" accept="image/*" multiple>
+          <input type="file" id="c-photos" name="photos[]" accept="image/*" multiple>
         </label>
         <div class="thumbs"></div>
       </div>
@@ -60,7 +61,8 @@
       <button class="x" type="button" data-close aria-label="Закрыть"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <!-- Поля формы оценки стоимости. -->
-    <form class="form" novalidate>
+    <form class="form" action="/send.php" method="post" enctype="multipart/form-data" novalidate>
+<input type="hidden" name="form_type" value="photo">
       <?php require __DIR__ . '/form-context.php'; ?>
       <input type="hidden" name="service_source" value="">
       <div class="field">
@@ -121,7 +123,7 @@
         <label class="upload" for="f-photos">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
           <span class="upload-text">Прикрепить фото</span>
-          <input type="file" id="f-photos" name="photos" accept="image/*" multiple>
+          <input type="file" id="f-photos" name="photos[]" accept="image/*" multiple>
         </label>
         <div class="thumbs"></div>
         <div class="hint">До 5 фото. По ним проще сразу назвать точную цену.</div>
