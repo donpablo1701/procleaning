@@ -24,7 +24,7 @@
 .service-page .mp-card-heading>span{flex:0 0 42px}
 .service-page .mp-card-heading h3{margin:0;font-size:clamp(17px,1.65vw,21px);overflow-wrap:anywhere}
 
-.service-page .mp-faq .faq-a p{max-width:90ch;line-height:1.7}
+.service-page .mp-faq .faq-a p{max-width:none;line-height:1.7}
 
 .service-page h2{font-weight:900;text-wrap:balance;letter-spacing:-.4px}
 .service-page h1 .script,.service-page h2 .script{display:inline-block}
